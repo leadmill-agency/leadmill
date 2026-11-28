@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cases.map((c) => page(`/results/${c.slug}`, 0.8)),
     page("/how-it-works", 0.7),
     page("/fabrication", 0.7),
+    page("/grader", 0.7),
     page("/who-its-for", 0.7),
     page("/about", 0.7),
     page("/apply", 0.6),

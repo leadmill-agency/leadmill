@@ -5,6 +5,7 @@ const nav = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/fabrication", label: "Fabrication" },
+  { href: "/grader", label: "Free grader" },
   { href: "/#results", label: "Results" },
   { href: "/who-its-for", label: "Who it's for" },
 ];

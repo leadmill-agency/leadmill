@@ -92,40 +92,64 @@ export function Grader() {
 
   if (step === "report" && report) return <ReportView report={report} />;
 
-  return (
-    <section className="border-b border-line">
-      <div className="mx-auto grid max-w-6xl gap-7 px-4 py-8 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-12">
-        <div>
-          <p className="font-medium text-accent-text">Free for sign and print shops</p>
-          <h1 className="display mt-2 text-5xl sm:mt-3 sm:text-7xl">Are you in the top three on Google?</h1>
-          <p className="mt-3 max-w-xl text-lg text-muted sm:mt-5 sm:text-xl">
-            Enter your shop&apos;s name. In about a minute you&apos;ll see where you rank when a
-            buyer searches for a sign company, who is above you, and what your website is missing.
-          </p>
-          <ul className="mt-7 hidden max-w-xl gap-x-8 gap-y-2 text-muted sm:grid sm:grid-cols-2">
-            {["Your rank on 8 local searches", "The shops above you", "6 checks on your Google listing", "9 checks on your website"].map((t) => (
-              <li key={t} className="border-t border-line py-3 font-medium text-foreground">
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
+  const heading =
+    step === "pick"
+      ? shops.length
+        ? "Which one is yours?"
+        : "We couldn't find that shop"
+      : step === "contact"
+        ? "Where should we send your report?"
+        : step === "working"
+          ? `Grading ${shop?.name ?? "your shop"}`
+          : step === "limit"
+            ? "The grader is busy right now"
+            : "Enter your shop's name to see your Google score";
 
-        <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
-          {step === "find" && (
-            <form onSubmit={find}>
-              <label className="block">
-                <span className="mb-2 block text-lg font-semibold">Your shop&apos;s name and city</span>
+  return (
+    <section className="flex min-h-[calc(100dvh-4rem)] flex-col bg-panel">
+      <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pt-24">
+        <h1 className="mx-auto max-w-xl text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-[2.5rem]">
+          {heading}
+        </h1>
+
+        {step === "find" && (
+          <>
+            <p className="mt-3 text-lg text-muted">
+              Free for sign and print shops. See where you rank and who&apos;s beating you, in about a minute.
+            </p>
+            <form onSubmit={find} className="mt-8">
+              <label
+                htmlFor="grader-q"
+                className="block cursor-text rounded-[28px] bg-panel-2 p-4 text-left transition focus-within:bg-background focus-within:shadow-[0_0_0_2px_var(--ink)] sm:p-5"
+              >
+                <span className="sr-only">Your shop&apos;s name and city</span>
                 <input
-                  className={inputCls}
+                  id="grader-q"
+                  className="w-full bg-transparent text-lg outline-none placeholder:text-muted"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Main Street Signs, Dallas"
+                  placeholder="Find your sign shop: name and city"
                   required
                   minLength={3}
                   maxLength={120}
                   autoComplete="organization"
                 />
+                <span className="mt-4 flex justify-end sm:mt-6">
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    aria-label={busy ? "Searching" : "Find my shop"}
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white transition hover:opacity-90 disabled:opacity-60"
+                  >
+                    {busy ? (
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                    ) : (
+                      <svg aria-hidden viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" />
+                      </svg>
+                    )}
+                  </button>
+                </span>
               </label>
               <input
                 type="text"
@@ -137,47 +161,66 @@ export function Grader() {
                 aria-hidden
                 className="hidden"
               />
-              <button type="submit" disabled={busy} className="btn-primary mt-5 w-full text-lg disabled:opacity-60">
-                {busy ? "Searching…" : "Find my shop"}
-              </button>
             </form>
-          )}
+            <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
+              {[
+                { t: "Where do I rank on Google?", d: "M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17" },
+                { t: "What's my website missing?", d: "M3 5h14v10H3zM3 8h14M6.5 12h4" },
+                { t: "Who's beating me and how?", d: "M3 7l3.5 3L10 5l3.5 5L17 7l-1.5 8h-11z" },
+              ].map((c) => (
+                <li key={c.t}>
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById("grader-q")?.focus()}
+                    className="flex items-center gap-2.5 rounded-full bg-panel-2 py-1.5 pl-1.5 pr-4 font-medium transition hover:bg-background hover:shadow-[0_0_0_1px_var(--border)]"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-bright text-accent-ink">
+                      <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={c.d} />
+                      </svg>
+                    </span>
+                    {c.t}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
-          {step === "pick" && (
-            <div>
-              <h2 className="text-lg font-semibold">{shops.length ? "Which one is yours?" : "We couldn't find that shop"}</h2>
-              {!shops.length && <p className="mt-2 text-muted">Try the name the way it appears on Google Maps, with your city.</p>}
-              <ul className="mt-4 grid gap-3">
-                {shops.map((s) => (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShop(s);
-                        setStep("contact");
-                      }}
-                      className="w-full rounded-[10px] border border-line bg-background px-4 py-3 text-left transition hover:border-foreground"
-                    >
-                      <span className="block font-semibold">{s.name}</span>
-                      <span className="block text-sm text-muted">{s.address}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" onClick={() => setStep("find")} className="mt-5 font-medium underline underline-offset-4">
+        {step === "pick" && (
+          <div className="mx-auto mt-8 max-w-lg text-left">
+            {!shops.length && <p className="text-center text-muted">Try the name the way it appears on Google Maps, with your city.</p>}
+            <ul className="grid gap-3">
+              {shops.map((s) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShop(s);
+                      setStep("contact");
+                    }}
+                    className="w-full rounded-2xl border border-line bg-background px-5 py-4 text-left transition hover:border-foreground"
+                  >
+                    <span className="block text-lg font-semibold">{s.name}</span>
+                    <span className="block text-muted">{s.address}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-center">
+              <button type="button" onClick={() => setStep("find")} className="font-medium underline underline-offset-4">
                 Search again
               </button>
-            </div>
-          )}
+            </p>
+          </div>
+        )}
 
-          {step === "contact" && shop && (
-            <form onSubmit={run} className="grid gap-4">
-              <div>
-                <h2 className="text-lg font-semibold">Where should we send your report?</h2>
-                <p className="mt-1 text-muted">
-                  {shop.name}, {shop.address}
-                </p>
-              </div>
+        {step === "contact" && shop && (
+          <form onSubmit={run} className="mx-auto mt-3 grid max-w-lg gap-4 text-left">
+            <p className="text-center text-lg text-muted">
+              {shop.name}, {shop.address}
+            </p>
+            <div className="mt-4 grid gap-4 rounded-[28px] border border-line bg-background p-5 sm:p-7">
               <label className="block">
                 <span className="mb-1.5 block text-sm font-medium">Your name</span>
                 <input className={inputCls} value={contact.fullName} onChange={(e) => setContact({ ...contact, fullName: e.target.value })} autoComplete="name" required />
@@ -201,45 +244,43 @@ export function Grader() {
                 </Link>
                 .
               </p>
-            </form>
-          )}
-
-          {step === "working" && (
-            <div className="py-10 text-center" role="status" aria-live="polite">
-              <p className="display text-4xl">Grading {shop?.name}</p>
-              <p className="mt-4 text-lg text-muted">{WAITING[tick]}</p>
-              <div className="mx-auto mt-6 h-2 max-w-xs overflow-hidden rounded-full bg-panel-2">
-                <div
-                  className="h-full rounded-full bg-accent-bright transition-all duration-[4500ms] ease-linear"
-                  style={{ width: `${((tick + 1) / WAITING.length) * 100}%` }}
-                />
-              </div>
-              <p className="mt-6 text-sm text-muted">This takes up to a minute. Keep this page open.</p>
             </div>
-          )}
+          </form>
+        )}
 
-          {step === "limit" && (
-            <div>
-              <h2 className="text-lg font-semibold">The grader is busy right now</h2>
-              <p className="mt-2 text-muted">
-                Book a call and we&apos;ll run your report with you on the phone, or call{" "}
-                <a href={PHONE_HREF} className="font-medium text-accent-text">
-                  {PHONE_DISPLAY}
-                </a>
-                .
-              </p>
-              <Link href="/apply" className="btn-primary mt-5 text-lg">
-                Book a call
-              </Link>
+        {step === "working" && (
+          <div className="mt-6" role="status" aria-live="polite">
+            <p className="text-lg text-muted">{WAITING[tick]}</p>
+            <div className="mx-auto mt-6 h-2 max-w-xs overflow-hidden rounded-full bg-panel-2">
+              <div
+                className="h-full rounded-full bg-accent-bright transition-all duration-[4500ms] ease-linear"
+                style={{ width: `${((tick + 1) / WAITING.length) * 100}%` }}
+              />
             </div>
-          )}
+            <p className="mt-6 text-sm text-muted">This takes up to a minute. Keep this page open.</p>
+          </div>
+        )}
 
-          {error && (
-            <p role="alert" className="mt-4 font-medium text-danger">
-              {error}
+        {step === "limit" && (
+          <div className="mt-3">
+            <p className="text-lg text-muted">
+              Book a call and we&apos;ll run your report with you on the phone, or call{" "}
+              <a href={PHONE_HREF} className="font-medium text-accent-text">
+                {PHONE_DISPLAY}
+              </a>
+              .
             </p>
-          )}
-        </div>
+            <Link href="/apply" className="btn-primary mt-6 text-lg">
+              Book a call
+            </Link>
+          </div>
+        )}
+
+        {error && (
+          <p role="alert" className="mt-5 font-medium text-danger">
+            {error}
+          </p>
+        )}
       </div>
     </section>
   );

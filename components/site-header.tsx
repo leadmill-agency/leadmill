@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
+import { HeaderNav } from "@/components/header-nav";
 
 const nav = [
   { href: "/how-it-works", label: "How it works" },
@@ -17,13 +18,7 @@ export function SiteHeader() {
         <Link href="/" className="text-xl font-semibold tracking-tight">
           Lead<span className="text-accent">Mill</span>
         </Link>
-        <nav className="hidden items-center gap-7 text-sm text-muted lg:flex">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} className="transition hover:text-foreground">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <HeaderNav items={nav} />
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={PHONE_HREF}

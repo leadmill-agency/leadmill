@@ -2,20 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Candidate, Check, Report } from "@/lib/grader";
+import type { Candidate, Stage } from "@/lib/grader";
+import { ReportView } from "@/components/grader-report";
+import { Scan, type Live } from "@/components/grader-scan";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 import { getUtms, persistUtms, track } from "@/lib/track";
 
 const inputCls =
   "w-full rounded-[10px] border border-line bg-background px-4 py-3 text-lg outline-none transition focus:border-foreground";
-
-const WAITING = [
-  "Finding your Google listing…",
-  "Running the searches your buyers type…",
-  "Seeing who is above you…",
-  "Opening your website on a phone…",
-  "Scoring your shop…",
-];
 
 type Step = "find" | "pick" | "contact" | "working" | "report" | "limit";
 
@@ -28,15 +22,10 @@ export function Grader() {
   const [contact, setContact] = useState({ fullName: "", phone: "", email: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [report, setReport] = useState<Report | null>(null);
-  const [tick, setTick] = useState(0);
+  // What the server has sent so far: the shop, the shops around it, then the finished report.
+  const [live, setLive] = useState<Live>({});
 
   useEffect(() => persistUtms(), []);
-  useEffect(() => {
-    if (step !== "working") return;
-    const id = setInterval(() => setTick((t) => Math.min(t + 1, WAITING.length - 1)), 4500);
-    return () => clearInterval(id);
-  }, [step]);
 
   async function find(e: React.FormEvent) {
     e.preventDefault();
@@ -65,32 +54,66 @@ export function Grader() {
     e.preventDefault();
     if (!shop) return;
     setError("");
-    setTick(0);
+    setLive({});
     setStep("working");
+    window.scrollTo({ top: 0 });
+    const fail = (message?: string) => {
+      setError(message || "Something went wrong. Please try again.");
+      setStep("contact");
+    };
     try {
       const res = await fetch("/api/grader/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ placeId: shop.id, ...contact, company, utm: getUtms() }),
       });
-      const json = await res.json();
       if (res.status === 429) return setStep("limit");
-      if (!res.ok) {
-        setError(json.error || "Something went wrong. Please try again.");
-        return setStep("contact");
+      if (!res.ok || !res.body) return fail((await res.json().catch(() => ({}))).error);
+
+      // The answer arrives as one JSON line per stage: the shop, the shops around it, then the report.
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let settled = false;
+      const take = (stage: Stage) => {
+        if (stage.type === "shop") return setLive((l) => ({ ...l, shop: stage.shop }));
+        if (stage.type === "field") return setLive((l) => ({ ...l, rivals: stage.rivals, ranks: stage.ranks }));
+        settled = true;
+        if (stage.type === "limit") setStep("limit");
+        else if (stage.type === "error") fail(stage.error);
+        else {
+          setLive((l) => ({ ...l, shop: stage.report.shop, rivals: stage.report.rivals, ranks: stage.report.ranks, report: stage.report }));
+          track("GraderReport", { score: stage.report.score });
+          window.fbq?.("track", "Lead");
+        }
+      };
+      for (;;) {
+        const { done, value } = await reader.read();
+        buffer += decoder.decode(value ?? new Uint8Array(), { stream: !done });
+        let end: number;
+        while ((end = buffer.indexOf("\n")) >= 0) {
+          const line = buffer.slice(0, end).trim();
+          buffer = buffer.slice(end + 1);
+          if (line) take(JSON.parse(line) as Stage);
+        }
+        if (done) break;
       }
-      setReport(json.report);
-      setStep("report");
-      window.scrollTo({ top: 0 });
-      track("GraderReport", { score: json.report.score });
-      window.fbq?.("track", "Lead");
+      if (buffer.trim()) take(JSON.parse(buffer) as Stage);
+      // The connection closed with no report and no message: treat it as a failure.
+      if (!settled) fail();
     } catch {
-      setError("Something went wrong. Please try again.");
-      setStep("contact");
+      fail();
     }
   }
 
-  if (step === "report" && report) return <ReportView report={report} />;
+  // The waiting screen has played through and the report is in.
+  const showReport = () => {
+    setStep("report");
+    window.scrollTo({ top: 0 });
+  };
+
+  if (step === "working") return <Scan live={live} name={shop?.name ?? "your shop"} onDone={showReport} />;
+  if (step === "report" && live.report) return <ReportView report={live.report} />;
 
   const heading =
     step === "pick"
@@ -99,11 +122,9 @@ export function Grader() {
         : "We couldn't find that shop"
       : step === "contact"
         ? "Where should we send your report?"
-        : step === "working"
-          ? `Grading ${shop?.name ?? "your shop"}`
-          : step === "limit"
-            ? "The grader is busy right now"
-            : "Enter your shop's name to see your Google score";
+        : step === "limit"
+          ? "The grader is busy right now"
+          : "Enter your shop's name to see your Google score";
 
   return (
     <section className="flex min-h-[calc(100dvh-4rem)] flex-col bg-panel">
@@ -248,19 +269,6 @@ export function Grader() {
           </form>
         )}
 
-        {step === "working" && (
-          <div className="mt-6" role="status" aria-live="polite">
-            <p className="text-lg text-muted">{WAITING[tick]}</p>
-            <div className="mx-auto mt-6 h-2 max-w-xs overflow-hidden rounded-full bg-panel-2">
-              <div
-                className="h-full rounded-full bg-accent-bright transition-all duration-[4500ms] ease-linear"
-                style={{ width: `${((tick + 1) / WAITING.length) * 100}%` }}
-              />
-            </div>
-            <p className="mt-6 text-sm text-muted">This takes up to a minute. Keep this page open.</p>
-          </div>
-        )}
-
         {step === "limit" && (
           <div className="mt-3">
             <p className="text-lg text-muted">
@@ -283,167 +291,5 @@ export function Grader() {
         )}
       </div>
     </section>
-  );
-}
-
-const verdict = (score: number) =>
-  score >= 80 ? "Strong. A few gaps to close." : score >= 60 ? "Buyers can find you, but you are losing some." : score >= 40 ? "Buyers are finding other shops first." : "Most buyers never see your shop.";
-
-function Mark({ pass }: { pass: boolean | null }) {
-  const cls = pass === null ? "bg-panel-2 text-muted" : pass ? "bg-accent-bright text-accent-ink" : "bg-ink text-white";
-  return (
-    <span aria-hidden className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${cls}`}>
-      {pass === null ? "?" : pass ? "✓" : "✕"}
-    </span>
-  );
-}
-
-function Checks({ title, points, of, checks }: { title: string; points: number; of: number; checks: Check[] }) {
-  return (
-    <div className="rounded-2xl border border-line bg-background p-6 sm:p-8">
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 className="display text-3xl sm:text-4xl">{title}</h2>
-        <p className="display text-2xl text-muted">
-          {points}/{of}
-        </p>
-      </div>
-      <ul className="mt-5 grid gap-4">
-        {checks.map((c) => (
-          <li key={c.label} className="flex items-start gap-3">
-            <Mark pass={c.pass} />
-            <div>
-              <p className="font-semibold leading-snug">
-                {c.label}
-                <span className="sr-only">: {c.pass === null ? "not tested" : c.pass ? "passed" : "failed"}</span>
-              </p>
-              <p className="mt-0.5 text-muted">{c.detail}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function ReportView({ report }: { report: Report }) {
-  const top = report.ranks[0];
-  return (
-    <>
-      <section className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-          <div className="rounded-2xl bg-ink p-8 text-white sm:p-10">
-            <p className="font-medium text-white/70">Your score</p>
-            <p className="display mt-1 text-8xl sm:text-9xl">
-              {report.score}
-              <span className="text-4xl text-white/60">/100</span>
-            </p>
-            <p className="mt-3 text-xl text-white/85">{verdict(report.score)}</p>
-          </div>
-          <div>
-            <p className="font-medium text-accent-text">Report for</p>
-            <h1 className="display mt-2 text-5xl sm:text-6xl">{report.shop.name}</h1>
-            <p className="mt-2 text-muted">{report.shop.address}</p>
-            <p className="mt-6 text-2xl font-semibold">
-              {report.issues} thing{report.issues === 1 ? "" : "s"} to fix.
-            </p>
-            <p className="mt-2 max-w-xl text-lg text-muted">
-              {top.position && top.position <= 3
-                ? `You are #${top.position} when a nearby buyer searches "${top.search}".`
-                : top.position
-                  ? `You are #${top.position} when a nearby buyer searches "${top.search}". Buyers call the top three.`
-                  : `You are not in the top 20 when a nearby buyer searches "${top.search}".`}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Link href="/apply" className="btn-primary text-lg">
-                Book a call to fix it
-              </Link>
-              <a href={PHONE_HREF} className="font-medium text-accent-text">
-                Or call {PHONE_DISPLAY}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-line bg-panel">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 sm:px-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-background p-6 sm:p-8">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="display text-3xl sm:text-4xl">Where you rank on Google</h2>
-              <p className="display text-2xl text-muted">{report.parts.ranking}/40</p>
-            </div>
-            <p className="mt-2 text-muted">Searches made from your shop&apos;s area.</p>
-            <table className="mt-5 w-full text-left">
-              <thead className="sr-only">
-                <tr>
-                  <th>Search</th>
-                  <th>Your position</th>
-                </tr>
-              </thead>
-              <tbody>
-                {report.ranks.map((r) => (
-                  <tr key={r.search} className="border-t border-line">
-                    <td className="py-3 pr-4 font-medium">&ldquo;{r.search}&rdquo;</td>
-                    <td className="py-3 text-right">
-                      <span
-                        className={`inline-block rounded-md px-2.5 py-1 text-sm font-semibold ${
-                          r.position && r.position <= 3 ? "bg-accent-bright text-accent-ink" : r.position ? "bg-panel-2 text-foreground" : "bg-ink text-white"
-                        }`}
-                      >
-                        {r.position ? `#${r.position}` : "Not in top 20"}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="grid content-start gap-6">
-            <div className="rounded-2xl border border-line bg-background p-6 sm:p-8">
-              <h2 className="display text-3xl sm:text-4xl">
-                {report.above.length ? `Above you for "${top.search}"` : `Nobody is above you for "${top.search}"`}
-              </h2>
-              {report.above.length > 0 && (
-                <ol className="mt-5 grid gap-3">
-                  {report.above.map((name, i) => (
-                    <li key={name} className="flex items-center gap-3 text-lg">
-                      <span className="display w-8 text-2xl text-muted">#{i + 1}</span>
-                      <span className="font-semibold">{name}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
-              <p className="mt-5 text-muted">
-                {report.above.length ? "These are the shops a buyer sees before yours." : "Keep it that way: the checks below show where you can still slip."}
-              </p>
-            </div>
-            <Checks title="Your Google listing" points={report.parts.listing} of={30} checks={report.listing} />
-          </div>
-
-          <div className="lg:col-span-2">
-            <Checks title="Your website" points={report.parts.website} of={30} checks={report.website} />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-ink">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-8 px-4 py-16 sm:px-6">
-          <div>
-            <h2 className="display text-5xl text-white sm:text-6xl">We fix all of it for you.</h2>
-            <p className="mt-4 max-w-xl text-lg text-white/75">
-              A website built to win quotes, a page for every sign you make and every town you
-              serve, your Google listing kept up, and ads when you want more. Free for 14 days.
-            </p>
-          </div>
-          <Link
-            href="/apply"
-            className="inline-block rounded-[10px] bg-white px-8 py-4 text-lg font-medium text-ink transition hover:opacity-90"
-          >
-            Book a call
-          </Link>
-        </div>
-      </section>
-    </>
   );
 }

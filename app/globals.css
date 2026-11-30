@@ -14,6 +14,7 @@
   --accent-ink: oklch(0.25 0.05 70);
   --ink: oklch(0.23 0.02 262);
   --danger: oklch(0.55 0.19 25);
+  --good: oklch(0.5 0.13 152); /* pass green: 4.5:1 on white */
 }
 
 @theme inline {
@@ -29,6 +30,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-ink: var(--ink);
   --color-danger: var(--danger);
+  --color-good: var(--good);
   --font-sans: var(--font-geist);
 }
 
@@ -137,3 +139,95 @@ select,
 textarea {
   color-scheme: light;
 }
+
+/* Grader waiting screen: findings pop in one at a time. Visible by default; motion only enhances. */
+@keyframes scan-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes scan-pin {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes scan-ping {
+  from {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+@keyframes scan-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scan-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+.scan-pop {
+  animation: scan-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.scan-pin {
+  animation: scan-pin 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.scan-ping {
+  animation: scan-ping 1.8s ease-out infinite;
+}
+.scan-fade {
+  animation: scan-fade 0.6s ease both;
+}
+/* The first word of the waiting-screen heading: a slow light sweep, so the page reads as working. */
+.scan-word {
+  background: linear-gradient(90deg, var(--accent-text) 0 40%, var(--accent-bright) 50%, var(--accent-text) 60% 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: scan-shimmer 1.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-pop,
+  .scan-fade {
+    animation: none;
+  }
+  .scan-pin {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+  .scan-ping {
+    display: none;
+  }
+  .scan-word {
+    animation: none;
+    background: none;
+    color: var(--accent-text);
+  }
+}
+

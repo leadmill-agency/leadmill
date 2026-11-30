@@ -11,7 +11,7 @@ import { faqItems, heroStats, whatWeDo } from "@/lib/offer";
 const plans = [
   {
     name: "Core",
-    price: "$399",
+    price: "$499",
     blurb: "Get found and turn more visitors into sign quotes.",
     spend: null as string | null,
     lead: null as string | null,
@@ -77,7 +77,7 @@ export default function Home() {
             </h1>
             <p className="rise-2 mt-5 max-w-xl text-lg text-muted sm:text-xl">
               A website that wins quotes, SEO, AI search and a CRM, with ads when you want more.
-              Done for you by people who run a sign shop. Free for 14 days, then from $399 a month.
+              Done for you by people who run a sign shop. Free for 14 days, then from $499 a month.
             </p>
             <dl className="rise-2 mt-6 grid max-w-xl grid-cols-3 gap-x-6 border-y border-line py-4">
               {heroStats.map((s) => (

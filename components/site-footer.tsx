@@ -54,7 +54,7 @@ export function SiteFooter() {
             Lead<span className="text-accent">Mill</span>
           </p>
           <p className="mt-3 max-w-xs text-sm text-muted">
-            The marketing department for sign shops. Website, SEO, AI search and a CRM from $399
+            The marketing department for sign shops. Website, SEO, AI search and a CRM from $499
             a month, with ads on Growth. Free for 14 days. No contract.
           </p>
         </div>

@@ -8,7 +8,7 @@ export const faqItems = [
   },
   {
     q: "How much does it cost?",
-    a: "Nothing for the first 14 days. Then Core is $399 a month, or Growth is $800 a month and includes everything in Core. Your card is charged 14 days after you enter it, unless you cancel by email before then. On Growth you also pay Facebook and Google directly for your ads. There are no setup fees and no hourly billing.",
+    a: "Nothing for the first 14 days. Then Core is $499 a month, or Growth is $800 a month and includes everything in Core. Your card is charged 14 days after you enter it, unless you cancel by email before then. On Growth you also pay Facebook and Google directly for your ads. There are no setup fees and no hourly billing.",
   },
   {
     q: "Is there a contract?",

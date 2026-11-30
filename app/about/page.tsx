@@ -37,7 +37,7 @@ const sections = [
     h: "How does Leadmill work with a company?",
     p: [
       "Every lead goes to you and nobody else. Your domain, Google profile, ad accounts and leads stay yours. The website becomes yours with your first payment after the trial.",
-      "The first 14 days are free, and they are the full work. After that it is $399 a month for Core, or $800 a month for Growth with ads, with no contract. On Growth you pay Facebook and Google directly for your ads.",
+      "The first 14 days are free, and they are the full work. After that it is $499 a month for Core, or $800 a month for Growth with ads, with no contract. On Growth you pay Facebook and Google directly for your ads.",
     ],
   },
   {

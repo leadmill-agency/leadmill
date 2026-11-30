@@ -23,7 +23,7 @@ export function CtaSection({
               Book a call
             </Link>
           </div>
-          <p className="mt-3 text-sm text-white/60">No contract. Core from $399 a month after 14 days.</p>
+          <p className="mt-3 text-sm text-white/60">No contract. Core from $499 a month after 14 days.</p>
         </div>
       </div>
     </section>

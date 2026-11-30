@@ -52,7 +52,7 @@ export default function ContactPage() {
           <Link href="/apply" className="btn-primary text-lg">
             Book a call
           </Link>
-          <p className="text-muted">Free for 14 days, then from $399 a month. No contract.</p>
+          <p className="text-muted">Free for 14 days, then from $499 a month. No contract.</p>
         </div>
       </section>
     </>

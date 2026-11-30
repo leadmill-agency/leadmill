@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Book a Call",
   alternates: { canonical: "/apply" },
   description:
-    "Book a 30-minute call. A website, SEO, AI search and a CRM for sign shops, with ads on Growth. Free for 14 days, then from $399 a month.",
+    "Book a 30-minute call. A website, SEO, AI search and a CRM for sign shops, with ads on Growth. Free for 14 days, then from $499 a month.",
 };
 
 const calendarUrl = process.env.NEXT_PUBLIC_CALENDAR_URL;
@@ -26,7 +26,7 @@ const embedUrl =
 // The offer in four lines, so nobody books a call without knowing the price.
 const offerFacts = [
   { t: "Free for 14 days", d: "The full work, not a sample." },
-  { t: "Then $399 a month", d: "Or $800 with ads. No contract." },
+  { t: "Then $499 a month", d: "Or $800 with ads. No contract." },
   { t: "On Growth, you pay for the ads", d: "Facebook and Google, on your own card." },
   { t: "Every lead is yours", d: "Sent to you and nobody else." },
 ];

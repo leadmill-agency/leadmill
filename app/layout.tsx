@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Leadmill",
   },
   description:
-    "Marketing for sign shops, done for you: a website that wins quotes, SEO, AI search and a CRM, with ads on Growth. Free for 14 days, then from $399 a month.",
+    "Marketing for sign shops, done for you: a website that wins quotes, SEO, AI search and a CRM, with ads on Growth. Free for 14 days, then from $499 a month.",
 };
 
 const display = Barlow_Condensed({

@@ -5,17 +5,21 @@ import type { RankRow, Report, Rival, ShopCard } from "@/lib/grader";
 import { Stars } from "@/components/grader-report";
 
 /** What has arrived from the server so far. */
-export type Live = { shop?: ShopCard; rivals?: Rival[]; ranks?: RankRow[]; report?: Report };
+export type Live = { shop?: ShopCard; aiQuestions?: string[]; rivals?: Rival[]; ranks?: RankRow[]; report?: Report };
 
 // Each step stays up for at least `ms`, and does not end until the data it shows has arrived.
-const STEPS: { first: string; rest: string; ms: number; needs: keyof Live }[] = [
-  { first: "Finding", rest: "your shop on Google", ms: 4000, needs: "shop" },
-  { first: "Scanning", rest: "the sign shops near you", ms: 6500, needs: "rivals" },
-  { first: "Reading", rest: "your Google listing", ms: 5000, needs: "shop" },
-  { first: "Running", rest: "the searches buyers type", ms: 7500, needs: "ranks" },
-  { first: "Opening", rest: "your website on a phone", ms: 5500, needs: "report" },
-  { first: "Adding up", rest: "your score", ms: 3500, needs: "report" },
+type StepId = "find" | "map" | "listing" | "searches" | "ai" | "site" | "score";
+const STEPS: { id: StepId; first: string; rest: string; ms: number; needs: keyof Live }[] = [
+  { id: "find", first: "Finding", rest: "your shop on Google", ms: 4000, needs: "shop" },
+  { id: "map", first: "Scanning", rest: "the sign shops near you", ms: 6500, needs: "rivals" },
+  { id: "listing", first: "Reading", rest: "your Google listing", ms: 5000, needs: "shop" },
+  { id: "searches", first: "Running", rest: "the searches buyers type", ms: 7500, needs: "ranks" },
+  { id: "ai", first: "Asking", rest: "ChatGPT who it recommends", ms: 6000, needs: "report" },
+  { id: "site", first: "Opening", rest: "your website on a phone", ms: 5500, needs: "report" },
+  { id: "score", first: "Adding up", rest: "your score", ms: 3500, needs: "report" },
 ];
+/** The AI step only plays when the server says it is asking the AI. */
+const stepsFor = (live: Live) => STEPS.filter((s) => s.id !== "ai" || (live.aiQuestions?.length ?? 0) > 0);
 
 // ---------- The map ----------
 
@@ -233,6 +237,24 @@ function SiteStep({ shop }: { shop: ShopCard }) {
   );
 }
 
+function AiStep({ questions }: { questions: string[] }) {
+  const done = useCount(questions.length, 1700);
+  return (
+    <div className={card}>
+      <ul className="grid gap-4">
+        {questions.map((q, i) => (
+          <li key={q} className={`flex items-start gap-3 ${i > done ? "invisible" : ""}`}>
+            <span className="mt-0.5">
+              <Tick on={i < done} />
+            </span>
+            <span className="font-medium leading-snug">&ldquo;{q}&rdquo;</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ScoreStep() {
   return (
     <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-full bg-background shadow-[0_18px_50px_-20px_oklch(0.23_0.02_262/0.35)]">
@@ -258,8 +280,9 @@ export function Scan({ live, name, onDone }: { live: Live; name: string; onDone:
     let entered = Date.now();
     const id = setInterval(() => {
       const now = Date.now();
-      if (now - entered >= STEPS[step].ms && liveRef.current[STEPS[step].needs] !== undefined) {
-        if (step === STEPS.length - 1) {
+      const steps = stepsFor(liveRef.current);
+      if (now - entered >= steps[step].ms && liveRef.current[steps[step].needs] !== undefined) {
+        if (step === steps.length - 1) {
           clearInterval(id);
           doneRef.current();
           return;
@@ -272,21 +295,23 @@ export function Scan({ live, name, onDone }: { live: Live; name: string; onDone:
     return () => clearInterval(id);
   }, []);
 
-  const ready = live[STEPS[at].needs] !== undefined;
-  const left = STEPS.slice(at + 1).reduce((sum, s) => sum + s.ms, 0) + Math.max(0, STEPS[at].ms - inStep);
-  const overdue = inStep >= STEPS[at].ms && !ready;
+  const steps = stepsFor(live);
+  const step = steps[Math.min(at, steps.length - 1)];
+  const ready = live[step.needs] !== undefined;
+  const left = steps.slice(at + 1).reduce((sum, s) => sum + s.ms, 0) + Math.max(0, step.ms - inStep);
+  const overdue = inStep >= step.ms && !ready;
+  const onMap = step.id === "find" || step.id === "map";
   const others = (live.rivals ?? []).filter((r) => !r.you).length;
-  const found = useCount(at >= 1 ? others : 0, 280);
-  const step = STEPS[at];
+  const found = useCount(step.id === "map" ? others : 0, 280);
 
   return (
     <section className="relative flex min-h-[calc(100dvh-4rem)] flex-col overflow-hidden bg-panel">
-      <ScanMap shop={live.shop} rivals={at >= 1 ? live.rivals : undefined} dim={at >= 2} />
+      <ScanMap shop={live.shop} rivals={step.id === "find" ? undefined : live.rivals} dim={!onMap} />
 
       <div className="relative z-10 px-4 pt-6 text-center sm:px-6 sm:pt-8" role="status" aria-live="polite">
         <div className="relative mx-auto flex max-w-5xl items-center justify-center">
-          <ol aria-label={`Step ${at + 1} of ${STEPS.length}`} className="flex items-center gap-2">
-            {STEPS.map((s, i) => (
+          <ol aria-label={`Step ${at + 1} of ${steps.length}`} className="flex items-center gap-2">
+            {steps.map((s, i) => (
               <li key={s.rest} className={`rounded-full transition-all duration-500 ${i < at ? "h-2 w-2 bg-ink" : i === at ? "h-2.5 w-7 bg-accent-bright" : "h-2 w-2 bg-ink/15"}`} />
             ))}
           </ol>
@@ -299,15 +324,16 @@ export function Scan({ live, name, onDone }: { live: Live; name: string; onDone:
         <p className="sr-only">Grading {name}. Keep this page open.</p>
       </div>
 
-      <div key={at} className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6">
-        {at === 2 && live.shop && <ListingStep shop={live.shop} />}
-        {at === 3 && live.ranks && <SearchStep ranks={live.ranks} />}
-        {at === 4 && live.shop && <SiteStep shop={live.shop} />}
-        {at === 5 && <ScoreStep />}
+      <div key={step.id} className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6">
+        {step.id === "listing" && live.shop && <ListingStep shop={live.shop} />}
+        {step.id === "searches" && live.ranks && <SearchStep ranks={live.ranks} />}
+        {step.id === "ai" && live.aiQuestions && <AiStep questions={live.aiQuestions} />}
+        {step.id === "site" && live.shop && <SiteStep shop={live.shop} />}
+        {step.id === "score" && <ScoreStep />}
       </div>
 
       <div className="relative z-10 px-4 pb-8 text-center sm:px-6">
-        {at === 1 && live.rivals && (
+        {step.id === "map" && live.rivals && (
           <p className="scan-pop mx-auto inline-block rounded-full bg-background/95 px-5 py-2.5 text-lg font-semibold shadow-sm">
             {found} sign shop{found === 1 ? "" : "s"} found near you
           </p>

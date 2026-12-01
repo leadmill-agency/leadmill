@@ -84,7 +84,7 @@ const report: Report = {
   shop,
   score: 44,
   parts: { ranking: 19, listing: 13, website: 12 },
-  issues: 20,
+  issues: 22,
   ranks,
   above: ["Buckeye Sign Co", "Champion City Signs", "Clark County Graphics"],
   rivals,
@@ -97,11 +97,44 @@ const report: Report = {
     screenshot: null,
     loadSeconds: 6.2,
   },
+  ai: {
+    engine: "ChatGPT",
+    askedOn: "2026-12-01",
+    answers: [
+      {
+        question: "What is the best sign company in Springfield, OH?",
+        named: false,
+        youAt: null,
+        shops: ["Buckeye Sign Co", "Champion City Signs", "Clark County Graphics", "Northside Sign and Print"],
+        sources: [
+          { url: "https://www.yelp.com/", site: "yelp.com" },
+          { url: "https://www.bbb.org/", site: "bbb.org" },
+        ],
+      },
+      {
+        question: "Who makes custom business signs in Springfield, OH?",
+        named: true,
+        youAt: 1,
+        shops: ["Buckeye Sign Co", "Main Street Signs", "Lagonda Signworks"],
+        sources: [{ url: "https://www.google.com/maps", site: "google.com" }],
+      },
+      {
+        question: "I am opening a store in Springfield, OH. Which local sign shop should I call for a storefront sign?",
+        named: false,
+        youAt: null,
+        shops: ["Champion City Signs", "Buckeye Sign Co", "Mad River Wraps"],
+        sources: [
+          { url: "https://www.yelp.com/", site: "yelp.com" },
+          { url: "https://www.thumbtack.com/", site: "thumbtack.com" },
+        ],
+      },
+    ],
+  },
 };
 
 /** [milliseconds to wait before sending, the stage]. Roughly the pace of a real run. */
 export const sampleStages: [number, Stage][] = [
-  [900, { type: "shop", shop }],
+  [900, { type: "shop", shop, aiQuestions: report.ai!.answers.map((a) => a.question) }],
   [1400, { type: "field", rivals, ranks }],
   [9000, { type: "report", report }],
 ];

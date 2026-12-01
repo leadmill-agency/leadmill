@@ -76,7 +76,7 @@ export function Grader() {
       let buffer = "";
       let settled = false;
       const take = (stage: Stage) => {
-        if (stage.type === "shop") return setLive((l) => ({ ...l, shop: stage.shop }));
+        if (stage.type === "shop") return setLive((l) => ({ ...l, shop: stage.shop, aiQuestions: stage.aiQuestions }));
         if (stage.type === "field") return setLive((l) => ({ ...l, rivals: stage.rivals, ranks: stage.ranks }));
         settled = true;
         if (stage.type === "limit") setStep("limit");

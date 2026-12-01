@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Check, Report, Rival } from "@/lib/grader";
+import type { AiAnswer, Check, Report, Rival } from "@/lib/grader";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
-const tone = (share: number) => (share >= 0.75 ? "good" : share >= 0.5 ? "warn" : "bad");
+// A part has to be nearly clean to read as strong: one or two real gaps and it "needs work".
+const tone = (share: number) => (share >= 0.85 ? "good" : share >= 0.6 ? "warn" : "bad");
 const toneText = { good: "text-good", warn: "text-accent-text", bad: "text-danger" };
 const toneBar = { good: "bg-good", warn: "bg-accent-bright", bad: "bg-danger" };
 const toneWord = { good: "Strong", warn: "Needs work", bad: "Weak" };
@@ -317,6 +318,49 @@ function SiteCard({ report }: { report: Report }) {
   );
 }
 
+/** One question we put to the AI: whether it named this shop, who it named, and what it read. */
+function AiCard({ answer }: { answer: AiAnswer }) {
+  return (
+    <li className={`rounded-2xl border p-5 sm:p-6 ${answer.named ? "border-line bg-background" : "border-danger/25 bg-danger/[0.04]"}`}>
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+        <p className="max-w-xl text-lg font-semibold leading-snug">&ldquo;{answer.question}&rdquo;</p>
+        <span className={`shrink-0 rounded-md px-2.5 py-1 text-sm font-semibold ${answer.named ? "bg-good text-white" : "bg-danger text-white"}`}>
+          {answer.named ? "It named you" : "It did not name you"}
+        </span>
+      </div>
+      {answer.shops.length > 0 && (
+        <>
+          <p className="mt-4 text-sm font-medium text-muted">It named these shops, in this order:</p>
+          <ol className="mt-2 grid gap-1.5">
+            {answer.shops.map((n, i) => (
+              <li key={n} className="flex items-baseline gap-3">
+                <span className="w-5 shrink-0 text-right font-semibold text-muted">{i + 1}</span>
+                <span className={answer.youAt === i ? "rounded bg-accent-bright/30 px-1.5 font-semibold" : "font-medium"}>
+                  {n}
+                  {answer.youAt === i && <span className="ml-2 rounded-md bg-ink px-2 py-0.5 align-middle text-xs font-semibold text-white">You</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      {answer.sources.length > 0 && (
+        <p className="mt-4 text-sm text-muted">
+          It read:{" "}
+          {answer.sources.map((src, i) => (
+            <span key={src.url}>
+              {i > 0 && ", "}
+              <a href={src.url} target="_blank" rel="noreferrer nofollow" className="underline underline-offset-2">
+                {src.site}
+              </a>
+            </span>
+          ))}
+        </p>
+      )}
+    </li>
+  );
+}
+
 export function ReportView({ report }: { report: Report }) {
   const top = report.ranks[0];
   const inTop3 = report.ranks.filter((r) => r.position !== null && r.position <= 3).length;
@@ -330,13 +374,18 @@ export function ReportView({ report }: { report: Report }) {
     ahead === 0
       ? `You are the first shop buyers see for "${top.search}".`
       : ahead === null
-        ? `20 or more shops show up before you when a buyer nearby searches "${top.search}".`
-        : `${plural(ahead, "shop")} ${ahead === 1 ? "shows" : "show"} up before you when a buyer nearby searches "${top.search}".`;
+        ? `20 or more shops show up before you when a buyer 5 miles away searches "${top.search}".`
+        : `${plural(ahead, "shop")} ${ahead === 1 ? "shows" : "show"} up before you when a buyer 5 miles away searches "${top.search}".`;
   const tiles = [
     { href: "#found", label: "Getting found on Google", points: report.parts.ranking, of: 40 },
     { href: "#listing", label: "Your Google listing", points: report.parts.listing, of: 30 },
     { href: "#website", label: "Your website", points: report.parts.website, of: 30 },
   ];
+  const ai = report.ai;
+  const aiNamed = ai ? ai.answers.filter((a) => a.named).length : 0;
+  const aiTone = ai ? (aiNamed === ai.answers.length ? "good" : aiNamed > 0 ? "warn" : "bad") : "bad";
+  const partsTotal = ai ? 4 : 3;
+  const city = report.shop.address.split(",").slice(-3, -2)[0]?.trim() || "your city";
 
   return (
     <>
@@ -363,8 +412,8 @@ export function ReportView({ report }: { report: Report }) {
             </div>
           </div>
 
-          <p className="mt-10 font-semibold">Your score has three parts. Tap one to see it.</p>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+          <p className="mt-10 font-semibold">{ai ? "Your score has three parts, plus an AI test. Tap one to see it." : "Your score has three parts. Tap one to see it."}</p>
+          <ul className={`mt-3 grid gap-3 ${ai ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
             {tiles.map((t) => {
               const k = tone(t.points / t.of);
               return (
@@ -383,6 +432,23 @@ export function ReportView({ report }: { report: Report }) {
                 </li>
               );
             })}
+            {ai && (
+              <li>
+                <a href="#ai" className="block rounded-2xl border border-line p-5 transition hover:border-foreground">
+                  <span className="block font-medium">Named by {ai.engine}</span>
+                  <span className="mt-2 block">
+                    <span className={`display text-4xl ${toneText[aiTone]}`}>{aiNamed}</span>
+                    <span className="display text-xl text-muted"> of {ai.answers.length}</span>
+                  </span>
+                  <span aria-hidden className="mt-3 block h-2 overflow-hidden rounded-full bg-panel-2">
+                    <span className={`block h-full rounded-full ${toneBar[aiTone]}`} style={{ width: `${Math.max(4, (aiNamed / ai.answers.length) * 100)}%` }} />
+                  </span>
+                  <span className={`mt-2 block text-sm font-semibold ${toneText[aiTone]}`}>
+                    {aiNamed === 0 ? "It never named you" : aiNamed === ai.answers.length ? "Named every time" : "Named some of the time"}
+                  </span>
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </section>
@@ -413,15 +479,15 @@ export function ReportView({ report }: { report: Report }) {
 
       <Section
         id="found"
-        step="Part 1 of 3"
+        step={`Part 1 of ${partsTotal}`}
         title="Getting found on Google"
-        lead="We searched Google the way a buyer near your shop would. Most buyers call one of the first three shops they see."
+        lead="We searched Google from two spots about 5 miles from your shop, one on each side, the way buyers across your area do. We show the lower of your two results. Most buyers call one of the first three shops they see."
         points={report.parts.ranking}
         of={40}
       >
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h3 className="text-xl font-semibold">Who a buyer sees for &ldquo;{top.search}&rdquo;</h3>
+            <h3 className="text-xl font-semibold">Who a buyer 5 miles away sees for &ldquo;{top.search}&rdquo;</h3>
             <p className="mt-1 text-muted">{report.above.length ? "These shops are shown before yours." : "Nobody is shown before you."}</p>
             <div className="mt-4">
               <Lineup report={report} />
@@ -452,7 +518,7 @@ export function ReportView({ report }: { report: Report }) {
 
       <Section
         id="listing"
-        step="Part 2 of 3"
+        step={`Part 2 of ${partsTotal}`}
         title="Your Google listing"
         lead="This is the box with your name, stars and phone number that shows up on Google and Google Maps. Buyers read it before they call."
         points={report.parts.listing}
@@ -466,7 +532,7 @@ export function ReportView({ report }: { report: Report }) {
 
       <Section
         id="website"
-        step="Part 3 of 3"
+        step={`Part 3 of ${partsTotal}`}
         title="Your website"
         lead={
           report.site
@@ -500,6 +566,49 @@ export function ReportView({ report }: { report: Report }) {
         </div>
       </Section>
 
+      {ai && (
+        <section id="ai" className="scroll-mt-20 border-b border-line">
+          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+              <div className="max-w-2xl">
+                <p className="eyebrow">Part 4 of 4</p>
+                <h2 className="display mt-2 text-4xl sm:text-5xl">Getting named by {ai.engine}</h2>
+                <p className="mt-3 text-lg text-muted">
+                  More buyers now ask an AI instead of searching. We asked the AI behind {ai.engine} three questions a buyer in {city} would ask, and wrote down who it named.
+                </p>
+              </div>
+              <p className="text-right">
+                <span className={`display text-4xl ${toneText[aiTone]}`}>{aiNamed}</span>
+                <span className="display text-2xl text-muted"> of {ai.answers.length}</span>
+                <span className={`block text-sm font-semibold ${toneText[aiTone]}`}>answers named you</span>
+              </p>
+            </div>
+            <ul className="mt-8 grid gap-3">
+              {ai.answers.map((a) => (
+                <AiCard key={a.question} answer={a} />
+              ))}
+            </ul>
+            {aiNamed < ai.answers.length && (
+              <dl className="mt-6 grid gap-2 rounded-2xl border border-line p-5 sm:p-6">
+                <div>
+                  <dt className="inline font-semibold">Why it matters: </dt>
+                  <dd className="inline text-muted">A buyer who asks an AI gets a short list of shops and calls one of them. If you are not on the list, you never hear about the job.</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold">How to fix it: </dt>
+                  <dd className="inline text-muted">
+                    An AI builds its answer from what it reads online: your website, your reviews and business listings. Give it more to read: a page for each kind of sign, more reviews, and the same name, address and phone number everywhere.
+                  </dd>
+                </div>
+              </dl>
+            )}
+            <p className="mt-5 text-sm text-muted">
+              Asked on {ai.askedOn}, with web search on. An AI can answer differently each time it is asked, so this part is not in your score.
+            </p>
+          </div>
+        </section>
+      )}
+
       <section className="bg-ink">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
           <h2 className="display text-5xl text-white sm:text-6xl">We fix all of it for you.</h2>
@@ -507,11 +616,12 @@ export function ReportView({ report }: { report: Report }) {
             A website built to win quotes, a page for every sign you make and every town you serve,
             your Google listing kept up, and ads when you want more.
           </p>
-          <ul className="mt-8 grid gap-3 text-white sm:grid-cols-3">
+          <ul className={`mt-8 grid gap-3 text-white ${ai ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
             {[
               ["Getting found on Google", "A page for every kind of sign and every town, so you show up for more searches."],
               ["Your Google listing", "Photos, categories and a steady flow of new reviews."],
               ["Your website", "Fast on a phone, with a quote form that asks for the sign type, size and photos."],
+              ...(ai ? [["Getting named by AI", "Pages, reviews and listings an AI can read, so it has reasons to name you."]] : []),
             ].map(([t, d]) => (
               <li key={t} className="rounded-2xl border border-white/15 p-5">
                 <p className="font-semibold">{t}</p>

@@ -13,6 +13,7 @@ const COST = {
   details: 0.025, // one place with rating, hours, phone and website
   rankIds: 0.005, // text search, ids only
   rankNames: 0.04, // one text search with names, map positions, ratings and review counts
+  ai: 0.05, // one question to the AI with web search: a $0.01 search fee plus what it reads
 };
 const MONTHLY_CAP = Number(process.env.GRADER_MONTHLY_CAP || 100);
 const PER_IP_SEARCHES_A_DAY = 12;
@@ -61,6 +62,16 @@ export type ShopCard = {
 export type Rival = { name: string; lat: number; lng: number; rating: number | null; reviews: number | null; position: number; you: boolean };
 /** What Google would show for the shop's homepage, plus a phone picture when Google's speed test gave one. */
 export type SitePreview = { url: string; title: string; description: string; screenshot: string | null; loadSeconds: number | null };
+/** One buyer question put to the AI, and who it named. */
+export type AiAnswer = {
+  question: string;
+  named: boolean;
+  shops: string[];
+  /** Where this shop sits in `shops` (0 is first), or null when it is not in the list. */
+  youAt: number | null;
+  sources: { url: string; site: string }[];
+};
+export type AiPart = { engine: string; askedOn: string; answers: AiAnswer[] };
 export type Report = {
   shop: ShopCard;
   score: number;
@@ -72,10 +83,12 @@ export type Report = {
   listing: Check[];
   website: Check[];
   site: SitePreview | null;
+  /** Missing when no AI key is set or the AI did not answer in time. Not part of the score. */
+  ai: AiPart | null;
 };
 /** The report is sent in stages so the waiting screen can show real findings as they arrive. */
 export type Stage =
-  | { type: "shop"; shop: ShopCard }
+  | { type: "shop"; shop: ShopCard; aiQuestions: string[] }
   | { type: "field"; rivals: Rival[]; ranks: RankRow[] }
   | { type: "report"; report: Report }
   | { type: "limit" }
@@ -171,7 +184,8 @@ async function saveLead(lead: Lead, report: Report) {
   const top = report.ranks[0];
   const notes =
     `Grader score ${report.score}/100. "${top.search}": ${top.position ? `#${top.position}` : "not in top 20"}. ` +
-    `Failed: ${failed.join("; ") || "nothing"}.`;
+    `Failed: ${failed.join("; ") || "nothing"}.` +
+    (report.ai ? ` ${report.ai.engine} named them in ${report.ai.answers.filter((x) => x.named).length} of ${report.ai.answers.length} answers.` : "");
   const values: Record<string, string> = {
     submittedAt: new Date().toISOString().slice(0, 10),
     fullName: lead.fullName,
@@ -662,10 +676,135 @@ function listingChecks(d: Details, ahead: Rival[]): Check[] {
   return checks;
 }
 
+// A heavy check counts for more than a light one: a missing quote form costs more than a missing photo label.
 const share = (checks: Check[]) => {
   const judged = checks.filter((c) => c.pass !== null);
-  return judged.length ? judged.filter((c) => c.pass).length / judged.length : 0;
+  const total = judged.reduce((sum, c) => sum + c.weight, 0);
+  return total ? judged.filter((c) => c.pass).reduce((sum, c) => sum + c.weight, 0) / total : 0;
 };
+
+// ---------- Asking the AI ----------
+
+const AI_MODEL = process.env.GRADER_AI_MODEL || "gpt-6.2-sol";
+const AI_ENGINE = "ChatGPT";
+
+/** The questions a sign buyer in this city would put to an AI assistant. */
+function aiQuestions(city: string, state: string): string[] {
+  const place = [city, state].filter(Boolean).join(", ");
+  if (!process.env.OPENAI_API_KEY || !place) return [];
+  return [
+    `What is the best sign company in ${place}?`,
+    `Who makes custom business signs in ${place}?`,
+    `I am opening a store in ${place}. Which local sign shop should I call for a storefront sign?`,
+  ];
+}
+
+const plainName = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\b(llc|inc|co|corp|company|ltd|the)\b/g, " ")
+    .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g, (w) => String(NUMBER_WORDS.indexOf(w) + 1))
+    .replace(/\b([a-z]{3,})s\b/g, "$1") // "signs" and "sign" are the same word here
+    .replace(/\s+/g, " ")
+    .trim();
+const NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+/** True when two business names are the same shop written two ways. */
+export function sameShop(a: string, b: string) {
+  const x = plainName(a);
+  const y = plainName(b);
+  if (!x || !y) return false;
+  if (x === y || (x.length >= 8 && y.includes(x)) || (y.length >= 8 && x.includes(y))) return true;
+  const xs = new Set(x.split(" "));
+  const ys = new Set(y.split(" "));
+  const shared = [...xs].filter((w) => ys.has(w)).length;
+  return shared >= 2 && shared / Math.min(xs.size, ys.size) >= 0.8 && shared / Math.max(xs.size, ys.size) >= 0.6;
+}
+
+/** The shop names from a numbered answer: "1. **Acme Signs** - reason" gives "Acme Signs". */
+export function namesFromAnswer(text: string): string[] {
+  const names: string[] = [];
+  for (const line of text.split("\n")) {
+    const m = line.match(/^\s*(?:\d+[.)]|[-*•])\s+(.+)$/);
+    if (!m) continue;
+    const name = m[1]
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") // [name](link) -> name
+      .replace(/\*\*|__|`/g, "")
+      .split(/\s+[-–—:]\s+|:\s+|\s+\(/)[0]
+      .trim();
+    if (name.length >= 3 && name.length <= 80 && !names.includes(name)) names.push(name);
+  }
+  return names.slice(0, 6);
+}
+
+type AiResponse = {
+  output?: { type: string; content?: { type: string; text?: string; annotations?: { type: string; url?: string }[] }[] }[];
+};
+
+async function askAi(question: string, shopName: string, city: string, state: string): Promise<AiAnswer | null> {
+  try {
+    const res = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      signal: AbortSignal.timeout(32_000),
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+      body: JSON.stringify({
+        model: AI_MODEL,
+        input: `${question} Name up to five local shops, best first. Answer as a numbered list: the shop's name, then a dash, then one short reason.`,
+        tools: [
+          {
+            type: "web_search",
+            search_context_size: "low",
+            user_location: { type: "approximate", country: "US", ...(city ? { city } : {}), ...(state ? { region: state } : {}) },
+          },
+        ],
+        tool_choice: "required",
+      }),
+    });
+    if (!res.ok) {
+      console.error("grader ai:", res.status, (await res.text()).slice(0, 300));
+      return null;
+    }
+    const json = (await res.json()) as AiResponse;
+    const parts = (json.output ?? []).filter((o) => o.type === "message").flatMap((o) => o.content ?? []).filter((c) => c.type === "output_text");
+    const text = parts.map((c) => c.text ?? "").join("\n");
+    if (!text.trim()) return null;
+    const shops = namesFromAnswer(text);
+    const sources: AiAnswer["sources"] = [];
+    for (const a of parts.flatMap((c) => c.annotations ?? [])) {
+      if (a.type !== "url_citation" || !a.url) continue;
+      try {
+        const site = new URL(a.url).host.replace(/^www\./, "");
+        if (!sources.some((x) => x.site === site)) sources.push({ url: a.url, site });
+      } catch {}
+    }
+    const youAt = shops.findIndex((n) => sameShop(n, shopName));
+    return {
+      question,
+      named: youAt >= 0 || (plainName(shopName).length >= 8 && plainName(text).includes(plainName(shopName))),
+      shops,
+      youAt: youAt >= 0 ? youAt : null,
+      sources: sources.slice(0, 5),
+    };
+  } catch (e) {
+    console.error("grader ai:", e);
+    return null;
+  }
+}
+
+// ---------- Where the searches are made from ----------
+
+// Google favours the shop nearest the person searching. Searching from the shop's own door would
+// flatter every shop, so the searches run from two spots about 5 miles away, one on each side.
+const AWAY_KM = 8;
+function away(from: { latitude: number; longitude: number }, bearing: number) {
+  const rad = (bearing * Math.PI) / 180;
+  return {
+    latitude: from.latitude + (AWAY_KM * Math.cos(rad)) / 111.32,
+    longitude: from.longitude + (AWAY_KM * Math.sin(rad)) / (111.32 * Math.cos((from.latitude * Math.PI) / 180)),
+  };
+}
 
 /** Builds the report. `emit` receives each stage as soon as it is known. */
 export async function buildReport(placeId: string, lead: Lead, ip: string, emit: (stage: Stage) => void = () => {}): Promise<Report> {
@@ -689,30 +828,47 @@ export async function buildReport(placeId: string, lead: Lead, ip: string, emit:
     photos: d.photos?.length ?? 0,
     hasHours: !!d.regularOpeningHours?.weekdayDescriptions?.length,
   };
-  emit({ type: "shop", shop });
+  // "Houston" and "TX" from "… , Houston, TX 77001, USA"
+  const addressParts = (d.formattedAddress ?? "").split(",").map((p) => p.trim());
+  const cityWord = addressParts.slice(-3, -2)[0] ?? "";
+  const stateWord = (addressParts.slice(-2, -1)[0] ?? "").split(" ")[0] ?? "";
+  const questions = aiQuestions(cityWord, stateWord);
+  emit({ type: "shop", shop, aiQuestions: questions });
 
-  // "Houston" from "… , Houston, TX 77001, USA"
-  const cityWord = (d.formattedAddress ?? "").split(",").slice(-3, -2)[0]?.trim() ?? "";
-  // The website checks are the slow part, so they start now and run beside the searches.
+  // The website checks and the AI questions are the slow parts, so they start now and run beside the searches.
   const websiteJob = websiteChecks(d.websiteUri ?? null, cityWord);
+  const aiJob = Promise.all(questions.map((q) => askAi(q, shop.name, cityWord, stateWord)));
 
-  const bias = { circle: { center: d.location, radius: 15_000 } };
-  // Only the first search asks for more than ids: it is the one the report shows shop by shop.
+  // Two spots about 5 miles from the shop, on opposite sides. Only the first search asks for
+  // more than ids: it is the one the report shows shop by shop.
+  const spots = [away(d.location, 45), away(d.location, 225)];
   const rankResults = await Promise.all(
     RANK_SEARCHES.map((search, i) =>
-      places("places:searchText", i === 0 ? "places.id,places.displayName,places.location,places.rating,places.userRatingCount" : "places.id", {
-        textQuery: search,
-        maxResultCount: 20,
-        locationBias: bias,
-      }) as Promise<{ places?: RankPlace[] }>,
+      Promise.all(
+        spots.map(
+          (center) =>
+            places("places:searchText", i === 0 ? "places.id,places.displayName,places.location,places.rating,places.userRatingCount" : "places.id", {
+              textQuery: search,
+              maxResultCount: 20,
+              locationBias: { circle: { center, radius: 15_000 } },
+            }) as Promise<{ places?: RankPlace[] }>,
+        ),
+      ),
     ),
   );
 
-  const ranks: RankRow[] = rankResults.map((r, i) => {
-    const at = (r.places ?? []).findIndex((p) => p.id === placeId);
-    return { search: RANK_SEARCHES[i], position: at >= 0 ? at + 1 : null };
+  // For each search, the lower of the shop's two positions: what the buyers on its weaker side see.
+  const NOT_FOUND = 99;
+  const positionIn = (list: RankPlace[]) => {
+    const at = list.findIndex((p) => p.id === placeId);
+    return at >= 0 ? at + 1 : NOT_FOUND;
+  };
+  const ranks: RankRow[] = rankResults.map((pair, i) => {
+    const worst = Math.max(...pair.map((r) => positionIn(r.places ?? [])));
+    return { search: RANK_SEARCHES[i], position: worst === NOT_FOUND ? null : worst };
   });
-  const first = rankResults[0].places ?? [];
+  const firstPair = rankResults[0].map((r) => r.places ?? []);
+  const first = positionIn(firstPair[1]) > positionIn(firstPair[0]) ? firstPair[1] : firstPair[0];
   const mine = first.findIndex((p) => p.id === placeId);
   const rivals: Rival[] = first
     .filter((p) => p.location && p.displayName?.text)
@@ -729,10 +885,12 @@ export async function buildReport(placeId: string, lead: Lead, ip: string, emit:
   const above = ahead.map((r) => r.name);
   emit({ type: "field", rivals, ranks });
 
-  const { checks: website, preview } = await websiteJob;
+  const [{ checks: website, preview }, aiAnswers] = await Promise.all([websiteJob, aiJob]);
+  const answered = aiAnswers.filter((a): a is AiAnswer => a !== null);
   const listing = listingChecks(d, ahead);
+  // Buyers call the top three. Below that a shop gets little credit, and less the further down it is.
   const rankPoints =
-    ranks.reduce((sum, r) => sum + (r.position === null ? 0 : r.position <= 3 ? 1 : r.position <= 10 ? 0.5 : 0.2), 0) /
+    ranks.reduce((sum, r) => sum + (r.position === null ? 0 : r.position <= 3 ? 1 : r.position <= 10 ? 0.35 : 0.1), 0) /
     ranks.length;
   const parts = {
     ranking: Math.round(rankPoints * 40),
@@ -745,16 +903,19 @@ export async function buildReport(placeId: string, lead: Lead, ip: string, emit:
     parts,
     issues:
       [...listing, ...website].filter((c) => c.pass === false).length +
-      ranks.filter((r) => r.position === null || r.position > 3).length,
+      ranks.filter((r) => r.position === null || r.position > 3).length +
+      answered.filter((a) => !a.named).length,
     ranks,
     above,
     rivals,
     listing,
     website,
     site: preview,
+    ai: answered.length ? { engine: AI_ENGINE, askedOn: new Date().toISOString().slice(0, 10), answers: answered } : null,
   };
 
-  const cost = COST.details + COST.rankNames + COST.rankIds * (RANK_SEARCHES.length - 1);
+  const cost =
+    COST.details + COST.rankNames * spots.length + COST.rankIds * (RANK_SEARCHES.length - 1) * spots.length + COST.ai * questions.length;
   // Logging and the lead never block the report.
   const done = await Promise.allSettled([
     logUsage({

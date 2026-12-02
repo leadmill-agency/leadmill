@@ -120,20 +120,20 @@ export const cases: CaseStudy[] = [
       "Four jobs inside the free trial brought in $3,271 from about $465 in ads. When he asked for more commercial work, we built a campaign for it, with leads at $8.07 each.",
     quote: "The amount of leads has been crazy bro I love it.",
     who: "Danial, owner",
-    big: { n: "40 leads", l: "in the 21-day trial, from about $465 in ads" },
+    big: { n: "40 leads", l: "in his first three weeks, from about $465 in ads" },
     rest: [
       { n: "$3,271", l: "from 4 jobs done inside the trial" },
       { n: "$8.07", l: "a lead on the commercial ad" },
     ],
     page: {
-      title: "DK Tint Solutions: 40 leads in a 21-day trial",
+      title: "DK Tint Solutions: 40 leads in three weeks",
       description:
-        "What happened when DK Tint Solutions, a window tinting company in Greater Houston, ran Facebook and Instagram ads with Leadmill: 40 leads in the 21-day trial and $3,271 from four jobs.",
+        "What happened when DK Tint Solutions, a window tinting company in Greater Houston, ran Facebook and Instagram ads with Leadmill: 40 leads in the first three weeks and $3,271 from four jobs.",
       question: "What happened when a window tint company ran Facebook ads?",
       answer:
-        "DK Tint Solutions is a commercial window tinting company in Greater Houston with a one-man sales operation. In its free 21-day trial with Leadmill it got 40 leads from about $465 in ads. Four jobs done inside the trial brought in $3,271. When the owner, Danial, asked for more commercial work, we built a campaign for it, and those leads came in at $8.07 each.",
+        "DK Tint Solutions is a commercial window tinting company in Greater Houston with a one-man sales operation. In its first three weeks with Leadmill, during a free trial, it got 40 leads from about $465 in ads. Four jobs done inside the trial brought in $3,271. When the owner, Danial, asked for more commercial work, we built a campaign for it, and those leads came in at $8.07 each.",
       facts: [
-        { n: "40", l: "leads in the 21-day trial" },
+        { n: "40", l: "leads in the first three weeks" },
         { n: "~$465", l: "spent on ads in the trial" },
         { n: "$3,271", l: "from 4 jobs done inside the trial" },
         { n: "$8.07", l: "a lead on the commercial ad" },
@@ -149,7 +149,7 @@ export const cases: CaseStudy[] = [
           h: "What did Leadmill run for the company?",
           p: [
             "We ran Facebook and Instagram ads in the company's own ad account. Every lead went to DK Tint Solutions and nobody else.",
-            "Danial paid Facebook directly for the ads. Over the 21-day trial that came to about $465.",
+            "Danial paid Facebook directly for the ads. Over the first three weeks that came to about $465.",
           ],
         },
         {
@@ -168,11 +168,11 @@ export const cases: CaseStudy[] = [
       faq: [
         {
           q: "How much did DK Tint Solutions spend on ads in the trial?",
-          a: "About $465 over 21 days. The money went straight to Facebook from the company's own ad account.",
+          a: "About $465 over the first three weeks. The money went straight to Facebook from the company's own ad account.",
         },
         {
           q: "Did the trial pay for itself?",
-          a: "Four jobs done inside the 21-day trial brought in $3,271, from about $465 in ads.",
+          a: "Four jobs done inside the trial brought in $3,271, from about $465 in ads.",
         },
         {
           q: "What did commercial window tint leads cost?",

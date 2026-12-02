@@ -107,7 +107,7 @@ export const ownerCards = [
     photo: "/cases/dk-install.jpg",
     alt: "DK Tint Solutions installers applying window film",
     n: "40 leads",
-    l: "in his first 21 days",
+    l: "in his first three weeks",
     who: "Danial",
     role: "Owner of DK Tint Solutions, window tint",
   },

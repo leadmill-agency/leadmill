@@ -26,7 +26,7 @@ const embedUrl =
 // The offer in four lines, so nobody books a call without knowing the price.
 const offerFacts = [
   { t: "Free for 14 days", d: "The full work, not a sample." },
-  { t: "Then $499 a month", d: "Or $800 with ads. No contract." },
+  { t: "Then $499 a month", d: "Or $950 with ads. No contract." },
   { t: "On Growth, you pay for the ads", d: "Facebook and Google, on your own card." },
   { t: "Every lead is yours", d: "Sent to you and nobody else." },
 ];

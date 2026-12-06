@@ -27,7 +27,7 @@ const plans = [
   },
   {
     name: "Growth",
-    price: "$800",
+    price: "$950",
     blurb: "Core, plus ads that bring sign leads every week.",
     spend: "Plus your ad spend, at least $25 a day, paid to Facebook and Google",
     lead: "Everything in Core, plus:",

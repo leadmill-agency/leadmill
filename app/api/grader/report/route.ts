@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { buildReport, GraderLimit, type Stage } from "@/lib/grader";
+import { buildReport, GraderLimit, saveReport, type Stage } from "@/lib/grader";
+import { isOwnerRequest } from "@/lib/grader-owner";
 import { sampleStages } from "@/lib/grader-sample";
 
 // The report waits on Google's phone-speed test, which can take 20 seconds or more.
@@ -20,6 +21,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
   if (body.company) return NextResponse.json({ error: "invalid" }, { status: 400 });
+  // The owner's private grader (/grader/owner) asks for no contact details and adds no lead.
+  const owner = isOwnerRequest(request);
   const lead = {
     fullName: text(body.fullName, 80),
     phone: text(body.phone, 30),
@@ -27,11 +30,11 @@ export async function POST(request: Request) {
     utm: (typeof body.utm === "object" && body.utm ? body.utm : {}) as Record<string, string>,
   };
   const digits = lead.phone.replace(/\D/g, "");
-  if (lead.fullName.length < 2 || digits.length < 10 || !/^\S+@\S+\.\S+$/.test(lead.email)) {
+  if (!owner && (lead.fullName.length < 2 || digits.length < 10 || !/^\S+@\S+\.\S+$/.test(lead.email))) {
     return NextResponse.json({ error: "Enter your name, phone number and email." }, { status: 400 });
   }
   const placeId = text(body.placeId, 200);
-  const ip = ipOf(request);
+  const ip = owner ? "owner" : ipOf(request);
   // On a developer's machine only: a name starting with SAMPLE plays a made-up report and calls nothing.
   const sample = process.env.NODE_ENV === "development" && /^sample\b/i.test(lead.fullName);
 
@@ -46,7 +49,11 @@ export async function POST(request: Request) {
             send(stage);
           }
         } else {
-          send({ type: "report", report: await buildReport(placeId, lead, ip, send) });
+          const report = await buildReport(placeId, owner ? { ...lead, fullName: "Owner run" } : lead, ip, send, owner);
+          // The owner gets a link to send. A failed save still shows the report.
+          let share: string | undefined;
+          if (owner) share = await saveReport(report).catch((e) => (console.error("grader save:", e), undefined));
+          send({ type: "report", report, share });
         }
       } catch (e) {
         if (e instanceof GraderLimit) send({ type: "limit" });

@@ -90,7 +90,7 @@ export type Report = {
 export type Stage =
   | { type: "shop"; shop: ShopCard; aiQuestions: string[] }
   | { type: "field"; rivals: Rival[]; ranks: RankRow[] }
-  | { type: "report"; report: Report }
+  | { type: "report"; report: Report; /** The id of the saved copy, when the owner ran it. */ share?: string }
   | { type: "limit" }
   | { type: "error"; error: string };
 
@@ -131,7 +131,8 @@ async function sheets(path: string, init?: RequestInit) {
   const sheetId = process.env.LEADS_SHEET_ID;
   const token = await googleAccessToken();
   if (!sheetId || !token) throw new Error("lead sheet is not configured");
-  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/${path}`, {
+  // ":batchUpdate" attaches to the sheet id itself; everything else is a path under it.
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}${path.startsWith(":") ? "" : "/"}${path}`, {
     ...init,
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
   });
@@ -151,7 +152,7 @@ async function logUsage(row: LogRow) {
 /** Throws a GraderLimit when the month's cap or this visitor's daily limit is reached. */
 export class GraderLimit extends Error {}
 
-async function checkLimits(kind: "search" | "report", ip: string) {
+async function checkLimits(kind: "search" | "report", ip: string, owner = false) {
   const { values = [] } = (await sheets(`values/${TAB}!A2:D5000`)) as { values?: string[][] };
   const now = new Date();
   const month = now.toISOString().slice(0, 7);
@@ -163,6 +164,8 @@ async function checkLimits(kind: "search" | "report", ip: string) {
     if (who === ip && k === kind && Date.parse(at) > dayAgo) mine++;
   }
   if (spent >= MONTHLY_CAP) throw new GraderLimit("monthly cap reached");
+  // The owner's private grader has no daily limit. The month's cap still applies.
+  if (owner) return;
   if (mine >= (kind === "search" ? PER_IP_SEARCHES_A_DAY : PER_IP_REPORTS_A_DAY)) {
     throw new GraderLimit("daily limit reached");
   }
@@ -246,8 +249,8 @@ async function places(path: string, mask: string, body?: object) {
   return res.json();
 }
 
-export async function searchShops(query: string, ip: string): Promise<Candidate[]> {
-  await checkLimits("search", ip);
+export async function searchShops(query: string, ip: string, owner = false): Promise<Candidate[]> {
+  await checkLimits("search", ip, owner);
   const json = (await places("places:searchText", "places.id,places.displayName,places.formattedAddress", {
     textQuery: query,
     maxResultCount: 5,
@@ -807,9 +810,16 @@ function away(from: { latitude: number; longitude: number }, bearing: number) {
 }
 
 /** Builds the report. `emit` receives each stage as soon as it is known. */
-export async function buildReport(placeId: string, lead: Lead, ip: string, emit: (stage: Stage) => void = () => {}): Promise<Report> {
+export async function buildReport(
+  placeId: string,
+  lead: Lead,
+  ip: string,
+  emit: (stage: Stage) => void = () => {},
+  /** The owner's private grader: no daily limit, no lead row and no alert email. */
+  owner = false,
+): Promise<Report> {
   if (!/^[A-Za-z0-9_-]{10,200}$/.test(placeId)) throw new Error("bad place id");
-  await checkLimits("report", ip);
+  await checkLimits("report", ip, owner);
 
   const d = (await places(
     `places/${placeId}`,
@@ -925,8 +935,62 @@ export async function buildReport(placeId: string, lead: Lead, ip: string, emit:
       ip,
       rest: [report.shop.name, lead.fullName, lead.phone, lead.email, String(report.score), placeId],
     }),
-    saveLead(lead, report),
+    owner ? Promise.resolve() : saveLead(lead, report),
   ]);
   for (const r of done) if (r.status === "rejected") console.error("grader:", r.reason);
   return report;
+}
+
+// ---------- Saved reports: the link the owner sends to a shop ----------
+
+// One row per saved report in the "Reports" tab: id, date, shop, score, then the report as JSON
+// split across cells (a cell holds at most 50,000 characters).
+const REPORTS_TAB = "Reports";
+const CELL = 45_000;
+const MAX_CELLS = 20;
+
+/** Saves the report and returns the id used in /grader/r/<id>. */
+export async function saveReport(report: Report): Promise<string> {
+  const id = crypto.randomBytes(9).toString("base64url");
+  let json = JSON.stringify(report);
+  // The phone picture is the only large part. Drop it rather than fail to save.
+  if (json.length > CELL * MAX_CELLS && report.site?.screenshot) {
+    json = JSON.stringify({ ...report, site: { ...report.site, screenshot: null } });
+  }
+  if (json.length > CELL * MAX_CELLS) throw new Error("report is too large to save");
+  const cells: string[] = [];
+  for (let at = 0; at < json.length; at += CELL) cells.push(json.slice(at, at + CELL));
+  const append = (values: (string | number)[][]) =>
+    sheets(`values/${REPORTS_TAB}!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
+      method: "POST",
+      body: JSON.stringify({ values }),
+    });
+  const row = [id, new Date().toISOString(), report.shop.name, report.score, ...cells];
+  try {
+    await append([row]);
+  } catch (e) {
+    // The first save: the tab does not exist yet.
+    if (!String(e).includes("Unable to parse range")) throw e;
+    await sheets(":batchUpdate", {
+      method: "POST",
+      body: JSON.stringify({ requests: [{ addSheet: { properties: { title: REPORTS_TAB } } }] }),
+    });
+    await append([["id", "savedAt", "shop", "score", "report (JSON, split across cells)"], row]);
+  }
+  return id;
+}
+
+/** The saved report for an id, or null when there is none. */
+export async function loadReport(id: string): Promise<Report | null> {
+  if (!/^[A-Za-z0-9_-]{8,20}$/.test(id)) return null;
+  try {
+    const { values: ids = [] } = (await sheets(`values/${REPORTS_TAB}!A1:A5000`)) as { values?: string[][] };
+    const at = ids.findIndex((r) => r[0] === id);
+    if (at < 0) return null;
+    const { values = [] } = (await sheets(`values/${REPORTS_TAB}!E${at + 1}:Z${at + 1}`)) as { values?: string[][] };
+    return JSON.parse((values[0] ?? []).join("")) as Report;
+  } catch (e) {
+    console.error("grader saved report:", e);
+    return null;
+  }
 }

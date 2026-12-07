@@ -13,7 +13,8 @@ const inputCls =
 
 type Step = "find" | "pick" | "contact" | "working" | "report" | "limit";
 
-export function Grader() {
+/** `owner` is the private grader at /grader/owner: no contact step, and each report gets a link to send. */
+export function Grader({ owner = false }: { owner?: boolean }) {
   const [step, setStep] = useState<Step>("find");
   const [q, setQ] = useState("");
   const [company, setCompany] = useState(""); // hidden field; only a bot fills it in
@@ -24,6 +25,8 @@ export function Grader() {
   const [error, setError] = useState("");
   // What the server has sent so far: the shop, the shops around it, then the finished report.
   const [live, setLive] = useState<Live>({});
+  // The id of the saved copy of the report (owner only).
+  const [share, setShare] = useState<string | null>(null);
 
   useEffect(() => persistUtms(), []);
 
@@ -42,7 +45,7 @@ export function Grader() {
       if (!res.ok) return setError(json.error || "Something went wrong. Please try again.");
       setShops(json.shops);
       setStep("pick");
-      track("GraderSearch");
+      if (!owner) track("GraderSearch");
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -50,16 +53,20 @@ export function Grader() {
     }
   }
 
-  async function run(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!shop) return;
+    if (shop) run(shop);
+  }
+
+  async function run(shop: Candidate) {
     setError("");
     setLive({});
+    setShare(null);
     setStep("working");
     window.scrollTo({ top: 0 });
     const fail = (message?: string) => {
       setError(message || "Something went wrong. Please try again.");
-      setStep("contact");
+      setStep(owner ? "pick" : "contact");
     };
     try {
       const res = await fetch("/api/grader/report", {
@@ -83,6 +90,9 @@ export function Grader() {
         else if (stage.type === "error") fail(stage.error);
         else {
           setLive((l) => ({ ...l, shop: stage.report.shop, rivals: stage.report.rivals, ranks: stage.report.ranks, report: stage.report }));
+          setShare(stage.share ?? null);
+          // The owner's own runs are not leads.
+          if (owner) return;
           track("GraderReport", { score: stage.report.score });
           window.fbq?.("track", "Lead");
         }
@@ -113,7 +123,15 @@ export function Grader() {
   };
 
   if (step === "working") return <Scan live={live} name={shop?.name ?? "your shop"} onDone={showReport} />;
-  if (step === "report" && live.report) return <ReportView report={live.report} />;
+  if (step === "report" && live.report) {
+    if (!owner) return <ReportView report={live.report} />;
+    return (
+      <>
+        <ShareBar id={share} onAgain={() => setStep("find")} />
+        <ReportView report={live.report} />
+      </>
+    );
+  }
 
   const heading =
     step === "pick"
@@ -123,8 +141,12 @@ export function Grader() {
       : step === "contact"
         ? "Where should we send your report?"
         : step === "limit"
-          ? "The grader is busy right now"
-          : "Enter your shop's name to see your Google score";
+          ? owner
+            ? "This month's limit is reached"
+            : "The grader is busy right now"
+          : owner
+            ? "Run a report to send"
+            : "Enter your shop's name to see your Google score";
 
   return (
     <section className="flex min-h-[calc(100dvh-4rem)] flex-col bg-panel">
@@ -136,7 +158,9 @@ export function Grader() {
         {step === "find" && (
           <>
             <p className="mt-3 text-lg text-muted">
-              Free for sign and print shops. See where you rank and who&apos;s beating you, in about a minute.
+              {owner
+                ? "Your private grader. No daily limit and no lead is added. Each report gets a link you can send."
+                : "Free for sign and print shops. See where you rank and who's beating you, in about a minute."}
             </p>
             <form onSubmit={find} className="mt-8">
               <label
@@ -149,7 +173,7 @@ export function Grader() {
                   className="w-full bg-transparent text-lg outline-none placeholder:text-muted"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Find your sign shop: name and city"
+                  placeholder={owner ? "Shop name and city" : "Find your sign shop: name and city"}
                   required
                   minLength={3}
                   maxLength={120}
@@ -183,7 +207,7 @@ export function Grader() {
                 className="hidden"
               />
             </form>
-            <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
+            <ul className={owner ? "hidden" : "mt-6 flex flex-wrap justify-center gap-2.5"}>
               {[
                 { t: "Where do I rank on Google?", d: "M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17" },
                 { t: "What's my website missing?", d: "M3 5h14v10H3zM3 8h14M6.5 12h4" },
@@ -218,7 +242,8 @@ export function Grader() {
                     type="button"
                     onClick={() => {
                       setShop(s);
-                      setStep("contact");
+                      if (owner) run(s);
+                      else setStep("contact");
                     }}
                     className="w-full rounded-2xl border border-line bg-background px-5 py-4 text-left transition hover:border-foreground"
                   >
@@ -237,7 +262,7 @@ export function Grader() {
         )}
 
         {step === "contact" && shop && (
-          <form onSubmit={run} className="mx-auto mt-3 grid max-w-lg gap-4 text-left">
+          <form onSubmit={submit} className="mx-auto mt-3 grid max-w-lg gap-4 text-left">
             <p className="text-center text-lg text-muted">
               {shop.name}, {shop.address}
             </p>
@@ -269,7 +294,13 @@ export function Grader() {
           </form>
         )}
 
-        {step === "limit" && (
+        {step === "limit" && owner && (
+          <p className="mt-3 text-lg text-muted">
+            The grader has reached its Google spending limit for this month, so it has stopped until the 1st.
+          </p>
+        )}
+
+        {step === "limit" && !owner && (
           <div className="mt-3">
             <p className="text-lg text-muted">
               Book a call and we&apos;ll run your report with you on the phone, or call{" "}
@@ -289,6 +320,47 @@ export function Grader() {
             {error}
           </p>
         )}
+      </div>
+    </section>
+  );
+}
+
+/** Above the owner's report: the link to send, and a way to run the next shop. */
+function ShareBar({ id, onAgain }: { id: string | null; onAgain: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const url = id ? `${window.location.origin}/grader/r/${id}` : "";
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt("Copy this link", url);
+    }
+  }
+  return (
+    <section className="border-b border-line bg-panel">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-6">
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium text-muted">Link to send</p>
+          {id ? (
+            <a href={url} target="_blank" rel="noreferrer" className="block truncate text-lg font-medium underline underline-offset-4">
+              {url.replace(/^https?:\/\//, "")}
+            </a>
+          ) : (
+            <p className="text-lg text-danger">This report could not be saved, so it has no link. Run it again.</p>
+          )}
+        </div>
+        <div className="flex shrink-0 gap-3">
+          {id && (
+            <button type="button" onClick={copy} className="btn-primary">
+              {copied ? "Copied" : "Copy link"}
+            </button>
+          )}
+          <button type="button" onClick={onAgain} className="rounded-[10px] border border-line bg-background px-5 py-3 font-medium transition hover:border-foreground">
+            Run another shop
+          </button>
+        </div>
       </div>
     </section>
   );

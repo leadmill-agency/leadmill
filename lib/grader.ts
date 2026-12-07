@@ -18,6 +18,9 @@ const COST = {
 const MONTHLY_CAP = Number(process.env.GRADER_MONTHLY_CAP || 100);
 const PER_IP_SEARCHES_A_DAY = 12;
 const PER_IP_REPORTS_A_DAY = 4;
+// The private grader has no sign-in, so it has a ceiling of its own, across everyone who uses it.
+const OWNER_SEARCHES_A_DAY = 100;
+const OWNER_REPORTS_A_DAY = 30;
 
 // The searches a buyer types. The first one also shows who is above the shop.
 export const RANK_SEARCHES = [
@@ -164,8 +167,11 @@ async function checkLimits(kind: "search" | "report", ip: string, owner = false)
     if (who === ip && k === kind && Date.parse(at) > dayAgo) mine++;
   }
   if (spent >= MONTHLY_CAP) throw new GraderLimit("monthly cap reached");
-  // The owner's private grader has no daily limit. The month's cap still applies.
-  if (owner) return;
+  // "mine" for the private grader counts every owner run, since they are all logged as "owner".
+  if (owner) {
+    if (mine >= (kind === "search" ? OWNER_SEARCHES_A_DAY : OWNER_REPORTS_A_DAY)) throw new GraderLimit("owner daily limit reached");
+    return;
+  }
   if (mine >= (kind === "search" ? PER_IP_SEARCHES_A_DAY : PER_IP_REPORTS_A_DAY)) {
     throw new GraderLimit("daily limit reached");
   }
@@ -815,7 +821,7 @@ export async function buildReport(
   lead: Lead,
   ip: string,
   emit: (stage: Stage) => void = () => {},
-  /** The owner's private grader: no daily limit, no lead row and no alert email. */
+  /** The private grader: its own daily ceiling, no lead row and no alert email. */
   owner = false,
 ): Promise<Report> {
   if (!/^[A-Za-z0-9_-]{10,200}$/.test(placeId)) throw new Error("bad place id");

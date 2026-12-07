@@ -38,7 +38,7 @@ export function Grader({ owner = false }: { owner?: boolean }) {
       const res = await fetch("/api/grader/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ q, company }),
+        body: JSON.stringify({ q, company, owner }),
       });
       const json = await res.json();
       if (res.status === 429) return setStep("limit");
@@ -72,7 +72,7 @@ export function Grader({ owner = false }: { owner?: boolean }) {
       const res = await fetch("/api/grader/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ placeId: shop.id, ...contact, company, utm: getUtms() }),
+        body: JSON.stringify({ placeId: shop.id, ...contact, company, owner, utm: getUtms() }),
       });
       if (res.status === 429) return setStep("limit");
       if (!res.ok || !res.body) return fail((await res.json().catch(() => ({}))).error);
@@ -142,7 +142,7 @@ export function Grader({ owner = false }: { owner?: boolean }) {
         ? "Where should we send your report?"
         : step === "limit"
           ? owner
-            ? "This month's limit is reached"
+            ? "The grader has reached its limit"
             : "The grader is busy right now"
           : owner
             ? "Run a report to send"
@@ -159,7 +159,7 @@ export function Grader({ owner = false }: { owner?: boolean }) {
           <>
             <p className="mt-3 text-lg text-muted">
               {owner
-                ? "Your private grader. No daily limit and no lead is added. Each report gets a link you can send."
+                ? "Your private grader. No lead is added. Each report gets a link you can send."
                 : "Free for sign and print shops. See where you rank and who's beating you, in about a minute."}
             </p>
             <form onSubmit={find} className="mt-8">
@@ -296,7 +296,8 @@ export function Grader({ owner = false }: { owner?: boolean }) {
 
         {step === "limit" && owner && (
           <p className="mt-3 text-lg text-muted">
-            The grader has reached its Google spending limit for this month, so it has stopped until the 1st.
+            The private grader runs up to 30 reports a day, and the whole grader stops at its Google spending limit for the
+            month. One of those has been reached.
           </p>
         )}
 

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { buildReport, GraderLimit, saveReport, type Stage } from "@/lib/grader";
-import { isOwnerRequest } from "@/lib/grader-owner";
 import { sampleStages } from "@/lib/grader-sample";
 
 // The report waits on Google's phone-speed test, which can take 20 seconds or more.
@@ -22,7 +21,7 @@ export async function POST(request: Request) {
   }
   if (body.company) return NextResponse.json({ error: "invalid" }, { status: 400 });
   // The owner's private grader (/grader/owner) asks for no contact details and adds no lead.
-  const owner = isOwnerRequest(request);
+  const owner = body.owner === true;
   const lead = {
     fullName: text(body.fullName, 80),
     phone: text(body.phone, 30),

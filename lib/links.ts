@@ -4,5 +4,9 @@
 // against the copy in components/start-button.tsx before changing either.
 export const START_CHECKOUT_URL = "https://buy.stripe.com/aFa8wP3O3702ebc4IH2sM0b";
 
+// Tint referral clients (introduced by Danial, DK Tint): $500 a month with 30 days free. Checked
+// 2026-12-08: the link shows "30 days free, then $500.00 per month". Used on /proposal/tint-onboarding.
+export const TINT_CHECKOUT_URL = "https://buy.stripe.com/5kQ3cvckzbgi6IK6QP2sM0h";
+
 export const PHONE_DISPLAY = "(936) 261-8323";
 export const PHONE_HREF = "tel:+19362618323";

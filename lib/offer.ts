@@ -120,3 +120,52 @@ export const ownerCards = [
     role: "Houston Sign Crafters",
   },
 ];
+
+// The two plans. Shown on the homepage, /pricing and the trade pages.
+export const plans = [
+  {
+    name: "Core",
+    price: "$499",
+    blurb: "Get found and turn more visitors into sign quotes.",
+    spend: null as string | null,
+    lead: null as string | null,
+    items: [
+      "A rebuilt website that turns visitors into quote requests",
+      "Hosting and small edits every month",
+      "SEO: a page for every sign type and town you serve",
+      "ChatGPT and AI search",
+      "Google Business Profile kept up to date",
+      "A CRM and project tracker, set up for you",
+    ],
+    featured: false,
+  },
+  {
+    name: "Growth",
+    price: "$950",
+    blurb: "Core, plus ads that bring sign leads every week.",
+    spend: "Plus your ad spend, at least $25 a day, paid to Facebook and Google",
+    lead: "Everything in Core, plus:",
+    items: [
+      "Facebook and Instagram ads, built from your own signs",
+      "Google Ads for people searching for a sign company",
+      "New ad videos as your work changes",
+      "Every lead sent to you and nobody else",
+    ],
+    featured: true,
+  },
+];
+
+export const planFacts = [
+  { t: "Month to month", d: "No contract. Pause ads or cancel any time." },
+  { t: "Switch any time", d: "Busy season? Drop to Core and keep the website and SEO running." },
+];
+
+// The terms that apply to both plans, in one place (rules of 2026-11-25 and 2026-11-27).
+export const planTerms = [
+  "The first 14 days are free. That is the full work, not a sample.",
+  "Your card is charged 14 days after you enter it, unless you cancel by email before then.",
+  "There is no setup fee, no hourly billing and no percentage of your jobs.",
+  "It is month to month, with no contract. Pause or cancel any time.",
+  "The website becomes yours with your first payment after the trial.",
+  "On Growth you pay Facebook and Google directly for your ads, at least $25 a day.",
+];

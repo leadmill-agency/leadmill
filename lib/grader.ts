@@ -130,7 +130,7 @@ async function googleAccessToken(): Promise<string | null> {
   return ((await res.json()) as { access_token: string }).access_token;
 }
 
-async function sheets(path: string, init?: RequestInit) {
+export async function sheets(path: string, init?: RequestInit) {
   const sheetId = process.env.LEADS_SHEET_ID;
   const token = await googleAccessToken();
   if (!sheetId || !token) throw new Error("lead sheet is not configured");

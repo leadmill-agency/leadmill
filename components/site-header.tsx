@@ -4,7 +4,7 @@ import { HeaderNav } from "@/components/header-nav";
 
 const nav = [
   { href: "/how-it-works", label: "How it works" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/fabrication", label: "Fabrication" },
   { href: "/grader", label: "Free grader" },
   { href: "/#results", label: "Results" },

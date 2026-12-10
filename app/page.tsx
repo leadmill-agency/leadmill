@@ -4,47 +4,11 @@ import Link from "next/link";
 import { Faq } from "@/components/faq";
 import { CtaSection } from "@/components/cta-section";
 import { OwnerCards } from "@/components/owner-cards";
+import { PlanCards } from "@/components/plan-cards";
 import { cases } from "@/lib/cases";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 import { faqItems, heroStats, whatWeDo } from "@/lib/offer";
 
-const plans = [
-  {
-    name: "Core",
-    price: "$499",
-    blurb: "Get found and turn more visitors into sign quotes.",
-    spend: null as string | null,
-    lead: null as string | null,
-    items: [
-      "A rebuilt website that turns visitors into quote requests",
-      "Hosting and small edits every month",
-      "SEO: a page for every sign type and town you serve",
-      "ChatGPT and AI search",
-      "Google Business Profile kept up to date",
-      "A CRM and project tracker, set up for you",
-    ],
-    featured: false,
-  },
-  {
-    name: "Growth",
-    price: "$950",
-    blurb: "Core, plus ads that bring sign leads every week.",
-    spend: "Plus your ad spend, at least $25 a day, paid to Facebook and Google",
-    lead: "Everything in Core, plus:",
-    items: [
-      "Facebook and Instagram ads, built from your own signs",
-      "Google Ads for people searching for a sign company",
-      "New ad videos as your work changes",
-      "Every lead sent to you and nobody else",
-    ],
-    featured: true,
-  },
-];
-
-const planFacts = [
-  { t: "Month to month", d: "No contract. Pause ads or cancel any time." },
-  { t: "Switch any time", d: "Busy season? Drop to Core and keep the website and SEO running." },
-];
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
@@ -167,71 +131,7 @@ export default function Home() {
             Free for your first 14 days. No setup fee, no hourly billing, no percentage of your
             jobs.
           </p>
-          <div className="mt-14 grid gap-6 lg:grid-cols-2">
-            {plans.map((p) => (
-              <div
-                key={p.name}
-                className={`flex flex-col rounded-2xl p-8 sm:p-10 ${
-                  p.featured
-                    ? "bg-ink text-white shadow-[0_18px_50px_-18px_oklch(0.23_0.02_262/0.45)]"
-                    : "border border-line bg-background"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="display text-4xl">{p.name}</h3>
-                  {p.featured && (
-                    <span className="rounded-md bg-accent-bright px-2.5 py-1 text-sm font-semibold text-accent-ink">
-                      Includes Core
-                    </span>
-                  )}
-                </div>
-                <p className={`mt-2 text-lg ${p.featured ? "text-white/75" : "text-muted"}`}>{p.blurb}</p>
-                <p className="display mt-6 text-7xl">
-                  {p.price}
-                  <span className={`text-3xl ${p.featured ? "text-white/70" : "text-muted"}`}> a month</span>
-                </p>
-                <p className={`mt-1 text-sm ${p.featured ? "text-white/70" : "text-muted"}`}>
-                  {p.spend ?? "After 14 days free"}
-                </p>
-                <div className={`mt-7 border-t pt-6 ${p.featured ? "border-white/20" : "border-line"}`}>
-                  {p.lead && <p className="mb-3 font-semibold">{p.lead}</p>}
-                  <ul className="grid gap-3 text-lg">
-                    {p.items.map((i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <span
-                          aria-hidden
-                          className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-bright text-[0.65rem] font-bold text-accent-ink"
-                        >
-                          ✓
-                        </span>
-                        {i}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-auto flex flex-wrap gap-3 pt-9">
-                  <Link
-                    href="/apply"
-                    className={
-                      p.featured
-                        ? "inline-block rounded-[10px] bg-white px-8 py-4 text-lg font-medium text-ink transition hover:opacity-90"
-                        : "btn-secondary text-lg"
-                    }
-                  >
-                    Book a call
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-          <dl className="mt-10 grid gap-x-8 sm:grid-cols-2">
-            {planFacts.map((f) => (
-              <div key={f.t} className="border-t border-ink py-5">
-                <dt className="text-lg font-semibold">{f.t}</dt>
-                <dd className="mt-1 text-muted">{f.d}</dd>
-              </div>
-            ))}
-          </dl>
+          <PlanCards />
         </div>
       </section>
 

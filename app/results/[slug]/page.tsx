@@ -9,9 +9,9 @@ import { JsonLd } from "@/components/json-ld";
 import { caseBySlug, cases } from "@/lib/cases";
 import { articleJsonLd, faqJsonLd } from "@/lib/site";
 
-// The trade pages are parked (Rameel, 2026-11-25), so the results pages point to How it works.
+// The sign shop page went live 2026-12-10. The window tint page is still parked.
 const tradePage = {
-  sign: { href: "/how-it-works", label: "How Leadmill works" },
+  sign: { href: "/sign-shop-marketing", label: "Marketing for sign shops" },
   tint: { href: "/how-it-works", label: "How Leadmill works" },
 };
 

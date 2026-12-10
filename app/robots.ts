@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 // Proposal pages, the thank-you page and the call page stay out of search.
-const disallow = ["/proposal/", "/thank-you", "/call"];
+const disallow = ["/proposal/", "/thank-you", "/call", "/api/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

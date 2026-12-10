@@ -15,6 +15,8 @@ export const AUTHOR = {
 // The date the trade, results and about pages were last reviewed. Change it only when the
 // content changes (AI search playbook, section 3C).
 export const UPDATED = { iso: "2026-11-25", label: "November 25, 2026" };
+// Pages added or rewritten on 2026-12-10: /sign-shop-marketing, /pricing and /compare.
+export const UPDATED_DEC = { iso: "2026-12-10", label: "December 10, 2026" };
 
 // Structured data: who Leadmill is and who runs it. Rendered once, in the root layout.
 export const organizationJsonLd = {
@@ -56,15 +58,27 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
   };
 }
 
-export function articleJsonLd({ path, headline, description, image }: { path: string; headline: string; description: string; image?: string }) {
+export function articleJsonLd({
+  path,
+  headline,
+  description,
+  image,
+  updated = UPDATED,
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  image?: string;
+  updated?: { iso: string; label: string };
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline,
     description,
     mainEntityOfPage: `${SITE_URL}${path}`,
-    datePublished: UPDATED.iso,
-    dateModified: UPDATED.iso,
+    datePublished: updated.iso,
+    dateModified: updated.iso,
     author: { "@id": `${SITE_URL}/about#rameel-sheikh` },
     publisher: { "@id": `${SITE_URL}/#organization` },
     ...(image ? { image: `${SITE_URL}${image}` } : {}),

@@ -8,5 +8,11 @@ export const START_CHECKOUT_URL = "https://buy.stripe.com/aFa8wP3O3702ebc4IH2sM0
 // 2026-12-08: the link shows "30 days free, then $500.00 per month". Used on /proposal/tint-onboarding.
 export const TINT_CHECKOUT_URL = "https://buy.stripe.com/5kQ3cvckzbgi6IK6QP2sM0h";
 
+// Sign-shop plans, 14 days free (Rameel sent both links 2026-12-15). Used on the proposal pages.
+// Checked 2026-12-15: the $800 link shows "14 days free, then $800.00 per month".
+export const GROWTH_800_CHECKOUT_URL = "https://buy.stripe.com/dRm8wP3O3fwy5EG0sr2sM0g";
+// Checked 2026-12-15 (after Rameel added the trial): "14 days free, then $499.00 per month".
+export const CORE_499_CHECKOUT_URL = "https://buy.stripe.com/8x24gz98n846ebc7UT2sM0i";
+
 export const PHONE_DISPLAY = "(936) 261-8323";
 export const PHONE_HREF = "tel:+19362618323";

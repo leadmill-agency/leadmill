@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
+import { CORE_499_CHECKOUT_URL, GROWTH_800_CHECKOUT_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Proposal — High Desert Signs",
@@ -16,13 +17,16 @@ export const metadata: Metadata = {
 // Kept OUT of writing: his revenue and average order (the link is open to anyone who has it), the
 // shop he used to work at, any ranking, traffic, lead-count or ROI promise. No Google Ads proof is on
 // the verified list, so the proof slide is the SEO result only (Pro-Tech's GA4, unnamed).
-// No Stripe link exists for $499 or $800 yet, so the page ends on a call or text, not a checkout.
+// Checkout (added 12/15): the $800 plan opens Stripe (14 days free, then $800 a month). The $499 plan
+// gets its button when lib/links.ts has a $499 link that shows the 14 free days.
 
 const cond = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"] });
 const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 const REPORT_HREF = "/grader/r/hr-cSyYcx6rk";
 const SMS_HREF = "sms:+19362618323?body=Rameel%20%E2%80%94%20Nick%20from%20High%20Desert%20Signs%20here.";
+// The closing button starts the plan he asked about on the call.
+const START_HREF = GROWTH_800_CHECKOUT_URL;
 
 const NAVY = "bg-[#171B26] text-[#FAF8F3]";
 const PAPER = "bg-[#FAF8F3] text-[#171B26]";
@@ -66,9 +70,9 @@ const REVIEWS: [string, number, boolean][] = [
   ["High Desert Signs", 8, true],
 ];
 
-const PLANS: { name: string; price: string; text: string; pick: boolean }[] = [
-  { name: "SEO and Google Ads", price: "$800", text: "Everything on the list above. What you asked about on the call. Ad spend goes on your own card, straight to Google.", pick: true },
-  { name: "SEO only", price: "$499", text: "The same list without Google Ads: pages, Google Business Profile, SEO, AI search and the monthly check.", pick: false },
+const PLANS: { name: string; price: string; text: string; pick: boolean; href: string }[] = [
+  { name: "SEO and Google Ads", price: "$800", text: "Everything on the list above. What you asked about on the call. Ad spend goes on your own card, straight to Google.", pick: true, href: GROWTH_800_CHECKOUT_URL },
+  { name: "SEO only", price: "$499", text: "The same list without Google Ads: pages, Google Business Profile, SEO, AI search and the monthly check.", pick: false, href: CORE_499_CHECKOUT_URL },
 ];
 
 export default function HighDesertSignsProposalPage() {
@@ -218,6 +222,16 @@ export default function HighDesertSignsProposalPage() {
                 <p className={`${cond.className} mt-2 text-8xl font-extrabold leading-[0.86] sm:text-[144px]`}>{p.price}</p>
                 <p className={`${label} mt-3`}>a month</p>
                 <p className={`mt-3 text-lg sm:text-xl ${soft}`}>{p.text}</p>
+                {p.href && (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener"
+                    className={`${cond.className} mt-6 inline-block bg-[#171B26] px-7 py-4 text-3xl font-bold text-[#FAF8F3] transition hover:bg-[#FFB020] hover:text-[#171B26]`}
+                  >
+                    Start {p.price} plan, free for 14 days
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -274,6 +288,21 @@ export default function HighDesertSignsProposalPage() {
               </li>
             ))}
           </ol>
+          {START_HREF && (
+            <div className="mt-12">
+              <a
+                href={START_HREF}
+                target="_blank"
+                rel="noopener"
+                className={`${cond.className} inline-block bg-[#FFB020] px-8 py-5 text-4xl font-extrabold text-[#171B26] transition hover:bg-[#FAF8F3] sm:text-5xl`}
+              >
+                Start the 14 days free
+              </a>
+              <p className="mt-3 text-lg text-[#D5D8E0]">
+                SEO and Google Ads. 14 days free, then $800 a month. Email to cancel any time before day 14.
+              </p>
+            </div>
+          )}
           <a
             href="tel:+19362618323"
             className={`${cond.className} mt-14 inline-block text-6xl font-extrabold leading-none text-[#FFB020] hover:underline sm:text-8xl`}
@@ -285,7 +314,7 @@ export default function HighDesertSignsProposalPage() {
             <a href={SMS_HREF} className="text-[#FAF8F3] underline underline-offset-4">
               text me
             </a>
-            . We go through this together on our call next week. Free for 14 days, no contract. — Rameel
+            . We go through this together on our call. Free for 14 days, no contract. — Rameel
             Sheikh, LeadMill
           </p>
         </div>

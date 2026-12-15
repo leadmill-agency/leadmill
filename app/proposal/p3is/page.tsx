@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Barlow, Barlow_Condensed } from "next/font/google";
+import { CORE_499_CHECKOUT_URL, GROWTH_800_CHECKOUT_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Proposal — P3 Imaging Solutions",
@@ -14,14 +15,18 @@ export const metadata: Metadata = {
 // navy, paper, one amber, Barlow Condensed at poster scale, ruled rows, no cards.
 // Deck: https://claude.ai/artifact/H8nVWNc8CLEXMmJJogDDHH
 // Kept OUT of writing (claim watch, 12/4): "top three or four print shops in three months", e-commerce
-// inside the $500, "no client in the same radius". No ranking or traffic promises. No Stripe link
-// exists for $499 or $800 yet, so the page ends on a call or text, not a checkout.
+// inside the $500, "no client in the same radius". No ranking or traffic promises.
+// Checkout (added 12/15): Core is the plan we recommend here, so the buttons appear only when BOTH
+// links are set in lib/links.ts. Until the $499 link shows the 14 free days, the page ends on a call.
 // SEO proof is Pro-Tech's GA4, unnamed (it has not cleared its name): see 16_CASE_STUDIES.md.
 
 const cond = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"] });
 const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 const SMS_HREF = "sms:+19362618323?body=Rameel%20%E2%80%94%20Paul%20from%20P3%20here.";
+const BOTH_LINKS = Boolean(CORE_499_CHECKOUT_URL && GROWTH_800_CHECKOUT_URL);
+// The closing button starts Core, the plan we talked about.
+const START_HREF = BOTH_LINKS ? CORE_499_CHECKOUT_URL : "";
 
 const NAVY = "bg-[#171B26] text-[#FAF8F3]";
 const PAPER = "bg-[#FAF8F3] text-[#171B26]";
@@ -46,9 +51,9 @@ function Rows({ rows }: { rows: [string, string][] }) {
   );
 }
 
-const PLANS: { name: string; price: string; text: string; pick: boolean }[] = [
-  { name: "Core", price: "$499", text: "Pages, Google Business Profile, SEO, AI search and website changes. The plan we talked about.", pick: true },
-  { name: "Growth", price: "$800", text: "Everything in Core, plus Facebook and Instagram ads we make and run. Ad spend goes on your own card, straight to Facebook.", pick: false },
+const PLANS: { name: string; price: string; text: string; pick: boolean; href: string }[] = [
+  { name: "Core", price: "$499", text: "Pages, Google Business Profile, SEO, AI search and website changes. The plan we talked about.", pick: true, href: BOTH_LINKS ? CORE_499_CHECKOUT_URL : "" },
+  { name: "Growth", price: "$800", text: "Everything in Core, plus Facebook and Instagram ads we make and run. Ad spend goes on your own card, straight to Facebook.", pick: false, href: BOTH_LINKS ? GROWTH_800_CHECKOUT_URL : "" },
 ];
 
 export default function P3isProposalPage() {
@@ -168,6 +173,16 @@ export default function P3isProposalPage() {
                 <p className={`${cond.className} mt-2 text-8xl font-extrabold leading-[0.86] sm:text-[144px]`}>{p.price}</p>
                 <p className={`${label} mt-3`}>a month</p>
                 <p className={`mt-3 text-lg sm:text-xl ${soft}`}>{p.text}</p>
+                {p.href && (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener"
+                    className={`${cond.className} mt-6 inline-block bg-[#171B26] px-7 py-4 text-3xl font-bold text-[#FAF8F3] transition hover:bg-[#FFB020] hover:text-[#171B26]`}
+                  >
+                    Start {p.price} plan, free for 14 days
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -224,6 +239,21 @@ export default function P3isProposalPage() {
               </li>
             ))}
           </ol>
+          {START_HREF && (
+            <div className="mt-12">
+              <a
+                href={START_HREF}
+                target="_blank"
+                rel="noopener"
+                className={`${cond.className} inline-block bg-[#FFB020] px-8 py-5 text-4xl font-extrabold text-[#171B26] transition hover:bg-[#FAF8F3] sm:text-5xl`}
+              >
+                Start the 14 days free
+              </a>
+              <p className="mt-3 text-lg text-[#D5D8E0]">
+                Core. 14 days free, then $499 a month. Email to cancel any time before day 14.
+              </p>
+            </div>
+          )}
           <a
             href="tel:+19362618323"
             className={`${cond.className} mt-14 inline-block text-6xl font-extrabold leading-none text-[#FFB020] hover:underline sm:text-8xl`}

@@ -13,8 +13,12 @@ const inputCls =
 
 type Step = "find" | "pick" | "contact" | "working" | "report" | "limit";
 
-/** `owner` is the private grader at /grader/owner: no contact step, and each report gets a link to send. */
-export function Grader({ owner = false }: { owner?: boolean }) {
+/**
+ * `owner` is the private grader at /grader/owner: no contact step, and each report gets a link to send.
+ * `children` is the explainer under the grader. It shows only on the first screen, so it never sits
+ * under the form steps, the waiting screen or a report.
+ */
+export function Grader({ owner = false, children }: { owner?: boolean; children?: React.ReactNode }) {
   const [step, setStep] = useState<Step>("find");
   const [q, setQ] = useState("");
   const [company, setCompany] = useState(""); // hidden field; only a bot fills it in
@@ -149,6 +153,7 @@ export function Grader({ owner = false }: { owner?: boolean }) {
             : "Enter your shop's name to see your Google score";
 
   return (
+    <>
     <section className="flex min-h-[calc(100dvh-4rem)] flex-col bg-panel">
       <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pt-24">
         <h1 className="mx-auto max-w-xl text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-[2.5rem]">
@@ -323,6 +328,8 @@ export function Grader({ owner = false }: { owner?: boolean }) {
         )}
       </div>
     </section>
+    {step === "find" && children}
+    </>
   );
 }
 

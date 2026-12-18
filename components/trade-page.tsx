@@ -14,7 +14,7 @@ const timeline = [
   { t: "Weeks 1 and 2", d: "We build the website. You review it before it goes live." },
   { t: "Week 1, on Growth", d: "Your ads go live." },
   { t: "Week 3", d: "SEO and AI search start." },
-  { t: "14 days in", d: "Your card is charged for the first month, unless you have cancelled by email." },
+  { t: "First 30 days", d: "Not happy? Email us and we refund our fee." },
 ];
 
 function Check() {
@@ -213,7 +213,7 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="display text-4xl sm:text-6xl">{trade.timelineHeading}</h2>
           <p className="mt-5 max-w-2xl text-lg text-muted">
-            The 14 days count from the day you enter your card. {trade.timelineNote}
+            The 30 days count from the day you pay. {trade.timelineNote}
           </p>
           <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {timeline.map((s) => (

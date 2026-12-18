@@ -36,14 +36,14 @@ const sections = [
   {
     h: "How does Leadmill work with a company?",
     p: [
-      "Every lead goes to you and nobody else. Your domain, Google profile, ad accounts and leads stay yours. The website becomes yours with your first payment after the trial.",
-      "The first 14 days are free, and they are the full work. After that it is $499 a month for Core, or $950 a month for Growth with ads, with no contract. On Growth you pay Facebook and Google directly for your ads.",
+      "Every lead goes to you and nobody else. Your domain, Google profile, ad accounts and leads stay yours. The website becomes yours once your first 30 days have passed.",
+      "It is $499 a month for Core, or $950 a month for Growth with ads, with no contract. If you are not happy in the first 30 days, we refund our fee. On Growth you pay Facebook and Google directly for your ads.",
     ],
   },
   {
-    h: "Why are the first 14 days free?",
+    h: "Why is there a money-back guarantee?",
     p: [
-      "If you have been burned by an agency, you should be skeptical of a page like this one. The free 14 days let you judge the work before you pay us anything.",
+      "If you have been burned by an agency, you should be skeptical of a page like this one. The 30-day money-back guarantee lets you judge the work with nothing to lose.",
       "If this doesn't make sense for your shop, I'll tell you on the call.",
     ],
   },

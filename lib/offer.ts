@@ -8,7 +8,7 @@ export const faqItems = [
   },
   {
     q: "How much does it cost?",
-    a: "Nothing for the first 14 days. Then Core is $499 a month, or Growth is $950 a month and includes everything in Core. Your card is charged 14 days after you enter it, unless you cancel by email before then. On Growth you also pay Facebook and Google directly for your ads. There are no setup fees and no hourly billing.",
+    a: "Core is $499 a month, or Growth is $950 a month and includes everything in Core. You pay the first month when you start. If you are not happy in the first 30 days, email us and we refund that fee. On Growth you also pay Facebook and Google directly for your ads. There are no setup fees and no hourly billing.",
   },
   {
     q: "Is there a contract?",
@@ -32,7 +32,7 @@ export const faqItems = [
   },
   {
     q: "Who owns the website?",
-    a: "It becomes yours with your first payment after the trial. Until then Leadmill owns the website code and the ads. We host the site as part of the plan, and if you cancel after that we hand it over. We can also work alongside the person who already runs your site.",
+    a: "It becomes yours once your first 30 days have passed. Until then Leadmill owns the website code and the ads. We host the site as part of the plan, and if you cancel after that we hand it over. If you take the refund, the website stays with us. We can also work alongside the person who already runs your site.",
   },
   {
     q: "What does the CRM and project tracker do?",
@@ -40,11 +40,19 @@ export const faqItems = [
   },
   {
     q: "What results do clients see?",
-    a: "A four-person sign and wrap shop sold about $24,000 in jobs from $603 in ads. A window tint company got 40 leads in its trial from about $465 in ads. A Houston sign company sold $74,799 in signs from 90 days of Facebook leads.",
+    a: "A four-person sign and wrap shop sold about $24,000 in jobs from $603 in ads. A window tint company got 40 leads in its first three weeks from about $465 in ads. A Houston sign company sold $74,799 in signs from 90 days of Facebook leads.",
   },
   {
     q: "Do you guarantee closed jobs?",
-    a: "No. Anyone who guarantees closed jobs is lying to you. You get 14 days of full work free, so you can judge the leads before you pay us anything.",
+    a: "No. Anyone who guarantees closed jobs is lying to you. What we guarantee is your money back: if you are not happy in the first 30 days, email us and we refund our fee.",
+  },
+  {
+    q: "How does the money-back guarantee work?",
+    a: "You pay the first month and we start the full work. If you are not happy for any reason in the first 30 days, email us and we refund the fee you paid us. Ad spend is paid to Facebook and Google, not to us, so we cannot refund that.",
+  },
+  {
+    q: "How many shops do you work with?",
+    a: "Twelve at a time. Leadmill is run by one person who knows the sign business, and your account is not handed to outside contractors. When one shop leaves, one place opens.",
   },
   {
     q: "Do you build signs too?",
@@ -136,6 +144,7 @@ export const plans = [
       "ChatGPT and AI search",
       "Google Business Profile kept up to date",
       "A CRM and project tracker, set up for you",
+      "An instant reply to every new lead by text and email, with a link to book a call",
     ],
     featured: false,
   },
@@ -160,12 +169,36 @@ export const planFacts = [
   { t: "Switch any time", d: "Busy season? Drop to Core and keep the website and SEO running." },
 ];
 
-// The terms that apply to both plans, in one place (rules of 2026-11-25 and 2026-11-27).
+// The terms that apply to both plans, in one place (rules of 2026-11-25 and 2026-11-27; money-back
+// guarantee in place of the free trial, Rameel 2026-12-17).
 export const planTerms = [
-  "The first 14 days are free. That is the full work, not a sample.",
-  "Your card is charged 14 days after you enter it, unless you cancel by email before then.",
+  "You pay the first month when you start, and the full work starts that day.",
+  "30-day money-back guarantee: if you are not happy in the first 30 days, email us and we refund our fee.",
   "There is no setup fee, no hourly billing and no percentage of your jobs.",
   "It is month to month, with no contract. Pause or cancel any time.",
-  "The website becomes yours with your first payment after the trial.",
+  "The website becomes yours once your first 30 days have passed.",
   "On Growth you pay Facebook and Google directly for your ads, at least $25 a day.",
 ];
+
+// The offer's name, guarantee and limit (Rameel, 2026-12-17).
+export const OFFER_NAME = "The 30-Day Sign Lead Kickstart";
+export const GUARANTEE = "30-day money-back guarantee";
+export const CAPACITY_LINE = "I work with 12 shops at a time. When one leaves, one place opens.";
+
+// The offer stack: each part and what it typically costs bought on its own. Prices are the low or
+// middle of published ranges, read 2026-12-17. Sources: strategy/DECISION_LOG.md, 2026-12-17 row.
+// Website: Sell More Signage's published price. SEO: GoodFirms 2026 survey (US local SEO about
+// $1,557 a month). Google listing: typical $100 to $500. CRM: GoHighLevel $97 plus usage.
+// Ads: flat fees of $650 to $975 at two named agencies. Videos: $150 to $500 each for creator-made ads.
+export const offerStack = [
+  { part: "A website that turns visitors into sign quotes", solves: "Visitors leave without asking for a quote", alone: "$199 a month", once: "$1,999 setup", plan: "Core" },
+  { part: "SEO and AI search", solves: "Buyers search and find another shop", alone: "$1,500 a month", once: "", plan: "Core" },
+  { part: "Google Business Profile, kept up to date", solves: "Your listing sits below three other shops", alone: "$300 a month", once: "", plan: "Core" },
+  { part: "CRM, project tracker and instant lead reply", solves: "Leads go cold before anyone calls them", alone: "$150 a month", once: "", plan: "Core" },
+  { part: "Facebook, Instagram and Google ads, run for you", solves: "Referrals come some months and not others", alone: "$750 a month", once: "", plan: "Growth" },
+  { part: "Three ad videos to start, made from your own signs", solves: "Ads need new videos to keep working", alone: "", once: "$900", plan: "Growth" },
+];
+export const stackTotals = {
+  core: { alone: "$2,149 a month", once: "$1,999 to set up", price: "$499 a month", setup: "No setup fee" },
+  growth: { alone: "$2,899 a month", once: "$2,899 to set up", price: "$950 a month", setup: "No setup fee" },
+};

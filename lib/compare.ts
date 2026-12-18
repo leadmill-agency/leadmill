@@ -141,7 +141,7 @@ const agencyOrEmployee: CompareConfig = {
       name: "Hiring Leadmill",
       p: [
         "Leadmill works only with sign and vehicle wrap shops, and it started inside a working sign shop in Houston. Core is the website, SEO, ChatGPT and AI search, and a CRM and project tracker. Growth adds Facebook, Instagram and Google ads.",
-        "It is free for 14 days, then $499 or $950 a month, with no setup fee and no contract. The ads run in your own accounts, and the website becomes yours with your first payment.",
+        "It is $499 or $950 a month, with a 30-day money-back guarantee, no setup fee and no contract. The ads run in your own accounts, and the website becomes yours once your first 30 days have passed.",
       ],
       fit: LEADMILL_FIT,
     },
@@ -208,7 +208,7 @@ const companies: CompareConfig = {
   takeaways: [
     "Sign shops only: Leadmill, Sign Shop Marketing Pros, Marketing For Signs.",
     "Published prices: Leadmill and Sign Company Websites.",
-    "A free trial: Leadmill, for 14 days. Marketing For Signs offers free sample leads.",
+    "Money back in the first 30 days: Leadmill. Marketing For Signs offers free sample leads.",
     "Ask every company who owns the website and the ad accounts if you leave.",
   ],
   tableHeading: "Which companies do marketing for sign shops?",
@@ -223,7 +223,7 @@ const companies: CompareConfig = {
         "Sign and vehicle wrap shops only",
         "Website, SEO, AI search, and a CRM and project tracker. Facebook, Instagram and Google ads on Growth.",
         "$499 a month (Core) or $950 a month (Growth)",
-        "No contract. Free for 14 days.",
+        "No contract. 30-day money-back guarantee.",
       ],
     },
     {
@@ -298,7 +298,7 @@ const companies: CompareConfig = {
       name: "Leadmill",
       p: [
         "Leadmill works only with sign and vehicle wrap shops, and it started inside a working sign shop in Houston. Core is a rebuilt website, SEO, ChatGPT and AI search, and a CRM and project tracker. Growth adds Facebook, Instagram and Google ads.",
-        "It is free for 14 days, then $499 or $950 a month, with no setup fee and no contract. Two sign companies run this system, and their numbers are on this site.",
+        "It is $499 or $950 a month, with a 30-day money-back guarantee, no setup fee and no contract. Two sign companies run this system, and their numbers are on this site.",
       ],
       fit: LEADMILL_FIT,
       source: { label: "Leadmill pricing", url: "/pricing" },
@@ -406,7 +406,7 @@ const companies: CompareConfig = {
     },
     {
       q: "Do any of them offer a free trial?",
-      a: "Leadmill is free for the first 14 days, and that is the full work. Marketing For Signs offers free sample leads. Mark My Words Media offers a guarantee, not a trial.",
+      a: "None offers a full free trial. Leadmill refunds its fee if you are not happy in the first 30 days. Marketing For Signs offers free sample leads. Mark My Words Media offers a guarantee with conditions.",
     },
     ...shared(["Who owns the website?", "Is there a contract?"]),
   ],
@@ -428,7 +428,7 @@ const vsMarkMyWords: CompareConfig = {
   eyebrow: "Comparison",
   h1: "Leadmill vs Mark My Words Media",
   answer: [
-    "Both companies build a sign shop a website and work on its Google and AI search results for a flat monthly fee. Leadmill works only with sign and wrap shops, publishes its prices ($499 or $950 a month), is free for 14 days and has no contract. Mark My Words Media serves many industries, asks for a deposit, works on a term and offers a 2X ROI guarantee with conditions.",
+    "Both companies build a sign shop a website and work on its Google and AI search results for a flat monthly fee. Leadmill works only with sign and wrap shops, publishes its prices ($499 or $950 a month), has a 30-day money-back guarantee and no contract. Mark My Words Media serves many industries, asks for a deposit, works on a term and offers a 2X ROI guarantee with conditions.",
     "Choose Mark My Words Media if a guarantee and a protected area matter most to you. Choose Leadmill if you want a published price, no contract, and Facebook and Instagram ads in the same plan.",
   ],
   disclosure: DISCLOSURE,
@@ -457,7 +457,7 @@ const vsMarkMyWords: CompareConfig = {
     { name: "Price", cells: ["$499 a month (Core) or $950 a month (Growth)", "A flat monthly rate. The amount is not published."] },
     {
       name: "To start",
-      cells: ["Free for 14 days. No setup fee.", "A deposit. After it, you pay nothing more until your first lead arrives."],
+      cells: ["You pay the first month. Money back if you are not happy in the first 30 days. No setup fee.", "A deposit. After it, you pay nothing more until your first lead arrives."],
     },
     { name: "Contract", cells: ["None. Month to month.", "A term, with renewal. The length is not published."] },
     {
@@ -470,7 +470,7 @@ const vsMarkMyWords: CompareConfig = {
     },
     {
       name: "Website ownership",
-      cells: ["Yours with your first payment after the trial", "Its FAQ says the content written for you is yours to keep"],
+      cells: ["Yours once your first 30 days have passed", "Its FAQ says the content written for you is yours to keep"],
     },
   ],
   tableNote:
@@ -490,7 +490,7 @@ const vsMarkMyWords: CompareConfig = {
       name: "Leadmill",
       p: [
         "Leadmill works only with sign and vehicle wrap shops, and it started inside a working sign shop in Houston. Core is a rebuilt website, SEO, ChatGPT and AI search, and a CRM and project tracker. Growth adds Facebook, Instagram and Google ads made from your own signs.",
-        "It is free for 14 days, then $499 or $950 a month. There is no setup fee, no deposit and no contract. A four-person sign and wrap shop sold about $24,000 in jobs from $603 in ads.",
+        "It is $499 or $950 a month, with a 30-day money-back guarantee. There is no setup fee, no deposit and no contract. A four-person sign and wrap shop sold about $24,000 in jobs from $603 in ads.",
       ],
       fit: LEADMILL_FIT,
       source: { label: "Leadmill pricing", url: "/pricing" },
@@ -519,7 +519,7 @@ const vsMarkMyWords: CompareConfig = {
   faq: [
     {
       q: "What is the difference between Leadmill and Mark My Words Media?",
-      a: "Leadmill works only with sign and wrap shops, publishes its prices, is free for 14 days and has no contract. Mark My Words Media serves many industries, asks for a deposit, works on a term and offers a 2X ROI guarantee with conditions.",
+      a: "Leadmill works only with sign and wrap shops, publishes its prices, has a 30-day money-back guarantee and no contract. Mark My Words Media serves many industries, asks for a deposit, works on a term and offers a 2X ROI guarantee with conditions.",
     },
     {
       q: "How much does Mark My Words Media cost?",
@@ -527,7 +527,7 @@ const vsMarkMyWords: CompareConfig = {
     },
     {
       q: "How much does Leadmill cost?",
-      a: "Nothing for the first 14 days. Then Core is $499 a month, or Growth is $950 a month and includes everything in Core. On Growth you also pay Facebook and Google directly for your ads.",
+      a: "Core is $499 a month, or Growth is $950 a month and includes everything in Core. If you are not happy in the first 30 days, we refund our fee. On Growth you also pay Facebook and Google directly for your ads.",
     },
     ...shared(["Is there a contract?", "Do you guarantee closed jobs?", "Who owns the website?"]),
   ],

@@ -29,7 +29,7 @@ export function PlanCards() {
                   <span className={`text-3xl ${p.featured ? "text-white/70" : "text-muted"}`}> a month</span>
                 </p>
                 <p className={`mt-1 text-sm ${p.featured ? "text-white/70" : "text-muted"}`}>
-                  {p.spend ?? "After 14 days free"}
+                  {p.spend ?? "30-day money-back guarantee"}
                 </p>
                 <div className={`mt-7 border-t pt-6 ${p.featured ? "border-white/20" : "border-line"}`}>
                   {p.lead && <p className="mb-3 font-semibold">{p.lead}</p>}

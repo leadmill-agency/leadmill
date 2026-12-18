@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Book a Call",
   alternates: { canonical: "/apply" },
   description:
-    "Book a 30-minute call. A website, SEO, AI search and a CRM for sign shops, with ads on Growth. Free for 14 days, then from $499 a month.",
+    "Book a 30-minute call. A website, SEO, AI search and a CRM for sign shops, with ads on Growth. From $499 a month, with a 30-day money-back guarantee.",
 };
 
 const calendarUrl = process.env.NEXT_PUBLIC_CALENDAR_URL;
@@ -25,15 +25,15 @@ const embedUrl =
 
 // The offer in four lines, so nobody books a call without knowing the price.
 const offerFacts = [
-  { t: "Free for 14 days", d: "The full work, not a sample." },
-  { t: "Then $499 a month", d: "Or $950 with ads. No contract." },
+  { t: "30-day money-back guarantee", d: "Not happy in the first 30 days? We refund our fee." },
+  { t: "From $499 a month", d: "Or $950 with ads. No contract." },
   { t: "On Growth, you pay for the ads", d: "Facebook and Google, on your own card." },
   { t: "Every lead is yours", d: "Sent to you and nobody else." },
 ];
 
 const onTheCall = [
   "We look at your shop and your area.",
-  "We show you how your first 14 days would work.",
+  "We show you how your first 30 days would work.",
   "We tell you honestly whether it fits.",
 ];
 
@@ -56,7 +56,7 @@ export default function ApplyPage() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <p className="font-medium text-accent-text">Book a call</p>
             <h1 className="display mt-3 text-5xl sm:text-6xl">
-              Your marketing department, free for 14 days.
+              You make the signs. We bring the leads.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted">
               A website, SEO, AI search and a CRM for sign shops, with ads when you want more. All

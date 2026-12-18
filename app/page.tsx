@@ -7,7 +7,8 @@ import { OwnerCards } from "@/components/owner-cards";
 import { PlanCards } from "@/components/plan-cards";
 import { cases } from "@/lib/cases";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
-import { faqItems, heroStats, whatWeDo } from "@/lib/offer";
+import { OfferStack } from "@/components/offer-stack";
+import { CAPACITY_LINE, faqItems, heroStats, whatWeDo } from "@/lib/offer";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -36,12 +37,13 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12 lg:py-10">
           <div>
             <h1 className="display rise text-6xl sm:text-7xl lg:text-[4.25rem]">
-              The marketing department for{" "}
-              <span className="text-accent">sign shops</span>.
+              You make the signs.{" "}
+              <span className="text-accent">We bring the leads.</span>
             </h1>
             <p className="rise-2 mt-5 max-w-xl text-lg text-muted sm:text-xl">
               A website that wins quotes, SEO, AI search and a CRM, with ads when you want more.
-              Done for you by people who run a sign shop. Free for 14 days, then from $499 a month.
+              Done for you by people who run a sign shop. From $499 a month, with a 30-day money-back
+              guarantee.
             </p>
             <dl className="rise-2 mt-6 grid max-w-xl grid-cols-3 gap-x-6 border-y border-line py-4">
               {heroStats.map((s) => (
@@ -128,10 +130,11 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <h2 className="display max-w-4xl text-5xl sm:text-7xl">Two plans. Flat prices.</h2>
           <p className="mt-6 max-w-2xl text-xl text-muted">
-            Free for your first 14 days. No setup fee, no hourly billing, no percentage of your
-            jobs.
+            Pay the first month. If you are not happy in the first 30 days, we refund our fee. No
+            setup fee, no hourly billing, no percentage of your jobs.
           </p>
           <PlanCards />
+          <OfferStack />
         </div>
       </section>
 
@@ -248,9 +251,10 @@ export default function Home() {
                 and wrap shop in Pennsylvania, and a window tint company in Houston.
               </p>
               <p>
-                That&apos;s why the first 14 days are free. If this doesn&apos;t make sense for
-                your company, I&apos;ll tell you on the call.
+                That&apos;s why there is a 30-day money-back guarantee. If this doesn&apos;t make
+                sense for your company, I&apos;ll tell you on the call.
               </p>
+              <p className="text-foreground">{CAPACITY_LINE}</p>
             </div>
             <div className="flex items-center gap-5 self-start">
               <Image

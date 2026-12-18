@@ -4,7 +4,7 @@ import { CtaSection } from "@/components/cta-section";
 export const metadata: Metadata = {
   title: "How Leadmill Works for Sign Shops",
   description:
-    "What happens after you book a call: website rebuild, SEO, AI search and a CRM, with ads on Growth. Free for 14 days, then from $499 a month.",
+    "What happens after you book a call: website rebuild, SEO, AI search and a CRM, with ads on Growth. From $499 a month, with a 30-day money-back guarantee.",
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -72,7 +72,7 @@ export default function HowItWorksPage() {
         <div className="mt-10 rounded-2xl bg-panel p-6 text-sm text-muted">
           <p className="font-semibold text-foreground">The commitment, plainly:</p>
           <p className="mt-2">
-            $499 a month for Core, or $950 a month for Growth, after a free 14-day trial. On Growth
+            $499 a month for Core, or $950 a month for Growth, with a 30-day money-back guarantee. On Growth
             you pay Facebook and Google directly for your ads. No contract and no revenue share: you
             keep every dollar of your sale.
           </p>

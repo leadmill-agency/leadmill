@@ -45,18 +45,18 @@ export const signShops: TradeConfig = {
   path: "/sign-shop-marketing",
   title: "Sign shop marketing: who does it and what it costs",
   description:
-    "Leadmill does the marketing for sign and vehicle wrap shops: a rebuilt website, SEO, ChatGPT and AI search, and a CRM, with Facebook, Instagram and Google ads on the Growth plan. Free for 14 days, then from $499 a month.",
+    "Leadmill does the marketing for sign and vehicle wrap shops: a rebuilt website, SEO, ChatGPT and AI search, and a CRM, with Facebook, Instagram and Google ads on the Growth plan. From $499 a month, with a 30-day money-back guarantee.",
   eyebrow: "Sign and wrap shops",
   h1: "Marketing for sign shops, done for you",
   answer: [
     "Leadmill does the marketing for sign and vehicle wrap shops. On the Core plan you get a rebuilt website, SEO, ChatGPT and AI search, and a CRM and project tracker. The Growth plan adds Facebook, Instagram and Google ads. We do the work, and you answer the leads.",
-    "It costs nothing for the first 14 days. Then Core is $499 a month and Growth is $950 a month. On Growth you also pay Facebook and Google directly for your ads, at least $25 a day. There is no setup fee and no contract.",
+    "Core is $499 a month and Growth is $950 a month, each with a 30-day money-back guarantee. On Growth you also pay Facebook and Google directly for your ads, at least $25 a day. There is no setup fee and no contract.",
     "We built it inside a working sign shop in Houston, where 90 days of Facebook leads turned into 11 signed jobs worth $74,799. A four-person sign and wrap shop in Pennsylvania then sold about $24,000 in jobs from $603 in ads. It fits an established shop with a crew and someone who answers leads the same day.",
   ],
   takeaways: [
     "Core, $499 a month: website, SEO, AI search, and a CRM and project tracker.",
     "Growth, $950 a month: Core plus Facebook, Instagram and Google ads.",
-    "Free for 14 days. No setup fee and no contract.",
+    "30-day money-back guarantee. No setup fee and no contract.",
     "Every lead goes to your shop and nobody else.",
   ],
   proofHeading: "What results have sign shops had?",

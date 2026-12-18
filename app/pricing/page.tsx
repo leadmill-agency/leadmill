@@ -10,7 +10,7 @@ import { articleJsonLd, faqJsonLd, UPDATED_DEC } from "@/lib/site";
 
 const title = "Leadmill pricing: what marketing costs a sign shop";
 const description =
-  "Two flat plans for sign shops. Core is $499 a month: website, SEO, AI search and a CRM. Growth is $950 a month and adds Facebook, Instagram and Google ads. Free for 14 days, no setup fee, no contract.";
+  "Two flat plans for sign shops. Core is $499 a month: website, SEO, AI search and a CRM. Growth is $950 a month and adds Facebook, Instagram and Google ads. 30-day money-back guarantee, no setup fee, no contract.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 // Every line a sign shop pays, and who it is paid to.
 const lines = [
   { item: "Leadmill fee", core: "$499 a month", growth: "$950 a month", to: "Leadmill" },
-  { item: "First 14 days", core: "Free", growth: "Free", to: "" },
+  { item: "First 30 days", core: "Money back if you are not happy", growth: "Money back if you are not happy", to: "" },
   { item: "Setup fee", core: "None", growth: "None", to: "" },
   { item: "Ad spend", core: "None. Core has no ads.", growth: "At least $25 a day, about $750 a month", to: "Facebook and Google, from your own ad accounts" },
   { item: "Website hosting and small edits", core: "Included", growth: "Included", to: "" },
@@ -50,7 +50,7 @@ const faq = [
   ...shared(["How much does it cost?"]),
   {
     q: "Is there a setup fee?",
-    a: "No. There is no setup fee on either plan, and the first 14 days are free. Those 14 days are the full work: we start building the website, and on Growth we start the ads.",
+    a: "No. There is no setup fee on either plan. You pay the first month and the full work starts: we build the website, and on Growth we start the ads. If you are not happy in the first 30 days, we refund our fee.",
   },
   {
     q: "What is the difference between Core and Growth?",
@@ -93,7 +93,7 @@ export default function PricingPage() {
               Instagram and Google ads.
             </p>
             <p>
-              The first 14 days are free on both. There is no setup fee, no contract and no
+              Both come with a 30-day money-back guarantee. There is no setup fee, no contract and no
               percentage of your jobs. On Growth you also pay Facebook and Google directly for
               your ads, at least $25 a day.
             </p>

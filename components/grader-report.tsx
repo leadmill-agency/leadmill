@@ -633,7 +633,7 @@ export function ReportView({ report }: { report: Report }) {
             <Link href="/apply" className="inline-block rounded-[10px] bg-white px-8 py-4 text-lg font-medium text-ink transition hover:opacity-90">
               Book a call
             </Link>
-            <p className="text-white/70">Free for 14 days. No contract. Core from $499 a month after that.</p>
+            <p className="text-white/70">30-day money-back guarantee. No contract. Core from $499 a month.</p>
           </div>
         </div>
       </section>

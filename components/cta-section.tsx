@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export function CtaSection({
-  headline = "Try it free for 14 days.",
+  headline = "30-day money-back guarantee.",
   sub = "Book a call and we'll tell you honestly whether this fits your shop.",
 }: {
   headline?: string;
@@ -23,7 +23,7 @@ export function CtaSection({
               Book a call
             </Link>
           </div>
-          <p className="mt-3 text-sm text-white/60">No contract. Core from $499 a month after 14 days.</p>
+          <p className="mt-3 text-sm text-white/60">No contract. Core from $499 a month.</p>
         </div>
       </div>
     </section>

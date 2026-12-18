@@ -57,7 +57,7 @@ export function SiteFooter() {
           </p>
           <p className="mt-3 max-w-xs text-sm text-muted">
             The marketing department for sign shops. Website, SEO, AI search and a CRM from $499
-            a month, with ads on Growth. Free for 14 days. No contract.
+            a month, with ads on Growth. 30-day money-back guarantee. No contract.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4">

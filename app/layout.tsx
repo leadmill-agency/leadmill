@@ -16,11 +16,11 @@ const geist = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Leadmill — The Marketing Department for Sign Shops",
+    default: "Leadmill — The Website That Follows Up, for B2B Service Firms",
     template: "%s | Leadmill",
   },
   description:
-    "Marketing for sign shops, done for you: a website that wins quotes, SEO, AI search and a CRM, with ads on Growth. From $499 a month, with a 30-day money-back guarantee.",
+    "The website that follows up. We drive traffic to your site, figure out which firms came to look, and write to them until they book a call. From $1,200 a month, with no contract.",
 };
 
 const display = Barlow_Condensed({

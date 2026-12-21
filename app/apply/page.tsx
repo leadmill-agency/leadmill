@@ -3,14 +3,14 @@ import Link from "next/link";
 import { ApplyForm } from "@/components/apply-form";
 import { Faq } from "@/components/faq";
 import { OwnerCards } from "@/components/owner-cards";
-import { faqItems, heroStats, whatWeDo } from "@/lib/offer";
+import { GUARANTEE_DAYS, SUBHEAD, parts, pickFaq } from "@/lib/b2b";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Book a Call",
   alternates: { canonical: "/apply" },
   description:
-    "Book a 30-minute call. A website, SEO, AI search and a CRM for sign shops, with ads on Growth. From $499 a month, with a 30-day money-back guarantee.",
+    "Book a 30-minute call. A website that names the firms visiting it, search, ads and follow-up for B2B service firms. From $1,200 a month, with no contract.",
 };
 
 const calendarUrl = process.env.NEXT_PUBLIC_CALENDAR_URL;
@@ -25,27 +25,26 @@ const embedUrl =
 
 // The offer in four lines, so nobody books a call without knowing the price.
 const offerFacts = [
-  { t: "30-day money-back guarantee", d: "Not happy in the first 30 days? We refund our fee." },
-  { t: "From $499 a month", d: "Or $950 with ads. No contract." },
-  { t: "On Growth, you pay for the ads", d: "Facebook and Google, on your own card." },
-  { t: "Every lead is yours", d: "Sent to you and nobody else." },
+  { t: "From $1,200 a month", d: "Three flat plans. No setup fee." },
+  { t: "No contract", d: "Month to month. Cancel by email." },
+  { t: `First conversation in ${GUARANTEE_DAYS} days`, d: "On Growth and Scale, or we work free until you get it." },
+  { t: "You approve everything", d: "Nothing goes out in your name unseen." },
 ];
 
 const onTheCall = [
-  "We look at your shop and your area.",
-  "We show you how your first 30 days would work.",
+  "We look at your firm and how clients find you today.",
+  "We show you how your first month would work.",
   "We tell you honestly whether it fits.",
 ];
 
 // The questions people ask on calls, pulled from the homepage list.
-const callFaq = [
+const faq = pickFaq([
   "How much does it cost?",
   "Is there a contract?",
   "How fast does it start?",
   "What do I have to do?",
-  "Who owns the leads and the accounts?",
-];
-const faq = callFaq.flatMap((q) => faqItems.filter((f) => f.q === q));
+  "How does the guarantee work?",
+]);
 
 export default function ApplyPage() {
   return (
@@ -56,11 +55,10 @@ export default function ApplyPage() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <p className="font-medium text-accent-text">Book a call</p>
             <h1 className="display mt-3 text-5xl sm:text-6xl">
-              You make the signs. We bring the leads.
+              The website that follows up.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted">
-              A website, SEO, AI search and a CRM for sign shops, with ads when you want more. All
-              done for you and built to bring you more jobs.
+              {SUBHEAD}
             </p>
             {/* The wrapper hides it on a desktop: .btn-primary sets its own display. */}
             <div className="mt-6 lg:hidden">
@@ -147,20 +145,18 @@ export default function ApplyPage() {
       {/* What the plans cover */}
       <section className="border-b border-line bg-panel">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="display text-4xl sm:text-5xl">What we do for you</h2>
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2">
-            {whatWeDo.map((w, i) => (
+          <h2 className="display text-4xl sm:text-5xl">How it works</h2>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {parts.map((w, i) => (
               <li
-                key={w.t}
+                key={w.verb}
                 className="grid grid-cols-[2.25rem_1fr] gap-x-2 rounded-2xl border border-line bg-background px-5 py-5 sm:px-6"
               >
                 <p className="display pt-0.5 text-xl text-muted">0{i + 1}</p>
                 <div>
-                  <h3 className="font-semibold leading-snug sm:text-[1.05rem]">{w.t}</h3>
+                  <h3 className="display text-2xl">{w.verb}</h3>
+                  <p className="mt-1 font-semibold leading-snug">{w.t}</p>
                   <p className="mt-1 text-[0.95rem] leading-snug text-muted">{w.d}</p>
-                  <p className="mt-2 inline-block rounded-md bg-ink px-2.5 py-1 text-sm font-medium text-white">
-                    {w.chip}
-                  </p>
                 </div>
               </li>
             ))}
@@ -172,19 +168,11 @@ export default function ApplyPage() {
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <h2 className="display text-4xl sm:text-5xl">Grow like these owners</h2>
+            <h2 className="display text-4xl sm:text-5xl">Case studies we have written for clients</h2>
             <Link href="/#results" className="font-medium underline underline-offset-4">
-              Read their stories
+              Read them
             </Link>
           </div>
-          <dl className="mt-8 grid max-w-3xl grid-cols-3 gap-x-6 border-y border-line py-4">
-            {heroStats.map((s) => (
-              <div key={s.l}>
-                <dd className="display text-4xl sm:text-5xl">{s.n}</dd>
-                <dt className="mt-1 text-sm text-muted">{s.l}</dt>
-              </div>
-            ))}
-          </dl>
           <OwnerCards />
         </div>
       </section>

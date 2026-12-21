@@ -9,9 +9,9 @@ import { JsonLd } from "@/components/json-ld";
 import { caseBySlug, cases } from "@/lib/cases";
 import { articleJsonLd, faqJsonLd } from "@/lib/site";
 
-// The sign shop page went live 2026-12-10. The window tint page is still parked.
+// The sign shop page was taken down 2026-12-20, so both trades link to how it works.
 const tradePage = {
-  sign: { href: "/sign-shop-marketing", label: "Marketing for sign shops" },
+  sign: { href: "/how-it-works", label: "How Leadmill works" },
   tint: { href: "/how-it-works", label: "How Leadmill works" },
 };
 

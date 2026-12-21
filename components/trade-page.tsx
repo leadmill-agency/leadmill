@@ -296,7 +296,11 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
         <FaqList items={trade.faq} />
       </section>
 
-      <CtaSection />
+      <CtaSection
+        headline="30-day money-back guarantee."
+        sub="Book a call and we'll tell you honestly whether this fits your shop."
+        note="No contract. Core from $499 a month."
+      />
     </>
   );
 }

@@ -7,30 +7,16 @@ const columns = [
     links: [
       { href: "/how-it-works", label: "How it works" },
       { href: "/who-its-for", label: "Who it's for" },
-      { href: "/sign-shop-marketing", label: "Sign shop marketing" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/compare/sign-shop-marketing-companies", label: "Compare companies" },
-      { href: "/grader", label: "Free grader" },
       { href: "/#faq", label: "Questions" },
     ],
   },
   {
-    title: "Client results",
+    title: "Case studies",
     links: [
       { href: "/results/class-1-graphics", label: "Class 1 Graphics" },
       { href: "/results/dk-tint-solutions", label: "DK Tint Solutions" },
       { href: "/results/houston-sign-crafters", label: "Houston Sign Crafters" },
-    ],
-  },
-  {
-    title: "What's included",
-    links: [
-      { href: "/how-it-works", label: "Facebook and Instagram ads" },
-      { href: "/how-it-works", label: "Website rebuild" },
-      { href: "/how-it-works", label: "SEO" },
-      { href: "/how-it-works", label: "ChatGPT and AI search" },
-      { href: "/how-it-works", label: "CRM and project tracker" },
-      { href: "/fabrication", label: "Wholesale fabrication" },
     ],
   },
   {
@@ -56,11 +42,11 @@ export function SiteFooter() {
             Lead<span className="text-accent">Mill</span>
           </p>
           <p className="mt-3 max-w-xs text-sm text-muted">
-            The marketing department for sign shops. Website, SEO, AI search and a CRM from $499
-            a month, with ads on Growth. 30-day money-back guarantee. No contract.
+            The website that follows up. Marketing and business development for B2B service
+            firms, from $1,200 a month. No contract.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">
           {columns.map((col) => (
             <div key={col.title}>
               <p className="mb-3 font-semibold">{col.title}</p>

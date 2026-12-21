@@ -1,11 +1,13 @@
 import Link from "next/link";
 
 export function CtaSection({
-  headline = "30-day money-back guarantee.",
-  sub = "Book a call and we'll tell you honestly whether this fits your shop.",
+  headline = "The website that follows up.",
+  sub = "Book a call and we'll tell you honestly whether this fits your firm.",
+  note = "No contract. From $1,200 a month.",
 }: {
   headline?: string;
   sub?: string;
+  note?: string;
 }) {
   return (
     <section className="bg-ink">
@@ -23,7 +25,7 @@ export function CtaSection({
               Book a call
             </Link>
           </div>
-          <p className="mt-3 text-sm text-white/60">No contract. Core from $499 a month.</p>
+          <p className="mt-3 text-sm text-white/60">{note}</p>
         </div>
       </div>
     </section>

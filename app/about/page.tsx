@@ -7,10 +7,11 @@ import { JsonLd } from "@/components/json-ld";
 import { OwnerCards } from "@/components/owner-cards";
 import { cases } from "@/lib/cases";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
-import { AUTHOR, EMAIL, SITE_URL, UPDATED } from "@/lib/site";
+import { CAPACITY_LINE, GUARANTEE_DAYS } from "@/lib/b2b";
+import { AUTHOR, EMAIL, SITE_URL, UPDATED_B2B } from "@/lib/site";
 
 const description =
-  "Leadmill is run by Rameel Sheikh. It started inside Houston Sign Crafters, his brother's sign company, and now runs the same marketing system for other sign shops.";
+  "Leadmill is run by Rameel Sheikh. It is the marketing and business development department for B2B service firms, for a flat monthly fee.";
 
 export const metadata: Metadata = {
   title: "About Leadmill: who runs it and where it started",
@@ -20,31 +21,31 @@ export const metadata: Metadata = {
 
 const sections = [
   {
-    h: "Where did Leadmill start?",
-    p: [
-      "Leadmill started inside a working sign shop. I run the marketing for Houston Sign Crafters, my brother's sign company, and we built this system there. It still runs there every week.",
-      "In 90 days, that shop's Facebook leads turned into 11 signed jobs worth $74,799. Then we started running the same system for other companies: a sign and wrap shop in Pennsylvania, and a window tint company in Houston.",
-    ],
-  },
-  {
     h: "What does Leadmill do?",
     p: [
-      "Leadmill is marketing for sign shops, done for you. Core is a rebuilt website, SEO, ChatGPT and AI search, and a CRM and project tracker. Growth adds Facebook, Instagram and Google ads. All of it aims at one result, which is more jobs.",
-      "It is done for you. You don't log in to a tool or manage a campaign.",
+      "Leadmill is the marketing and business development department for B2B service firms. We build your website, get it found on Google and ChatGPT, and on Scale run your ads.",
+      "Your site shows us which companies come to look, and we follow up with them until they book a call. Each month we also write up one finished client job as a case study. You approve everything before it goes out, and we do not phone your prospects.",
     ],
   },
   {
-    h: "How does Leadmill work with a company?",
+    h: "Who is it for?",
     p: [
-      "Every lead goes to you and nobody else. Your domain, Google profile, ad accounts and leads stay yours. The website becomes yours once your first 30 days have passed.",
-      "It is $499 a month for Core, or $950 a month for Growth with ads, with no contract. If you are not happy in the first 30 days, we refund our fee. On Growth you pay Facebook and Google directly for your ads.",
+      "Firms that sell a service to other businesses: accounting and fractional CFO firms, managed IT providers, recruiting and staffing firms, security and compliance consultants, and HR and other consultancies.",
+      "It fits best when most of your clients came from referrals and you want a second source beside them.",
     ],
   },
   {
-    h: "Why is there a money-back guarantee?",
+    h: "How does Leadmill work with a firm?",
     p: [
-      "If you have been burned by an agency, you should be skeptical of a page like this one. The 30-day money-back guarantee lets you judge the work with nothing to lose.",
-      "If this doesn't make sense for your shop, I'll tell you on the call.",
+      `It is $1,200, $1,500 or $3,000 a month, with no setup fee and no contract. On Growth and Scale you get your first qualified conversation within ${GUARANTEE_DAYS} days of launch, or we work free until you do.`,
+      "You own the website, your domain and every account from the first day. Your part is one approval a week, about an hour a month for the case study, and the meetings.",
+    ],
+  },
+  {
+    h: "Where did Leadmill start?",
+    p: [
+      "Leadmill started by running the marketing for local service companies: a sign company in Houston, a sign and wrap shop in Pennsylvania and a window tint company. Their case studies are on this site.",
+      CAPACITY_LINE,
     ],
   },
 ];
@@ -59,7 +60,7 @@ export default function AboutPage() {
           url: `${SITE_URL}/about`,
           name: "About Leadmill",
           description,
-          dateModified: UPDATED.iso,
+          dateModified: UPDATED_B2B.iso,
           about: { "@id": `${SITE_URL}/#organization` },
           mainEntity: { "@id": `${SITE_URL}/about#rameel-sheikh` },
         }}
@@ -71,13 +72,12 @@ export default function AboutPage() {
             <p className="font-medium text-accent-text">About Leadmill</p>
             <h1 className="display mt-3 text-5xl sm:text-6xl lg:text-7xl">Who runs Leadmill?</h1>
             <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">
-              Leadmill is run by Rameel Sheikh. I started it inside a working sign shop: I run the
-              marketing for Houston Sign Crafters, my brother&apos;s sign company, and we built this
-              system there. Leadmill now runs the same system for other sign shops, as a
-              done-for-you plan for a flat fee.
+              Leadmill is run by Rameel Sheikh. It is the marketing and business development
+              department for B2B service firms. We drive traffic to your website, figure out
+              which firms came to look, and write to them until they book a call.
             </p>
             <div className="mt-7">
-              <Byline />
+              <Byline updated={UPDATED_B2B} />
             </div>
           </div>
           <figure className="flex items-center gap-5 lg:justify-self-end">
@@ -113,7 +113,7 @@ export default function AboutPage() {
 
       <section className="border-y border-line bg-panel">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="display text-4xl sm:text-5xl">What results has Leadmill had?</h2>
+          <h2 className="display text-4xl sm:text-5xl">Which case studies has Leadmill written?</h2>
           <OwnerCards />
           <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-lg">
             {cases.map((c) => (

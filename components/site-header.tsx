@@ -5,10 +5,9 @@ import { HeaderNav } from "@/components/header-nav";
 const nav = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/fabrication", label: "Fabrication" },
-  { href: "/grader", label: "Free grader" },
-  { href: "/#results", label: "Results" },
   { href: "/who-its-for", label: "Who it's for" },
+  { href: "/#results", label: "Case studies" },
+  { href: "/about", label: "About" },
 ];
 
 export function SiteHeader() {

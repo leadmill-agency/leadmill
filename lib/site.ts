@@ -17,6 +17,9 @@ export const AUTHOR = {
 export const UPDATED = { iso: "2026-11-25", label: "November 25, 2026" };
 // Pages added or rewritten on 2026-12-10: /sign-shop-marketing, /pricing and /compare.
 export const UPDATED_DEC = { iso: "2026-12-10", label: "December 10, 2026" };
+// Pages rewritten for the B2B services offer on 2026-12-20: home, /pricing, /how-it-works,
+// /who-its-for and /about.
+export const UPDATED_B2B = { iso: "2026-12-20", label: "December 20, 2026" };
 
 // Structured data: who Leadmill is and who runs it. Rendered once, in the root layout.
 export const organizationJsonLd = {
@@ -28,7 +31,7 @@ export const organizationJsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       description:
-        "Leadmill is the marketing department for sign shops: a rebuilt website, SEO, ChatGPT and AI search, and a CRM and project tracker, with Facebook, Instagram and Google ads on the Growth plan.",
+        "Leadmill is the marketing and business development department for B2B service firms: a website that names the companies visiting it, SEO and AI search, ads, follow-up emails that book calls, and case studies written from past client work.",
       email: EMAIL,
       telephone: "+1-936-261-8323",
       areaServed: "US",

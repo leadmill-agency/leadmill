@@ -2,26 +2,26 @@ import type { Metadata } from "next";
 import { CtaSection } from "@/components/cta-section";
 
 export const metadata: Metadata = {
-  title: "Who Leadmill Is For: Sign Shops With a Crew",
+  title: "Who Leadmill Is For: B2B Service Firms That Grew on Referrals",
   description:
-    "Leadmill is built for established sign shops with a crew, someone to answer leads, and room to take on more work.",
+    "Leadmill is built for firms that sell a service to other businesses, have finished work to show, and want more clients than referrals bring.",
   alternates: { canonical: "/who-its-for" },
 };
 
 const goodFit = [
-  ["Your jobs are worth marketing for", "Channel letters, monuments, wraps and commercial work. One job should more than cover a month of the plan."],
-  ["You have a crew", "You or your subs can take on more work when it comes in."],
-  ["Someone answers leads the same day", "A lead that waits until next week has usually hired someone else."],
-  ["You can quote and close", "Someone on your side can price a job and follow up until it is signed."],
-  ["On Growth: room for ads", "You pay Facebook and Google directly. Our fee never includes ad spend."],
-  ["You want leads that are yours alone", "The ads run in your own account. No lead is ever sold to another shop."],
+  ["You sell a service to other businesses", "Accounting and fractional CFO, managed IT, recruiting and staffing, security and compliance, HR and other consulting."],
+  ["Most of your clients came from referrals", "That means your work is good. It also means new work depends on who mentions you."],
+  ["You have finished work to show", "Three or four client jobs you can talk about, with or without the client's name."],
+  ["One new client is worth months of the fee", "A single client should more than cover a year of the plan."],
+  ["Someone can take the meeting", "We pass you the conversation. A partner or a salesperson has to pick it up."],
+  ["You will look at one approval a week", "The list and the emails. It takes a few minutes."],
 ];
 
 const poorFit = [
-  ["Under about $10,000 a month in revenue", "The fee and the ad spend need room to pay for themselves."],
-  ["Nobody free to answer leads", "We bring the enquiries. Your side has to pick up the phone."],
-  ["A restricted Facebook ad account", "On Growth, campaigns run in your own account. If Meta has restricted it, that has to be fixed with Meta first."],
-  ["You want someone to do the selling", "We bring the lead to your phone. Quoting and closing stay with you."],
+  ["A firm with no past clients yet", "The plan is built on finished work. Without it there is nothing to write up."],
+  ["You sell to consumers", "The lists and the signals we use are about businesses."],
+  ["You want someone to phone your prospects", "We do not make calls for clients."],
+  ["You want to hand it over and not look", "Nothing goes out without your approval, so it needs a few minutes of you each week."],
 ];
 
 export default function WhoItsForPage() {
@@ -29,12 +29,11 @@ export default function WhoItsForPage() {
     <>
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h1 className="display max-w-3xl text-5xl sm:text-6xl">
-            Built for sign shops with a crew and room for more work.
+          <h1 className="display max-w-4xl text-5xl sm:text-6xl">
+            Built for B2B service firms that grew on referrals and want more.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">
-            We only take companies we think this will work for. Read this before you start or book
-            a call.
+            We only take firms we think this will work for. Read this before you book a call.
           </p>
         </div>
       </section>
@@ -70,7 +69,7 @@ export default function WhoItsForPage() {
         </div>
       </section>
 
-      <CtaSection headline="Think you&apos;re a fit?" sub="Start now, or book a call and we&apos;ll look at your area together. If it isn&apos;t right, we&apos;ll say so." />
+      <CtaSection headline="Think you&apos;re a fit?" sub="Book a call and we&apos;ll look at your firm together. If it isn&apos;t right, we&apos;ll say so." />
     </>
   );
 }

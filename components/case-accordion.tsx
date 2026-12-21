@@ -10,16 +10,17 @@ const panels = [
   {
     key: "staffing",
     photo: null,
-    alt: "",
+    shot: "/cases/protech-site.jpg",
+    alt: "The Pro-Tech Staffing website, built by Leadmill",
     n: "4.5x",
     l: "the visits from Google",
-    who: "Pro-Tech Staffing Services, industrial staffing, Texas",
-    detail:
-      "From 457 visits a month from Google in January to March 2026 to more than 2,000 a month in August to October 2026.",
+    who: "Pro-Tech Staffing Services. We built the site and run its search.",
+    detail: "457 a month in January to March 2026. Over 2,000 a month in August to October.",
     href: null,
   },
   {
     key: "class1",
+    shot: null,
     photo: "/cases/class1-sign.jpg",
     alt: "Monument sign made by Class 1 Graphics",
     n: "$24,000",
@@ -30,6 +31,7 @@ const panels = [
   },
   {
     key: "dk",
+    shot: null,
     photo: "/cases/dk-install.jpg",
     alt: "DK Tint Solutions installers applying window film",
     n: "40 leads",
@@ -40,6 +42,7 @@ const panels = [
   },
   {
     key: "hsc",
+    shot: null,
     photo: "/work/elite.jpg",
     alt: "Exterior sign made by Houston Sign Crafters",
     n: "$74,799",
@@ -61,7 +64,7 @@ export function CaseAccordion() {
             key={c.key}
             onMouseEnter={() => setOpen(i)}
             className={`relative overflow-hidden rounded-2xl bg-ink text-white transition-[flex-grow,height] duration-500 ease-out lg:h-auto lg:basis-0 ${
-              on ? "h-80 lg:grow-[5]" : "h-24 lg:grow"
+              on ? "h-96 lg:grow-[5]" : "h-24 lg:grow"
             }`}
           >
             {c.photo && (
@@ -72,6 +75,21 @@ export function CaseAccordion() {
                 sizes="(min-width: 1024px) 640px, 100vw"
                 className={`object-cover transition-opacity duration-500 ${on ? "opacity-100" : "opacity-45"}`}
               />
+            )}
+            {c.shot && (
+              <div
+                className={`absolute inset-x-4 top-4 h-[45%] overflow-hidden rounded-lg border border-white/15 ${
+                  on ? "" : "hidden lg:block lg:opacity-60"
+                }`}
+              >
+                <Image
+                  src={c.shot}
+                  alt={c.alt}
+                  fill
+                  sizes="(min-width: 1024px) 640px, 100vw"
+                  className="object-cover object-left-top"
+                />
+              </div>
             )}
             <button
               type="button"

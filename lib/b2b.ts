@@ -53,7 +53,7 @@ export const plans = [
     price: "$1,200",
     blurb: "A new website that names its visitors and follows up.",
     lead: null as string | null,
-    note: "No setup fee",
+    note: "Billed monthly",
     items: [
       "A new website, live in 14 days",
       "Names of the companies that visit your site",

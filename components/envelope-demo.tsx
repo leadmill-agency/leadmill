@@ -210,9 +210,6 @@ export function EnvelopeDemo() {
           ))}
         </ol>
       </div>
-      <p className="mx-auto mt-2 max-w-md text-sm text-muted lg:max-w-none">
-        A made-up example. The firms and people are invented.
-      </p>
     </div>
   );
 }

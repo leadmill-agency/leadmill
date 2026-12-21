@@ -66,7 +66,7 @@ export default function Home() {
               </Link>
             </div>
             <p className="rise-3 mt-6 max-w-xl border-t border-line pt-4 text-muted">
-              From {FROM_PRICE} a month, with no contract. Your first qualified conversation within{" "}
+              From {FROM_PRICE} a month. Your first qualified conversation within{" "}
               {GUARANTEE_DAYS} days of launch, or we work free until you get it.
             </p>
           </div>
@@ -83,10 +83,6 @@ export default function Home() {
             <h2 className="display text-5xl sm:text-6xl">
               Who visited your site <span className="serif-accent text-accent">this week?</span>
             </h2>
-            <p className="mt-5 text-lg text-muted">
-              Your analytics counts them. Your site with Leadmill names the companies, shows what
-              they read, and we follow up with the ones on your list.
-            </p>
           </div>
           <VisitSlider />
         </div>
@@ -152,12 +148,12 @@ export default function Home() {
             </h2>
           </div>
           <div className="space-y-4 self-end text-lg text-muted">
-            <p>{QUALIFIED_DEFINITION} We agree that in writing before we start.</p>
+            <p>{QUALIFIED_DEFINITION}</p>
             <p>
               The {GUARANTEE_DAYS} days start at launch: the day your website is live and you have
               approved your first list and emails.
             </p>
-            <p>The guarantee is on Growth and Scale. It is month to month. To cancel, send an email.</p>
+            <p>The guarantee is on Growth and Scale.</p>
           </div>
         </div>
       </section>

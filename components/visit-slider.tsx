@@ -78,7 +78,7 @@ export function VisitSlider() {
         />
       </div>
       <p className="mt-3 text-sm text-muted">
-        Drag the handle. A made-up example: the firms and figures are invented.
+        Example data. Drag to compare.
       </p>
     </div>
   );

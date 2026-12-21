@@ -74,29 +74,32 @@ export function EnvelopeSteps() {
 
   return (
     <div ref={ref} className="mt-10 lg:mt-16">
-      {/* The envelope the papers come from. Desktop only. */}
-      <div aria-hidden className="relative mx-auto mb-12 hidden h-44 w-72 lg:block">
-        <div className="absolute inset-0 rounded-md bg-[oklch(0.5_0.17_36)]" />
-        <div
-          className="absolute inset-x-0 bottom-0 h-28 rounded-b-md bg-accent"
-          style={{ clipPath: "polygon(0 0, 30% 46%, 43% 28%, 57% 28%, 70% 46%, 100% 0, 100% 100%, 0 100%)" }}
+      <ol className="relative grid gap-x-10 gap-y-12 lg:grid-cols-3">
+        {/* The envelope the papers start in. It fades as they are dealt out, so it leaves no gap. Desktop only. */}
+        <li
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-0 hidden h-44 w-72 -translate-x-1/2 rounded-md bg-[oklch(0.5_0.17_36)] lg:block"
+          style={{ opacity: "calc(1 - var(--p, 1) * 1.6)" }}
         />
-      </div>
-
-      <ol className="grid gap-x-10 gap-y-12 lg:grid-cols-3">
+        <li
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-16 z-20 hidden h-28 w-72 -translate-x-1/2 rounded-b-md bg-accent lg:block"
+          style={{
+            opacity: "calc(1 - var(--p, 1) * 1.6)",
+            clipPath: "polygon(0 0, 30% 46%, 43% 28%, 57% 28%, 70% 46%, 100% 0, 100% 100%, 0 100%)",
+          }}
+        />
         {parts.map((w, i) => (
           <li key={w.verb}>
             <div
               className="deal relative z-10"
-              style={{ "--dx": deal[i].dx, "--dy": "-15.5rem", "--rot": deal[i].rot } as React.CSSProperties}
+              style={{ "--dx": deal[i].dx, "--dy": "0.75rem", "--rot": deal[i].rot } as React.CSSProperties}
             >
               <Paper i={i} />
             </div>
             <p className="display mt-7 text-2xl text-accent-text">0{i + 1}</p>
             <h3 className="display mt-1 text-5xl">{w.verb}</h3>
-            <p className="mt-3 text-xl font-semibold leading-snug">{w.t}</p>
-            <p className="mt-2 text-lg text-muted">{w.d}</p>
-            <p className="mt-4 text-muted">{w.behind.join(" · ")}</p>
+            <p className="mt-3 text-lg text-muted">{w.d}</p>
           </li>
         ))}
       </ol>

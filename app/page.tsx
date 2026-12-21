@@ -98,9 +98,6 @@ export default function Home() {
             </Link>
           </div>
           <EnvelopeSteps />
-          <p className="mt-12 max-w-2xl border-t border-ink pt-6 text-lg text-muted">
-            It works beside your referrals, as a second source of clients.
-          </p>
         </div>
       </section>
 

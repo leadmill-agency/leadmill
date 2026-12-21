@@ -9,9 +9,9 @@ import { useState } from "react";
 const panels = [
   {
     key: "staffing",
-    photo: null,
-    shot: "/cases/protech-site.jpg",
-    alt: "The Pro-Tech Staffing website, built by Leadmill",
+    photo: "/cases/protech-hero.jpg",
+    shot: null,
+    alt: "A technician soldering a circuit board, from the Pro-Tech Staffing website",
     n: "4.5x",
     l: "the visits from Google",
     who: "Pro-Tech Staffing Services. We built the site and run its search.",

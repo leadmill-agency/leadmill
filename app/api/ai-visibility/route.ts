@@ -4,9 +4,9 @@ import { runVisibilityCheck } from "@/lib/ai-visibility";
 // Ten questions to ChatGPT with web search, asked at the same time.
 export const maxDuration = 60;
 
-// Called by the monthly cron in vercel.json (the 1st of each month). It runs once a month at most:
-// a second call in the same month reads the sheet, sees the month is done and stops, so opening
-// this address by hand cannot run up a bill.
+// Called by the weekly cron in vercel.json (Mondays, 15:00 UTC). It runs once a week at most: a
+// second call in the same week reads the sheet, sees the week is done and stops, so opening this
+// address by hand cannot run up a bill.
 export async function GET() {
   try {
     const result = await runVisibilityCheck();

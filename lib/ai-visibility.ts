@@ -1,25 +1,27 @@
-// The monthly AI visibility check for Leadmill itself (Rameel, 2026-12-10).
-// Ten questions a sign shop owner would put to ChatGPT about hiring marketing help. Each month we
-// record whether the answer names Leadmill, who else it names, and which sites it read.
-// Results go to the "AI visibility" tab of the lead sheet. One run a month, about $0.50 (estimate).
+// The weekly AI visibility check for Leadmill itself (monthly from 2026-12-10; weekly and re-aimed at
+// B2B service firms on 2026-12-21, Rameel). Ten questions the owner of a B2B service firm would put to
+// ChatGPT about getting clients. Each week we record whether the answer names Leadmill, who else it
+// names, and which sites it read. Results go to the "AI visibility" tab of the lead sheet. One run a
+// week, about $0.50 a run (estimate), so about $2 a month. Rows before 2026-12-21 are the old
+// sign-shop questions, keyed by month.
 
 import { namesFromAnswer, sheets } from "@/lib/grader";
 
 const TAB = "AI visibility";
 const MODEL = process.env.GRADER_AI_MODEL || "gpt-6.2-sol";
 
-// Keep these the same from month to month, or the months cannot be compared.
+// Keep these the same from week to week, or the weeks cannot be compared.
 export const QUESTIONS = [
-  "Who does marketing for sign shops?",
-  "What is the best marketing agency for a sign company?",
-  "Which SEO company should a sign shop hire?",
-  "Who builds websites for sign shops?",
-  "Who runs Facebook ads for sign companies?",
-  "I own a sign shop and need more commercial sign leads. Which marketing company should I call?",
-  "What marketing company works with vehicle wrap shops?",
-  "Which company can get my sign shop named in ChatGPT and Google's AI answers?",
-  "What does a marketing agency for sign shops cost, and which ones publish their prices?",
-  "Is there a free tool that grades how a sign shop ranks on Google?",
+  "Which company can tell me which businesses visit my website and follow up with them for me?",
+  "Who does marketing for B2B professional services firms?",
+  "What is the best marketing agency for an accounting or bookkeeping firm?",
+  "Which marketing company should a managed IT services provider (MSP) hire to get new clients?",
+  "Who helps recruiting and staffing agencies win new client companies?",
+  "I run a B2B services firm and my referrals have slowed down. Which company should I hire to bring in new clients?",
+  "Which company runs cold email for B2B service firms based on buying signals such as a new hire or a funding round?",
+  "Which agency builds websites for B2B service firms and also handles SEO and AI search?",
+  "Which company can get my B2B services firm named in ChatGPT and Google's AI answers?",
+  "What does a done-for-you business development service for a small B2B firm cost, and which ones publish their prices?",
 ];
 
 type AiResponse = {
@@ -89,7 +91,7 @@ async function ask(question: string): Promise<VisibilityRow | null> {
 
 const HEADER = ["month", "askedAt", "question", "names Leadmill", "position", "cites leadmill.co", "companies named", "sites read", "answer", "model"];
 
-/** The months already in the tab. An empty list when the tab does not exist yet. */
+/** The weeks (and, before 2026-12-21, months) already in the tab. An empty list when the tab does not exist yet. */
 async function monthsDone(): Promise<string[]> {
   try {
     const { values = [] } = (await sheets(`values/${encodeURIComponent(TAB)}!A2:A5000`)) as { values?: string[][] };
@@ -106,11 +108,15 @@ export type VisibilityResult =
   | { status: "failed"; month: string }
   | { status: "done"; month: string; asked: number; named: number; cited: number; rows: VisibilityRow[] };
 
-/** Runs this month's check once. A second call in the same month does nothing and costs nothing. */
+/** Runs this week's check once. A second call in the same week does nothing and costs nothing. */
 export async function runVisibilityCheck(): Promise<VisibilityResult> {
   if (!process.env.OPENAI_API_KEY) return { status: "not configured" };
   const now = new Date();
-  const month = now.toISOString().slice(0, 7);
+  // The ISO week, such as "2026-W52". The sheet column is still headed "month".
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const week = Math.ceil(((d.getTime() - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86_400_000 + 1) / 7);
+  const month = `${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
   if ((await monthsDone()).includes(month)) return { status: "already run", month };
 
   const rows = (await Promise.all(QUESTIONS.map(ask))).filter((r): r is VisibilityRow => r !== null);

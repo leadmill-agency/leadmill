@@ -51,15 +51,16 @@ export const plans = [
   {
     name: "Foundation",
     price: "$1,200",
-    blurb: "A new website, found on Google and ChatGPT.",
+    blurb: "A new website that names its visitors and follows up.",
     lead: null as string | null,
     note: "No setup fee",
     items: [
       "A new website, live in 14 days",
-      "1 case study a month from your past work",
+      "Names of the companies that visit your site",
+      "A same-day alert when a target firm visits",
+      "Follow-up emails in your name, with a link to book a call",
       "2 search articles a month",
       "ChatGPT and AI search, checked monthly",
-      "8 company LinkedIn posts a month",
       "Review requests to past clients",
     ],
     featured: false,
@@ -67,15 +68,14 @@ export const plans = [
   {
     name: "Growth",
     price: "$1,500",
-    blurb: "Foundation, plus who is visiting and follow-up until they book.",
+    blurb: "Foundation, plus case studies, LinkedIn posts and firms that have not visited yet.",
     lead: "Everything in Foundation, plus:",
     note: "Includes the first-conversation guarantee",
     items: [
-      "Names of the companies that visit your site",
-      "A same-day alert when a target firm visits",
-      "Follow-up emails in your name, with a link to book a call",
+      "1 case study a month from your past work",
+      "8 company LinkedIn posts a month",
       "Up to 200 more firms a month showing a buying signal",
-      "Replies sorted, and interested ones passed to you the same day",
+      "Emails to those firms, each with a matching case study",
       "1 comparison or “best for” page a month",
     ],
     featured: true,
@@ -104,7 +104,7 @@ export const planTable: { group: string; rows: PlanRow[] }[] = [
   {
     group: "Build proof",
     rows: [
-      { f: "Case studies written from your past client work", a: "1 a month", b: "1 a month", c: "2 a month" },
+      { f: "Case studies written from your past client work", a: "", b: "1 a month", c: "2 a month" },
       { f: "Review requests to past clients", a: "Yes", b: "Yes", c: "Yes" },
     ],
   },
@@ -117,7 +117,7 @@ export const planTable: { group: string; rows: PlanRow[] }[] = [
       { f: "Comparison and “best for” pages", a: "", b: "1 a month", c: "2 a month" },
       { f: "AI search check: who ChatGPT names for your service", a: "Monthly", b: "Monthly", c: "Monthly" },
       { f: "Google Business Profile kept up to date", a: "Yes", b: "Yes", c: "Yes" },
-      { f: "Company LinkedIn posts", a: "8 a month", b: "8 a month", c: "12 a month" },
+      { f: "Company LinkedIn posts", a: "", b: "8 a month", c: "12 a month" },
       { f: "Posts for your own LinkedIn", a: "", b: "", c: "8 a month" },
     ],
   },
@@ -127,7 +127,7 @@ export const planTable: { group: string; rows: PlanRow[] }[] = [
       { f: "A list of firms showing a buying signal", a: "", b: "Up to 200 a month", c: "Up to 500 a month" },
       { f: "Emails in your name, each with a matching case study", a: "", b: "With 2 follow-ups", c: "With 3 follow-ups" },
       { f: "Emails to several people at one firm", a: "", b: "", c: "Yes" },
-      { f: "A separate sending domain and mailboxes, set up and kept healthy", a: "", b: "Yes", c: "Yes" },
+      { f: "A separate sending domain and mailboxes, set up and kept healthy", a: "Yes", b: "Yes", c: "Yes" },
       { f: "A landing page for each campaign", a: "", b: "1 a month", c: "1 per industry" },
       { f: "A private page for one named firm", a: "", b: "", c: "Top 10 firms a month" },
       { f: "Newsletter to past clients and referral partners", a: "", b: "", c: "Monthly" },
@@ -137,9 +137,9 @@ export const planTable: { group: string; rows: PlanRow[] }[] = [
   {
     group: "See who visits",
     rows: [
-      { f: "Names of the companies that visit your site", a: "", b: "Yes", c: "Yes" },
-      { f: "A same-day alert when a target firm visits", a: "", b: "Yes", c: "Yes" },
-      { f: "Follow-up to visiting firms that fit", a: "", b: "Yes", c: "Yes" },
+      { f: "Names of the companies that visit your site", a: "Yes", b: "Yes", c: "Yes" },
+      { f: "A same-day alert when a target firm visits", a: "Yes", b: "Yes", c: "Yes" },
+      { f: "Follow-up emails to visiting firms, with a link to book a call", a: "Yes", b: "Yes", c: "Yes" },
     ],
   },
   {
@@ -147,7 +147,7 @@ export const planTable: { group: string; rows: PlanRow[] }[] = [
     rows: [
       { f: "Enquiry form with an instant email reply", a: "Yes", b: "Yes", c: "Yes" },
       { f: "A booking link on your calendar", a: "Yes", b: "Yes", c: "Yes" },
-      { f: "Replies sorted, and interested ones passed to you the same day", a: "", b: "Yes", c: "Yes" },
+      { f: "Replies sorted, and interested ones passed to you the same day", a: "Yes", b: "Yes", c: "Yes" },
       { f: "A one-page brief on the firm before each meeting", a: "", b: "", c: "Yes" },
       { f: "A pipeline tracker, or a connection to your CRM", a: "", b: "Yes", c: "Yes" },
     ],
@@ -215,7 +215,7 @@ export const faqItems = [
   },
   {
     q: "How does the guarantee work?",
-    a: `On Growth and Scale, you get your first qualified conversation within ${GUARANTEE_DAYS} days of launch, or we keep working at no fee until you do. Launch is the day your website is live and you have approved your first list and emails. Foundation has no outreach, so the guarantee does not apply to it.`,
+    a: `On Growth and Scale, you get your first qualified conversation within ${GUARANTEE_DAYS} days of launch, or we keep working at no fee until you do. Launch is the day your website is live and you have approved your first list and emails. Foundation follows up only with firms that visit your site, so the guarantee does not apply to it.`,
   },
   {
     q: "What counts as a qualified conversation?",
@@ -255,7 +255,7 @@ export const faqItems = [
   },
   {
     q: "How fast does it start?",
-    a: "Your website is live within 14 days. The first case study is written in the first month. On Growth and Scale, the first emails go out as soon as you approve the list and the wording.",
+    a: "Your website is live within 14 days. Follow-up to visiting firms starts as soon as you approve the wording. On Growth and Scale, the first case study is written in the first month and the first emails to new firms go out once you approve the list.",
   },
   {
     q: "How many firms do you work with?",
@@ -263,7 +263,7 @@ export const faqItems = [
   },
   {
     q: "Can I switch plans?",
-    a: "Yes, any time. Move up when you want more reach, or down to Foundation to keep the website, case studies and search work running.",
+    a: "Yes, any time. Move up when you want more reach, or down to Foundation to keep the website, the visitor names and the follow-up running.",
   },
 ];
 

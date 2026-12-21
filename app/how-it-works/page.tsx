@@ -37,7 +37,7 @@ const firstWeeks = [
     when: "From week 2",
     t: "Your site shows who visits, and we follow up",
     d: "Your site shows us which companies come to look. When a firm on your list visits, you get an alert the same day and we follow up. Interested replies are passed to you the same day.",
-    note: "Growth and Scale",
+    note: "",
   },
 ];
 
@@ -58,7 +58,7 @@ const thenOn = [
     when: "Every month",
     t: "A case study",
     d: "We interview you for about an hour about one finished job and write it up: the client's problem, what you did, and what changed. You approve it. If the client cannot be named, we write it without the name.",
-    note: "",
+    note: "Growth and Scale",
   },
 ];
 

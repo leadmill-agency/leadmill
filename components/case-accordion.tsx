@@ -13,7 +13,7 @@ const panels = [
     alt: "",
     n: "4.5x",
     l: "the visits from Google",
-    who: "An industrial staffing firm in Texas",
+    who: "Pro-Tech Staffing Services, industrial staffing, Texas",
     detail:
       "From 457 visits a month from Google in January to March 2026 to more than 2,000 a month in August to October 2026.",
     href: null,

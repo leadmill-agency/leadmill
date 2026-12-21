@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Faq } from "@/components/faq";
 import { CtaSection } from "@/components/cta-section";
@@ -9,7 +8,6 @@ import { VisitSlider } from "@/components/visit-slider";
 import { ServicePlans } from "@/components/service-plans";
 import { EnvelopeDemo } from "@/components/envelope-demo";
 import {
-  CAPACITY_LINE,
   FROM_PRICE,
   GUARANTEE_DAYS,
   QUALIFIED_DEFINITION,
@@ -91,45 +89,6 @@ export default function Home() {
             </p>
           </div>
           <VisitSlider />
-        </div>
-      </section>
-
-      {/* Who we are */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="display max-w-5xl text-5xl sm:text-7xl">
-            If you&apos;ve been burned by an agency, you should be skeptical of this page.
-          </h2>
-          <div className="mt-10 grid gap-x-16 gap-y-8 text-lg text-muted lg:grid-cols-[1.4fr_1fr]">
-            <div className="space-y-5">
-              <p>
-                Most firms that sell this send you a list of names and a report on how busy they
-                were. You are left to work out whether any of it won you a client.
-              </p>
-              <p>
-                Leadmill works the other way round. You see which firms visited, which ones we
-                wrote to and which ones booked. You see every email before it is sent, and you own
-                the website and every account from the first day.
-              </p>
-              <p>
-                If this doesn&apos;t make sense for your firm, I&apos;ll tell you on the call.
-              </p>
-              <p className="text-foreground">{CAPACITY_LINE}</p>
-            </div>
-            <div className="flex items-center gap-5 self-start">
-              <Image
-                src="/founder.png"
-                alt="Rameel Sheikh, founder of Leadmill"
-                width={1125}
-                height={1451}
-                className="h-28 w-28 shrink-0 rounded-full object-cover object-top"
-              />
-              <p className="text-foreground">
-                Rameel Sheikh
-                <span className="block text-muted">Founder, Leadmill</span>
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const faq = [
   {
     q: "What is the difference between the three plans?",
-    a: "Foundation gets you found: a website, search pages, case studies and LinkedIn posts. Growth adds the follow-up: the names of companies that visit your site, emails in your name, a list of firms showing a buying signal, and the guarantee. Scale adds ads, larger lists, a private page for each top target firm, posts for your own LinkedIn, a newsletter and a monthly call.",
+    a: "Foundation is the website that follows up: a new website, search articles, the names of companies that visit, and follow-up emails in your name. Growth adds a case study a month, company LinkedIn posts, a list of firms showing a buying signal with emails to them, and the guarantee. Scale adds ads, larger lists, a private page for each top target firm, posts for your own LinkedIn, a newsletter and a monthly call.",
   },
   ...pickFaq(["Can I switch plans?", "How does the guarantee work?", "What counts as a qualified conversation?"]),
   {

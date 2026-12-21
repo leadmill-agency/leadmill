@@ -5,7 +5,7 @@ import { Faq } from "@/components/faq";
 import { CtaSection } from "@/components/cta-section";
 import { OwnerCards } from "@/components/owner-cards";
 import { ServicePlans } from "@/components/service-plans";
-import { WorkFeed } from "@/components/work-feed";
+import { EnvelopeDemo } from "@/components/envelope-demo";
 import { cases } from "@/lib/cases";
 import {
   CAPACITY_LINE,
@@ -50,13 +50,14 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* Hero: the promise on the left, an example week of the feed on the right. */}
+      {/* Hero: the promise on the left, one example visit followed to a meeting on the right. */}
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12 lg:py-14">
           <div>
             <p className="rise font-medium text-accent-text">For B2B service firms</p>
             <h1 className="display rise mt-3 text-6xl sm:text-7xl lg:text-[5rem]">
-              The website that <span className="text-accent">follows up.</span>
+              The website that{" "}
+              <span className="serif-accent text-[1.08em] text-accent">follows up.</span>
             </h1>
             <p className="rise-2 mt-5 max-w-xl text-lg text-muted sm:text-xl">
               {SUBHEAD}
@@ -72,7 +73,7 @@ export default function Home() {
             </p>
           </div>
           <div className="rise-2">
-            <WorkFeed />
+            <EnvelopeDemo />
           </div>
         </div>
       </section>

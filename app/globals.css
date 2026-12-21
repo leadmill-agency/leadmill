@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  /* Light system, Wonderly-lane: white surface, cool ink, one warm accent. */
-  --background: oklch(1 0 0);
-  --panel: oklch(0.972 0.003 75);
-  --panel-2: oklch(0.947 0.004 75);
-  --border: oklch(0.9 0.006 75);
-  --foreground: oklch(0.23 0.02 262);
-  --muted: oklch(0.39 0.022 262);
-  --accent: oklch(0.6 0.145 62); /* deep amber — passes 3:1 for large text on white */
-  --accent-bright: oklch(0.82 0.155 75); /* brand amber #ffb020 — surfaces, never text */
-  --accent-text: oklch(0.47 0.115 58); /* amber for small text: passes 4.5:1 on white */
-  --accent-ink: oklch(0.25 0.05 70);
-  --ink: oklch(0.23 0.02 262);
-  --danger: oklch(0.55 0.19 25);
-  --good: oklch(0.5 0.13 152); /* pass green: 4.5:1 on white */
+  /* Correspondence system: cream paper, warm ink, one burnt orange. */
+  --background: oklch(0.965 0.014 85);
+  --panel: oklch(0.938 0.017 85);
+  --panel-2: oklch(0.912 0.019 85);
+  --border: oklch(0.865 0.02 80);
+  --foreground: oklch(0.2 0.01 60);
+  --muted: oklch(0.4 0.015 60);
+  --accent: oklch(0.6 0.19 38); /* burnt orange #d94b19: large text and surfaces */
+  --accent-bright: oklch(0.69 0.185 44); /* lighter orange: surfaces and marks on dark, never small text on cream */
+  --accent-text: oklch(0.5 0.17 36); /* orange for small text: passes 4.5:1 on cream */
+  --accent-ink: oklch(0.22 0.05 40);
+  --ink: oklch(0.2 0.01 60);
+  --danger: oklch(0.52 0.2 25);
+  --good: oklch(0.47 0.13 152);
 }
 
 @theme inline {
@@ -57,6 +57,14 @@ body {
   letter-spacing: -0.005em;
   line-height: 0.98;
   text-wrap: balance;
+}
+
+/* The one italic serif accent, for a phrase inside a display heading or a quoted reply. */
+.serif-accent {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 /* Legacy hook kept for subpages: now a plain small strong label, not a tracked cap. */
@@ -230,4 +238,5 @@ textarea {
     color: var(--accent-text);
   }
 }
+
 

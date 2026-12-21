@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Geist } from "next/font/google";
+import { Barlow_Condensed, Geist, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
@@ -29,6 +29,13 @@ const display = Barlow_Condensed({
   weight: ["600", "700"],
 });
 
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+});
+
 const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -38,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${geist.variable} ${display.variable} ${serif.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <JsonLd data={organizationJsonLd} />
         <UtmCapture />

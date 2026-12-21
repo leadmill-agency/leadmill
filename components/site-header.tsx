@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 import { HeaderNav } from "@/components/header-nav";
 
 const nav = [
@@ -19,12 +18,6 @@ export function SiteHeader() {
         </Link>
         <HeaderNav items={nav} />
         <div className="flex items-center gap-2 sm:gap-3">
-          <a
-            href={PHONE_HREF}
-            className="hidden text-sm font-medium text-muted transition hover:text-foreground md:inline"
-          >
-            {PHONE_DISPLAY}
-          </a>
           <Link
             href="/apply"
             className="inline-block rounded-[10px] bg-ink px-3 py-2 text-sm font-medium text-white transition hover:opacity-90 sm:px-4"

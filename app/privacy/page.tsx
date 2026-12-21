@@ -12,8 +12,8 @@ export default function PrivacyPage() {
 
       <h2 className="display mt-10 text-2xl text-foreground">What we collect</h2>
       <p className="mt-3">
-        When you apply for a Market Review, we collect the information you submit: your name,
-        business details, contact information, and answers about your shop. We also collect
+        When you book a call or contact us, we collect the information you submit: your name,
+        business details, contact information, and answers about your firm. We also collect
         standard analytics data (pages visited, device type) and advertising attribution data
         (campaign parameters) through cookies and similar technologies, including the Meta Pixel
         and Google Analytics.

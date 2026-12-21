@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Byline } from "@/components/byline";
 import { CtaSection } from "@/components/cta-section";
+import { UPDATED_B2B } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Who Leadmill Is For: B2B Service Firms That Grew on Referrals",
@@ -24,6 +26,22 @@ const poorFit = [
   ["You want to hand it over and not look", "Nothing goes out without your approval, so it needs a few minutes of you each week."],
 ];
 
+function FitList({ title, rows }: { title: string; rows: string[][] }) {
+  return (
+    <div>
+      <h2 className="display text-4xl sm:text-5xl">{title}</h2>
+      <dl className="mt-6 border-b border-ink">
+        {rows.map(([t, d]) => (
+          <div key={t} className="grid gap-x-10 gap-y-1 border-t border-ink py-5 lg:grid-cols-[1fr_1.3fr]">
+            <dt className="text-xl font-semibold leading-snug">{t}</dt>
+            <dd className="text-lg text-muted">{d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 export default function WhoItsForPage() {
   return (
     <>
@@ -35,38 +53,15 @@ export default function WhoItsForPage() {
           <p className="mt-5 max-w-2xl text-lg text-muted">
             We only take firms we think this will work for. Read this before you book a call.
           </p>
+          <div className="mt-8">
+            <Byline updated={UPDATED_B2B} />
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-2xl font-semibold">A good fit</h2>
-            <div className="mt-6 space-y-4">
-              {goodFit.map(([t, d]) => (
-                <div key={t} className="rounded-xl border border-line bg-panel p-5">
-                  <h3 className="flex items-center gap-2 font-semibold">
-                    <span aria-hidden>✓</span> {t}
-                  </h3>
-                  <p className="mt-1.5 text-muted">{d}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h2 className="text-2xl font-semibold text-muted">Probably not a fit</h2>
-            <div className="mt-6 space-y-4">
-              {poorFit.map(([t, d]) => (
-                <div key={t} className="rounded-xl border border-line bg-panel p-5">
-                  <h3 className="flex items-center gap-2 font-semibold">
-                    <span aria-hidden className="text-danger">✕</span> {t}
-                  </h3>
-                  <p className="mt-1.5 text-muted">{d}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+      <section className="mx-auto max-w-6xl space-y-16 px-4 py-16 sm:px-6">
+        <FitList title="A good fit" rows={goodFit} />
+        <FitList title="Probably not a fit" rows={poorFit} />
       </section>
 
       <CtaSection headline="Think you&apos;re a fit?" sub="Book a call and we&apos;ll look at your firm together. If it isn&apos;t right, we&apos;ll say so." />

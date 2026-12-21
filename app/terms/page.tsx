@@ -12,8 +12,8 @@ export default function TermsPage() {
 
       <h2 className="display mt-10 text-2xl text-foreground">The service</h2>
       <p className="mt-3">
-        LeadMill provides advertising management services and optional project-fulfillment
-        coordination for sign businesses. Submitting an application does not create a client
+        LeadMill provides marketing and business development services for firms that sell
+        services to other businesses. Booking a call does not create a client
         relationship. Client engagements are governed by a separate written agreement.
       </p>
 

@@ -6,7 +6,6 @@ import { CtaSection } from "@/components/cta-section";
 import { JsonLd } from "@/components/json-ld";
 import { OwnerCards } from "@/components/owner-cards";
 import { cases } from "@/lib/cases";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 import { CAPACITY_LINE, GUARANTEE_DAYS } from "@/lib/b2b";
 import { AUTHOR, EMAIL, SITE_URL, UPDATED_B2B } from "@/lib/site";
 
@@ -130,11 +129,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <h2 className="display text-3xl sm:text-4xl">How do I reach Leadmill?</h2>
         <p className="mt-4 text-lg text-muted">
-          Call{" "}
-          <a href={PHONE_HREF} className="font-medium text-foreground underline underline-offset-4">
-            {PHONE_DISPLAY}
-          </a>
-          , email{" "}
+          Email{" "}
           <a href={`mailto:${EMAIL}`} className="font-medium text-foreground underline underline-offset-4">
             {EMAIL}
           </a>

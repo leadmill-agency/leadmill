@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { AiAnswer, Check, Report, Rival } from "@/lib/grader";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 // A part has to be nearly clean to read as strong: one or two real gaps and it "needs work".
@@ -405,9 +404,6 @@ export function ReportView({ report }: { report: Report }) {
                 <Link href="/apply" className="btn-primary text-lg">
                   Book a call to fix it
                 </Link>
-                <a href={PHONE_HREF} className="font-medium text-accent-text">
-                  Or call {PHONE_DISPLAY}
-                </a>
               </div>
             </div>
           </div>

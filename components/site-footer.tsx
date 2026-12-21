@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 
 const columns = [
   {
@@ -25,7 +24,6 @@ const columns = [
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
       { href: "/apply", label: "Book a call" },
-      { href: PHONE_HREF, label: `Call ${PHONE_DISPLAY}` },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/terms", label: "Terms of service" },
     ],

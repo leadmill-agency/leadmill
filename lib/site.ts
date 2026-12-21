@@ -33,7 +33,6 @@ export const organizationJsonLd = {
       description:
         "Leadmill is the marketing and business development department for B2B service firms: a website that names the companies visiting it, SEO and AI search, ads, follow-up emails that book calls, and case studies written from past client work.",
       email: EMAIL,
-      telephone: "+1-936-261-8323",
       areaServed: "US",
       founder: { "@id": `${SITE_URL}/about#rameel-sheikh` },
     },

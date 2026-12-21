@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import type { Candidate, Stage } from "@/lib/grader";
 import { ReportView } from "@/components/grader-report";
 import { Scan, type Live } from "@/components/grader-scan";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 import { getUtms, persistUtms, track } from "@/lib/track";
 
 const inputCls =
@@ -309,11 +308,7 @@ export function Grader({ owner = false, children }: { owner?: boolean; children?
         {step === "limit" && !owner && (
           <div className="mt-3">
             <p className="text-lg text-muted">
-              Book a call and we&apos;ll run your report with you on the phone, or call{" "}
-              <a href={PHONE_HREF} className="font-medium text-accent-text">
-                {PHONE_DISPLAY}
-              </a>
-              .
+              Book a call and we&apos;ll run your report with you on the phone.
             </p>
             <Link href="/apply" className="btn-primary mt-6 text-lg">
               Book a call

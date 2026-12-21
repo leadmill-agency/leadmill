@@ -34,10 +34,7 @@ export function ServicePlans() {
             <ul className="grid gap-3">
               {p.items.map((i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span
-                    aria-hidden
-                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-bright text-[0.65rem] font-bold text-accent-ink"
-                  >
+                  <span aria-hidden className={p.featured ? "text-accent-bright" : "text-accent-text"}>
                     ✓
                   </span>
                   {i}
@@ -51,7 +48,7 @@ export function ServicePlans() {
               className={
                 p.featured
                   ? "inline-block rounded-[10px] bg-white px-8 py-4 text-lg font-medium text-ink transition hover:opacity-90"
-                  : "btn-secondary text-lg"
+                  : "btn-primary text-lg"
               }
             >
               Book a call

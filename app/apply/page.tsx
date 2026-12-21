@@ -4,7 +4,6 @@ import { ApplyForm } from "@/components/apply-form";
 import { Faq } from "@/components/faq";
 import { OwnerCards } from "@/components/owner-cards";
 import { GUARANTEE_DAYS, SUBHEAD, parts, pickFaq } from "@/lib/b2b";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Book a Call",
@@ -85,12 +84,6 @@ export default function ApplyPage() {
                 ))}
               </ol>
             </div>
-            <p className="mt-5 text-muted">
-              Rather talk now?{" "}
-              <a href={PHONE_HREF} className="font-medium text-accent-text">
-                Call {PHONE_DISPLAY}
-              </a>
-            </p>
           </div>
 
           <div id="book" className="scroll-mt-20">

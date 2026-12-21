@@ -239,4 +239,31 @@ textarea {
   }
 }
 
+/* Three steps: papers dealt out of the envelope as the section scrolls in (desktop, motion on).
+   --p runs 0 to 1 and is set by the component; without it the papers sit in place. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .deal {
+    transform-origin: top center;
+    transform: translate(calc((1 - var(--p, 1)) * var(--dx)), calc((1 - var(--p, 1)) * var(--dy)))
+      rotate(calc((1 - var(--p, 1)) * var(--rot))) scale(calc(0.5 + 0.5 * var(--p, 1)));
+    will-change: transform;
+  }
+}
+
+/* Hero envelope: a slight tilt that follows the pointer. */
+.tilt {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.tilt-card {
+  translate: var(--px, 0px) var(--py, 0px);
+  transition: translate 0.25s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .tilt-card {
+    transform: none;
+    translate: none;
+  }
+}
 

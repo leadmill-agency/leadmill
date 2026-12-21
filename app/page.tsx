@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Faq } from "@/components/faq";
 import { CtaSection } from "@/components/cta-section";
-import { OwnerCards } from "@/components/owner-cards";
+import { CaseAccordion } from "@/components/case-accordion";
+import { EnvelopeSteps } from "@/components/envelope-steps";
+import { VisitSlider } from "@/components/visit-slider";
 import { ServicePlans } from "@/components/service-plans";
 import { EnvelopeDemo } from "@/components/envelope-demo";
-import { cases } from "@/lib/cases";
 import {
   CAPACITY_LINE,
   FROM_PRICE,
@@ -14,7 +15,6 @@ import {
   QUALIFIED_DEFINITION,
   SUBHEAD,
   pickFaq,
-  parts,
   yourPart,
 } from "@/lib/b2b";
 
@@ -78,6 +78,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Before and after: anonymous visits against named firms. */}
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-8 px-4 py-20 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:items-center">
+          <div className="min-w-0">
+            <h2 className="display text-5xl sm:text-6xl">
+              Who visited your site <span className="serif-accent text-accent">this week?</span>
+            </h2>
+            <p className="mt-5 text-lg text-muted">
+              Your analytics counts them. Your site with Leadmill names the companies, shows what
+              they read, and we follow up with the ones on your list.
+            </p>
+          </div>
+          <VisitSlider />
+        </div>
+      </section>
+
       {/* Who we are */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
@@ -126,23 +142,8 @@ export default function Home() {
               See it step by step
             </Link>
           </div>
-          <ol className="mt-10 border-b border-ink">
-            {parts.map((w, i) => (
-              <li
-                key={w.verb}
-                className="grid gap-x-10 gap-y-3 border-t border-ink py-8 lg:grid-cols-[3rem_0.9fr_1.3fr]"
-              >
-                <p className="display text-2xl text-muted">0{i + 1}</p>
-                <h3 className="display text-5xl sm:text-6xl">{w.verb}</h3>
-                <div>
-                  <p className="text-xl font-semibold leading-snug">{w.t}</p>
-                  <p className="mt-2 text-lg text-muted">{w.d}</p>
-                  <p className="mt-4 text-sm text-muted">{w.behind.join(" · ")}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 max-w-2xl text-lg text-muted">
+          <EnvelopeSteps />
+          <p className="mt-12 max-w-2xl border-t border-ink pt-6 text-lg text-muted">
             It works beside your referrals, as a second source of clients.
           </p>
         </div>
@@ -207,19 +208,10 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
             <h2 className="display max-w-3xl text-4xl sm:text-5xl">
-              Case studies we have written for clients
+              What clients have got
             </h2>
           </div>
-          <OwnerCards />
-          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-lg">
-            {cases.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/results/${c.slug}`} className="font-medium underline underline-offset-4">
-                  Read the {c.name} case study
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <CaseAccordion />
         </div>
       </section>
 

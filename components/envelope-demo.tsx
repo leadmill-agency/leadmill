@@ -65,12 +65,29 @@ export function EnvelopeDemo() {
 
   return (
     <div>
-      <div className="relative mx-auto max-w-md pt-2 lg:max-w-none">
+      <div
+        className="tilt relative mx-auto max-w-md pt-2 lg:max-w-none"
+        onPointerMove={(e) => {
+          if (e.pointerType !== "mouse") return;
+          const el = e.currentTarget;
+          const r = el.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          el.style.setProperty("--ry", `${(nx * 7).toFixed(2)}deg`);
+          el.style.setProperty("--rx", `${(-ny * 6).toFixed(2)}deg`);
+          el.style.setProperty("--px", `${(-nx * 10).toFixed(1)}px`);
+          el.style.setProperty("--py", `${(-ny * 8).toFixed(1)}px`);
+        }}
+        onPointerLeave={(e) => {
+          const el = e.currentTarget;
+          for (const v of ["--rx", "--ry", "--px", "--py"]) el.style.removeProperty(v);
+        }}
+      >
         {/* Envelope back */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 top-20 rounded-md bg-[oklch(0.5_0.17_36)]" />
 
         {/* The card */}
-        <div className="relative z-10 mx-4 -rotate-1 rounded-sm bg-[oklch(0.985_0.008_85)] px-6 pb-28 pt-6 text-[oklch(0.2_0.01_60)] shadow-[0_18px_40px_-18px_rgba(60,25,5,0.55)] sm:mx-7 sm:px-8 sm:pt-7">
+        <div className="tilt-card relative z-10 mx-4 -rotate-1 rounded-sm bg-[oklch(0.985_0.008_85)] px-6 pb-28 pt-6 text-[oklch(0.2_0.01_60)] shadow-[0_18px_40px_-18px_rgba(60,25,5,0.55)] sm:mx-7 sm:px-8 sm:pt-7">
           {/* Paper clip */}
           <svg
             aria-hidden

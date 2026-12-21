@@ -77,9 +77,6 @@ export function VisitSlider() {
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
         />
       </div>
-      <p className="mt-3 text-sm text-muted">
-        Example data. Drag to compare.
-      </p>
     </div>
   );
 }

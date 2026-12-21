@@ -15,7 +15,7 @@ export const FROM_PRICE = "$1,200";
 export const HEADLINE = "The website that follows up.";
 // Rameel's wording, 2026-12-20.
 export const SUBHEAD =
-  "We drive traffic to your site, figure out which firms came to look, and we write to them until they book a call. More clients from the people already interested in you.";
+  "We drive traffic to your site, figure out which firms came to look, and we contact them until they book a call. More clients from the people already interested in you.";
 export const ONE_LINE =
   "Leadmill is the marketing and business development department for B2B service firms, for a flat monthly fee.";
 export const GUARANTEE_SHORT = `Your first qualified conversation within ${GUARANTEE_DAYS} days of launch, or we work free until you get it.`;
@@ -35,7 +35,7 @@ export const parts = [
   {
     verb: "See who came",
     t: "You get the company names, the same day",
-    d: "Your site names the companies that visit, where it can. When a firm you want comes to look, you get an alert that day.",
+    d: "Your site names the companies that visit. When a firm you want comes to look, you get an alert that day.",
     behind: ["Visitor names", "Same-day alerts", "Weekly feed"],
   },
   {
@@ -50,19 +50,19 @@ export const parts = [
 export const trafficLevels = [
   {
     source: "Search",
-    d: "We build your website to rank on Google and be named by ChatGPT, so firms looking for your service find you.",
+    d: "We build your website to rank on Google and be named by ChatGPT.",
     plan: "Foundation",
     price: "$1,200",
   },
   {
     source: "Outreach",
-    d: "We find firms showing a buying signal, such as a new hire, a funding round or a new office, and email them to bring them to your site.",
+    d: "We find firms showing a buying signal, such as a new hire, a funding round or a new office, and email them to bring them to book a call on your site.",
     plan: "Growth",
     price: "$1,500",
   },
   {
     source: "Paid ads",
-    d: "We run ads on LinkedIn, Google and Meta to send more of the right firms to your site. You pay the ad spend.",
+    d: "We run ads on LinkedIn, Google and Meta. You pay the ad spend.",
     plan: "Scale",
     price: "$3,000",
   },
@@ -95,7 +95,6 @@ export const plans = [
     lead: "Everything in Foundation, plus:",
     note: "Billed monthly",
     items: [
-      "Everything in Foundation",
       "1 comparison or “best for” page a month",
       "1 case study a month from your past work",
       "8 company LinkedIn posts a month",
@@ -110,7 +109,6 @@ export const plans = [
     lead: "Everything in Growth, plus:",
     note: "Ad spend is separate",
     items: [
-      "Everything in Growth",
       "Ads on LinkedIn, Google and Meta",
       "4 articles and 2 comparison pages a month",
       "Emails to up to 500 firms a month, and several people at each",

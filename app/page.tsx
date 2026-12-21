@@ -9,12 +9,10 @@ import { ServicePlans } from "@/components/service-plans";
 import { EnvelopeDemo } from "@/components/envelope-demo";
 import {
   trafficLevels,
-  FROM_PRICE,
   GUARANTEE_DAYS,
   QUALIFIED_DEFINITION,
   SUBHEAD,
   pickFaq,
-  yourPart,
 } from "@/lib/b2b";
 
 export const metadata: Metadata = {
@@ -28,6 +26,7 @@ export default function Home() {
     "How much does it cost?",
     "How does the guarantee work?",
     "What do I have to do?",
+    "Does anything go out without my approval?",
     "Do you call my prospects?",
     "How do you know which firms visit my site?",
     "Who owns the website?",
@@ -66,10 +65,6 @@ export default function Home() {
                 Book a call
               </Link>
             </div>
-            <p className="rise-3 mt-6 max-w-xl border-t border-line pt-4 text-muted">
-              From {FROM_PRICE} a month. Your first qualified conversation within{" "}
-              {GUARANTEE_DAYS} days of launch, or we work free until you get it.
-            </p>
           </div>
           <div className="rise-2">
             <EnvelopeDemo />
@@ -107,8 +102,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="display max-w-3xl text-5xl sm:text-6xl">Three ways we bring them in</h2>
           <p className="mt-5 max-w-2xl text-xl text-muted">
-            Every firm that reaches your site gets the same follow-up. Each plan adds another
-            source of visitors.
+            The goal is the same on every plan: more booked calls with the firms you want.
           </p>
           <ol className="mt-10 border-b border-ink">
             {trafficLevels.map((l, i) => (
@@ -126,26 +120,18 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <p className="mt-8 max-w-2xl text-xl">
-            The goal is the same on every plan: more booked calls with the firms you want.
-          </p>
         </div>
       </section>
 
-      {/* Your part: what the firm does each week. */}
-      <section className="border-b border-line bg-ink text-white">
+      {/* Case studies we have written. Each one is also an example of the first part of the plan. */}
+      <section id="results" className="scroll-mt-16 border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="display max-w-4xl text-5xl sm:text-6xl">
-            You approve everything. Nothing goes out in your name unseen.
-          </h2>
-          <dl className="mt-12 grid gap-x-12 lg:grid-cols-3">
-            {yourPart.map((y) => (
-              <div key={y.t} className="border-t border-white/20 py-6">
-                <dt className="display text-3xl">{y.t}</dt>
-                <dd className="mt-2 text-lg text-white/75">{y.d}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <h2 className="display max-w-3xl text-4xl sm:text-5xl">
+              What clients have got
+            </h2>
+          </div>
+          <CaseAccordion />
         </div>
       </section>
 
@@ -183,18 +169,6 @@ export default function Home() {
             </p>
             <p>The guarantee is on Growth and Scale.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Case studies we have written. Each one is also an example of the first part of the plan. */}
-      <section id="results" className="scroll-mt-16 border-b border-line">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <h2 className="display max-w-3xl text-4xl sm:text-5xl">
-              What clients have got
-            </h2>
-          </div>
-          <CaseAccordion />
         </div>
       </section>
 

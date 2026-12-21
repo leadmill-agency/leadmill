@@ -2,45 +2,57 @@ import Link from "next/link";
 import { plans } from "@/lib/b2b";
 
 // The three plan cards for the B2B services offer. Used on the homepage and on /pricing.
-// Name on top, what you get as a plain list, price and button at the bottom.
 // The sign-shop cards are in components/plan-cards.tsx.
 export function ServicePlans() {
   return (
-    <div className="mt-14 grid gap-x-5 gap-y-10 lg:grid-cols-3">
+    <div className="mt-14 grid gap-5 lg:grid-cols-3">
       {plans.map((p) => (
-        <div key={p.name} className="flex flex-col">
-          <h3 className="display flex items-baseline gap-3 text-4xl">
-            {p.name}
+        <div
+          key={p.name}
+          className={`flex flex-col rounded-2xl p-7 sm:p-8 ${
+            p.featured
+              ? "bg-ink text-white shadow-[0_18px_50px_-18px_oklch(0.23_0.02_262/0.45)]"
+              : "border border-line bg-background"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <h3 className="display text-4xl">{p.name}</h3>
             {p.featured && (
-              <span className="font-sans text-sm font-semibold tracking-normal text-accent-text">
-                Most firms start here
+              <span className="rounded-md bg-accent-bright px-2.5 py-1 text-sm font-semibold text-accent-ink">
+                Recommended
               </span>
             )}
-          </h3>
-          <p className="mt-1 text-lg text-muted">{p.blurb}</p>
-          <div
-            className={`mt-4 flex flex-1 flex-col rounded-2xl border bg-background p-7 sm:p-8 ${
-              p.featured ? "border-ink" : "border-line"
-            }`}
-          >
-            <ul className="grid gap-3.5 text-lg">
+          </div>
+          <p className={`mt-2 text-lg ${p.featured ? "text-white/75" : "text-muted"}`}>{p.blurb}</p>
+          <p className="display mt-6 text-6xl">
+            {p.price}
+            <span className={`text-2xl ${p.featured ? "text-white/70" : "text-muted"}`}> a month</span>
+          </p>
+          <p className={`mt-1 text-sm ${p.featured ? "text-white/70" : "text-muted"}`}>{p.note}</p>
+          <div className={`mt-7 border-t pt-6 ${p.featured ? "border-white/20" : "border-line"}`}>
+            {p.lead && <p className="mb-3 font-semibold">{p.lead}</p>}
+            <ul className="grid gap-3">
               {p.items.map((i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-ink" />
+                  <span aria-hidden className={p.featured ? "text-accent-bright" : "text-accent-text"}>
+                    ✓
+                  </span>
                   {i}
                 </li>
               ))}
             </ul>
-            <div className="mt-auto pt-10">
-              <p className="display text-6xl">
-                {p.price}
-                <span className="font-sans text-xl font-normal tracking-normal text-muted"> /month</span>
-              </p>
-              <p className="mt-1 text-sm text-muted">{p.note}</p>
-              <Link href="/apply" className="btn-primary mt-5 block w-full text-center text-lg">
-                Book a call
-              </Link>
-            </div>
+          </div>
+          <div className="mt-auto pt-9">
+            <Link
+              href="/apply"
+              className={
+                p.featured
+                  ? "inline-block rounded-[10px] bg-white px-8 py-4 text-lg font-medium text-ink transition hover:opacity-90"
+                  : "btn-primary text-lg"
+              }
+            >
+              Book a call
+            </Link>
           </div>
         </div>
       ))}

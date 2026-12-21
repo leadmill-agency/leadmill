@@ -29,20 +29,42 @@ export const parts = [
   {
     verb: "Bring them in",
     t: "The right firms find your site",
-    d: "We build your website and get it found on Google and named by ChatGPT. On Scale we also run your ads.",
+    d: "Firms reach your website three ways: search, our outreach and ads. Which ones you get depends on your plan.",
     behind: ["New website", "SEO and AI search", "Comparison pages", "LinkedIn posts", "Ads"],
   },
   {
     verb: "See who came",
     t: "You get the company names, the same day",
-    d: "Your site names the companies that visit. When a firm you want comes to look, you get an alert that day.",
+    d: "Your site names the companies that visit, where it can. When a firm you want comes to look, you get an alert that day.",
     behind: ["Visitor names", "Same-day alerts", "Weekly feed"],
   },
   {
     verb: "Follow up",
     t: "We write to them until they book a call",
-    d: "Emails go out in your name with a link to your calendar, each with a case study from your own past work. You approve them first.",
+    d: "We find the right person at that company and email them in your name, with a relevant case study and a link to your calendar.",
     behind: ["Emails in your name", "Booking link", "Case studies", "Replies passed to you"],
+  },
+];
+
+// Three sources of traffic, one per plan. Each plan adds a source to the one before it.
+export const trafficLevels = [
+  {
+    source: "Search",
+    d: "We build your website to rank on Google and be named by ChatGPT, so firms looking for your service find you.",
+    plan: "Foundation",
+    price: "$1,200",
+  },
+  {
+    source: "Outreach",
+    d: "We find firms showing a buying signal, such as a new hire, a funding round or a new office, and email them to bring them to your site.",
+    plan: "Growth",
+    price: "$1,500",
+  },
+  {
+    source: "Paid ads",
+    d: "We run ads on LinkedIn, Google and Meta to send more of the right firms to your site. You pay the ad spend.",
+    plan: "Scale",
+    price: "$3,000",
   },
 ];
 
@@ -51,7 +73,7 @@ export const plans = [
   {
     name: "Foundation",
     price: "$1,200",
-    blurb: "A new website that names its visitors and follows up.",
+    blurb: "Traffic from search.",
     lead: null as string | null,
     note: "Billed monthly",
     items: [
@@ -62,13 +84,14 @@ export const plans = [
       "A monthly check of who ChatGPT names for your service",
       "Names of the companies that visit your site, with a same-day alert",
       "Follow-up emails in your name, with a link to book a call",
+      "1 case study at launch, from your past work",
     ],
     featured: false,
   },
   {
     name: "Growth",
     price: "$1,500",
-    blurb: "Foundation, plus case studies, LinkedIn posts and firms that have not visited yet.",
+    blurb: "Plus outreach to firms showing intent.",
     lead: "Everything in Foundation, plus:",
     note: "Billed monthly",
     items: [
@@ -83,7 +106,7 @@ export const plans = [
   {
     name: "Scale",
     price: "$3,000",
-    blurb: "Growth, plus ads, larger lists and your own voice.",
+    blurb: "Plus paid ads.",
     lead: "Everything in Growth, plus:",
     note: "Ad spend is separate",
     items: [
@@ -104,7 +127,7 @@ export const planTable: { group: string; rows: PlanRow[] }[] = [
   {
     group: "Build proof",
     rows: [
-      { f: "Case studies written from your past client work", a: "", b: "1 a month", c: "2 a month" },
+      { f: "Case studies written from your past client work", a: "1 at launch", b: "1 a month", c: "2 a month" },
       { f: "Review requests to past clients", a: "Yes", b: "Yes", c: "Yes" },
     ],
   },

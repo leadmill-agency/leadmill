@@ -17,6 +17,7 @@ export function ServicePlans() {
               </span>
             )}
           </h3>
+          <p className="mt-1 text-lg text-muted">{p.blurb}</p>
           <div
             className={`mt-4 flex flex-1 flex-col rounded-2xl border bg-background p-7 sm:p-8 ${
               p.featured ? "border-ink" : "border-line"

@@ -8,6 +8,7 @@ import { VisitSlider } from "@/components/visit-slider";
 import { ServicePlans } from "@/components/service-plans";
 import { EnvelopeDemo } from "@/components/envelope-demo";
 import {
+  trafficLevels,
   FROM_PRICE,
   GUARANTEE_DAYS,
   QUALIFIED_DEFINITION,
@@ -98,6 +99,36 @@ export default function Home() {
             </Link>
           </div>
           <EnvelopeSteps />
+        </div>
+      </section>
+
+      {/* Three sources of traffic, one per plan. */}
+      <section className="border-b border-line bg-panel">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <h2 className="display max-w-3xl text-5xl sm:text-6xl">Three ways we bring them in</h2>
+          <p className="mt-5 max-w-2xl text-xl text-muted">
+            Every firm that reaches your site gets the same follow-up. Each plan adds another
+            source of visitors.
+          </p>
+          <ol className="mt-10 border-b border-ink">
+            {trafficLevels.map((l, i) => (
+              <li
+                key={l.source}
+                className="grid gap-x-10 gap-y-2 border-t border-ink py-7 lg:grid-cols-[3rem_14rem_1fr_12rem] lg:items-baseline"
+              >
+                <p className="display text-2xl text-accent-text">0{i + 1}</p>
+                <h3 className="display text-4xl sm:text-5xl">{l.source}</h3>
+                <p className="text-lg text-muted">{l.d}</p>
+                <p className="lg:text-right">
+                  <span className="font-semibold">{i === 0 ? l.plan : `${l.plan} adds this`}</span>
+                  <span className="block text-muted">{l.price} a month</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 max-w-2xl text-xl">
+            The goal is the same on every plan: more booked calls with the firms you want.
+          </p>
         </div>
       </section>
 

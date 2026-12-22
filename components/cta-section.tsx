@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 export function CtaSection({
-  headline = "The website that follows up.",
+  headline = "The website that finds you clients.",
   sub = "Book a call and we'll tell you whether this fits your firm.",
-  note = "From $1,200 a month.",
+  note = "No setup fee and no contract.",
 }: {
   headline?: string;
   sub?: string;

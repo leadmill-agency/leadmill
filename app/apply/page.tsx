@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Book a Call",
   alternates: { canonical: "/apply" },
   description:
-    "Book a 30-minute call. A website that names the firms visiting it, search, ads and follow-up for B2B service firms. From $1,200 a month, with no contract.",
+    "Book a 30-minute call. A website that names the firms visiting it, search, ads and follow-up for B2B service firms. No setup fee and no contract.",
 };
 
 const calendarUrl = process.env.NEXT_PUBLIC_CALENDAR_URL;
@@ -22,9 +22,9 @@ const embedUrl =
     ? `${calendarUrl}${calendarUrl.includes("?") ? "&" : "?"}gv=true`
     : null;
 
-// The offer in four lines, so nobody books a call without knowing the price.
+// The offer in four lines. Prices live on the pricing page only (Rameel, 2026-12-22).
 const offerFacts = [
-  { t: "From $1,200 a month", d: "Three flat plans. No setup fee." },
+  { t: "Three flat plans", d: "No setup fee. No hourly billing." },
   { t: "No contract", d: "Month to month. Cancel by email." },
   { t: `First conversation in ${GUARANTEE_DAYS} days`, d: "On Growth and Scale, or we work free until you get it." },
   { t: "You approve everything", d: "Nothing goes out in your name unseen." },
@@ -54,7 +54,7 @@ export default function ApplyPage() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <p className="font-medium text-accent-text">Book a call</p>
             <h1 className="display mt-3 text-5xl sm:text-6xl">
-              The website that follows up.
+              The website that finds you clients.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted">
               {SUBHEAD}

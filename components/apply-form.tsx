@@ -53,7 +53,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line bg-background px-3 py-2.5 text-sm outline-none transition focus:border-accent";
+  "w-full rounded-lg border border-line bg-background px-3 py-2.5 text-sm transition focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
 export function ApplyForm() {
   const router = useRouter();

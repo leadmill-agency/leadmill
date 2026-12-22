@@ -36,7 +36,7 @@ const sections = [
   {
     h: "How does Leadmill work with a firm?",
     p: [
-      `It is $1,200, $1,500 or $3,000 a month, with no setup fee and no contract. On Growth and Scale you get your first qualified conversation within ${GUARANTEE_DAYS} days of launch, or we work free until you do.`,
+      `It is a flat monthly fee, with no setup fee and no contract. On Growth and Scale you get your first qualified conversation within ${GUARANTEE_DAYS} days of launch, or we work free until you do.`,
       "You own the website, your domain and every account from the first day. Your part is one approval a week, about an hour a month for the case study, and the meetings.",
     ],
   },

@@ -204,7 +204,7 @@ export function EnvelopeDemo() {
                 onClick={() => setStage(i)}
                 aria-label={s}
                 aria-current={i === stage ? "step" : undefined}
-                className={`block h-2.5 rounded-full transition-all ${i === stage ? "w-8 bg-accent" : "w-2.5 bg-foreground/25"}`}
+                className={`block h-2.5 rounded-full transition-[width,background-color] ${i === stage ? "w-8 bg-accent" : "w-2.5 bg-foreground/25"}`}
               />
             </li>
           ))}

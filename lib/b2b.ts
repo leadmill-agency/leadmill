@@ -12,7 +12,8 @@ export const GUARANTEE_DAYS = 45;
 export const CLIENT_LIMIT = 20;
 export const FROM_PRICE = "$1,200";
 
-export const HEADLINE = "The website that follows up.";
+// Rameel, 2026-12-22: clearer on first read than "The website that follows up."
+export const HEADLINE = "The website that finds you clients.";
 // Rameel's wording, 2026-12-20.
 export const SUBHEAD =
   "We drive traffic to your site, figure out which firms came to look, and we contact them until they book a call. More clients from the people already interested in you.";

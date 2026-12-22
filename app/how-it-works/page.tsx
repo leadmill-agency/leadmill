@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 // The promises, shown under the headline.
 const commitment = [
-  { t: "No contract", d: "$1,200, $1,500 or $3,000 a month. No setup fee. Cancel by email." },
+  { t: "No contract", d: "A flat monthly fee. No setup fee. Cancel by email." },
   { t: "You approve everything", d: "Nothing goes out in your name until you say yes. We do not phone your prospects." },
   {
     t: `${GUARANTEE_DAYS} days`,

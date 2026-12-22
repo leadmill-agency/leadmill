@@ -26,15 +26,25 @@ const poorFit = [
   ["You want to hand it over and not look", "Nothing goes out without your approval, so it needs a few minutes of you each week."],
 ];
 
-function FitList({ title, rows }: { title: string; rows: string[][] }) {
+function FitList({ title, rows, good }: { title: string; rows: string[][]; good: boolean }) {
   return (
-    <div>
+    <div className={`rounded-3xl p-7 sm:p-9 ${good ? "bg-ink text-background" : "border border-line bg-panel"}`}>
       <h2 className="display text-4xl sm:text-5xl">{title}</h2>
-      <dl className="mt-6 border-b border-ink">
+      <dl className="mt-7 space-y-6">
         {rows.map(([t, d]) => (
-          <div key={t} className="grid gap-x-10 gap-y-1 border-t border-ink py-5 lg:grid-cols-[1fr_1.3fr]">
-            <dt className="text-xl font-semibold leading-snug">{t}</dt>
-            <dd className="text-lg text-muted">{d}</dd>
+          <div key={t} className="flex gap-4">
+            <span
+              aria-hidden
+              className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                good ? "bg-accent-bright text-ink" : "border border-ink/30 text-muted"
+              }`}
+            >
+              {good ? "✓" : "✕"}
+            </span>
+            <div>
+              <dt className="text-xl font-semibold leading-snug">{t}</dt>
+              <dd className={`mt-1 text-lg ${good ? "text-background/70" : "text-muted"}`}>{d}</dd>
+            </div>
           </div>
         ))}
       </dl>
@@ -59,9 +69,9 @@ export default function WhoItsForPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl space-y-16 px-4 py-16 sm:px-6">
-        <FitList title="A good fit" rows={goodFit} />
-        <FitList title="Probably not a fit" rows={poorFit} />
+      <section className="mx-auto grid max-w-6xl items-start gap-6 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
+        <FitList title="A good fit" rows={goodFit} good />
+        <FitList title="Probably not a fit" rows={poorFit} good={false} />
       </section>
 
       <CtaSection headline="Think you&apos;re a fit?" sub="Book a call and we&apos;ll look at your firm together. If it isn&apos;t right, we&apos;ll say so." />

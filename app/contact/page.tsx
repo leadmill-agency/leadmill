@@ -45,7 +45,7 @@ export default function ContactPage() {
           <Link href="/apply" className="btn-primary text-lg">
             Book a call
           </Link>
-          <p className="text-muted">From $1,200 a month. No setup fee and no contract.</p>
+          <p className="text-muted">No setup fee and no contract.</p>
         </div>
       </section>
     </>

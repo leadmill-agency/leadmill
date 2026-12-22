@@ -40,8 +40,8 @@ export function SiteFooter() {
             Lead<span className="text-accent">Mill</span>
           </p>
           <p className="mt-3 max-w-xs text-sm text-muted">
-            The website that follows up. Marketing and business development for B2B service
-            firms, from $1,200 a month.
+            The website that finds you clients. Marketing and business development for B2B service
+            firms.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">

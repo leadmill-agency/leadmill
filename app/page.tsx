@@ -35,7 +35,7 @@ const problems = [
 const pillars = [
   {
     verb: "Get found",
-    d: "A new website built to rank on Google and be named by ChatGPT.",
+    d: "We drive traffic to your website: ranked on Google, named by ChatGPT, paid ads and social media posts.",
     items: ["New website in 14 days", "Service and industry pages", "SEO and AI search", "Articles and case studies"],
   },
   {
@@ -163,7 +163,7 @@ export default function Home() {
       {/* Credibility: real clients, as panels that open (Rameel prefers the accordion). */}
       <section id="results" className="scroll-mt-16 border-b border-line bg-panel">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="display text-4xl sm:text-5xl">What clients have got</h2>
+          <h2 className="display text-4xl sm:text-5xl">What other service companies got with us</h2>
           <CaseAccordion />
         </div>
       </section>

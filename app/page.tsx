@@ -15,8 +15,8 @@ import {
 } from "@/lib/b2b";
 
 // Homepage order since 2026-12-22 (Rameel, after toplinepro.com): hero, client results, problems,
-// what we do, founder's note, guarantee,
-// pricing, FAQ. Real clients and real quotes only; the placeholder trial is at /preview.
+// what we do, founder's note,
+// pricing with the guarantee under the plans, FAQ. Real clients and real quotes only; the placeholder trial is at /preview.
 const problems = [
   {
     t: "Referrals come when they come.",
@@ -278,26 +278,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The guarantee */}
-      <section className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl gap-x-14 gap-y-8 px-4 py-20 sm:px-6 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            <h2 className="display text-5xl sm:text-6xl">
-              Your first qualified conversation in {GUARANTEE_DAYS} days, or we work free until you
-              get it.
-            </h2>
-          </div>
-          <div className="space-y-4 self-end text-lg text-muted">
-            <p>{QUALIFIED_DEFINITION}</p>
-            <p>
-              The {GUARANTEE_DAYS} days start at launch: the day your website is live and you have
-              approved your first list and emails.
-            </p>
-            <p>The guarantee is on Growth and Scale.</p>
-          </div>
-        </div>
-      </section>
-
       {/* Pricing */}
       <section id="pricing" className="scroll-mt-20 border-b border-line bg-panel">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
@@ -307,6 +287,25 @@ export default function Home() {
             one before it.
           </p>
           <ServicePlans />
+
+          {/* The guarantee, as a card under the plans it applies to. */}
+          <div className="mt-8 grid gap-x-12 gap-y-6 rounded-3xl bg-ink p-8 text-background sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+            <div>
+              <p className="font-medium text-accent-bright">The guarantee, on Growth and Scale</p>
+              <h3 className="display mt-3 text-4xl sm:text-5xl">
+                Your first qualified conversation in{" "}
+                <span className="serif-accent text-accent-bright">{GUARANTEE_DAYS} days,</span> or we
+                work free until you get it.
+              </h3>
+            </div>
+            <div className="space-y-4 text-lg text-background/70 lg:border-l lg:border-background/20 lg:pl-10">
+              <p>{QUALIFIED_DEFINITION}</p>
+              <p>
+                The {GUARANTEE_DAYS} days start at launch: the day your website is live and you have
+                approved your first list and emails.
+              </p>
+            </div>
+          </div>
           <p className="mt-10 text-lg">
             <Link href="/pricing" className="font-medium underline underline-offset-4">
               See every line in every plan

@@ -85,7 +85,11 @@ export const plans = [
       "A monthly check of who ChatGPT names for your service",
       "Names of the companies that visit your site, with a same-day alert",
       "Follow-up emails in your name, with a link to book a call",
+      "A separate sending domain and mailboxes, set up and kept healthy",
+      "An enquiry form with an instant reply, and a booking link on your calendar",
+      "Review requests to your past clients",
       "1 case study at launch, from your past work",
+      "A feed of the work done, and a monthly summary",
     ],
     featured: false,
   },
@@ -96,10 +100,16 @@ export const plans = [
     lead: "Everything in Foundation, plus:",
     note: "Billed monthly",
     items: [
+      "Your outbound email, set up and run for you",
+      "A list of up to 200 firms a month showing a buying signal, with the right person at each",
+      "Emails written in your name, each with a matching case study and 2 follow-ups",
+      "Replies sorted, and interested ones passed to you the same day",
+      "A landing page for each campaign",
       "1 comparison or “best for” page a month",
       "1 case study a month from your past work",
       "8 company LinkedIn posts a month",
-      "Emails to up to 200 more firms a month showing a buying signal",
+      "A pipeline tracker, or a connection to your CRM",
+      "A weekly summary",
     ],
     featured: true,
   },
@@ -110,11 +120,15 @@ export const plans = [
     lead: "Everything in Growth, plus:",
     note: "Ad spend is separate",
     items: [
-      "Ads on LinkedIn, Google and Meta",
-      "4 articles and 2 comparison pages a month",
-      "Emails to up to 500 firms a month, and several people at each",
+      "Ads on LinkedIn, Google and Meta, built and managed",
+      "Emails to up to 500 firms a month, several people at each, with 3 follow-ups",
       "A private page for each of your top 10 target firms a month",
-      "8 posts a month for your own LinkedIn, a newsletter and a review call",
+      "A one-page brief on the firm before each meeting",
+      "Up to 15 service and industry pages at launch",
+      "4 articles, 2 comparison pages and 2 case studies a month",
+      "12 company LinkedIn posts and 8 for your own LinkedIn a month",
+      "A monthly newsletter to past clients and referral partners",
+      "A 30-minute review call each month",
     ],
     featured: false,
   },
@@ -192,6 +206,36 @@ export const planTable: { group: string; rows: PlanRow[] }[] = [
     ],
   },
 ];
+
+// What each part typically costs when a firm buys it from a separate agency. Each figure is the
+// LOW end of a published range, read 2026-12-22 (sources in strategy/DECISION_LOG.md, that date).
+// The ranges come from agencies' own published price guides and surveys, not audited data.
+// "once" is a one-time fee. A row with no price is a part most agencies do not sell.
+export const agencyStack = [
+  { part: "A new website", what: "Designed, written and built", monthly: 0, once: 5000, plan: "Foundation" },
+  { part: "SEO", what: "Technical SEO, pages and articles that rank on Google", monthly: 2500, once: 0, plan: "Foundation" },
+  { part: "AI search", what: "Getting named by ChatGPT and Google's AI answers", monthly: 2000, once: 0, plan: "Foundation" },
+  { part: "Visitor names and follow-up", what: "Which firms came to your site, and an email to each", monthly: 0, once: 0, plan: "Foundation" },
+  { part: "Outbound email", what: "Sending domain and mailboxes, a list built on buying signals, the emails and the replies", monthly: 2500, once: 1500, plan: "Growth" },
+  { part: "Paid ad management", what: "LinkedIn, Google and Meta. Ad spend is separate", monthly: 1500, once: 0, plan: "Scale" },
+];
+const usd = (n: number) => "$" + n.toLocaleString("en-US");
+const upTo = (planNames: string[]) => {
+  const rows = agencyStack.filter((r) => planNames.includes(r.plan));
+  return {
+    monthly: usd(rows.reduce((t, r) => t + r.monthly, 0)),
+    once: usd(rows.reduce((t, r) => t + r.once, 0)),
+  };
+};
+export const stackTotals = [
+  { plan: "Foundation", price: "$1,200", ...upTo(["Foundation"]) },
+  { plan: "Growth", price: "$1,500", ...upTo(["Foundation", "Growth"]) },
+  { plan: "Scale", price: "$3,000", ...upTo(["Foundation", "Growth", "Scale"]) },
+];
+export const stackPrice = (r: { monthly: number; once: number }) =>
+  r.monthly ? usd(r.monthly) + " a month" : r.once ? usd(r.once) + " once" : "";
+export const stackExtra = (r: { monthly: number; once: number }) =>
+  r.monthly && r.once ? "plus " + usd(r.once) + " setup" : "";
 
 // The terms that apply to every plan, in one place.
 export const planTerms = [

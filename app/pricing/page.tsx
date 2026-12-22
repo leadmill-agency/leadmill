@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Byline } from "@/components/byline";
+import { AgencyStack } from "@/components/agency-stack";
 import { CtaSection } from "@/components/cta-section";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
@@ -74,6 +75,20 @@ export default function PricingPage() {
             The short version is on the cards. Every line is in the table below them.
           </p>
           <ServicePlans />
+        </div>
+      </section>
+
+      {/* What the parts cost bought separately */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <h2 className="display max-w-4xl text-4xl sm:text-6xl">
+            What it costs to buy each part on its own
+          </h2>
+          <p className="mb-10 mt-5 max-w-2xl text-lg text-muted">
+            Most firms would need four agencies for this: one for the website, one for search, one
+            for outbound email and one for ads.
+          </p>
+          <AgencyStack />
         </div>
       </section>
 

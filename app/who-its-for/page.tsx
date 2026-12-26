@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
 import { Byline } from "@/components/byline";
 import { CtaSection } from "@/components/cta-section";
-import { UPDATED_B2B } from "@/lib/site";
+import { industries } from "@/lib/commercial";
+import { UPDATED_COMMERCIAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Who Leadmill Is For: B2B Service Firms That Grew on Referrals",
+  title: "Who Leadmill is for: commercial service companies",
   description:
-    "Leadmill is built for firms that sell a service to other businesses, have finished work to show, and want more clients than referrals bring.",
+    "Leadmill is for companies that sell a service to other businesses in a set area: HVAC, plumbing, electrical, landscaping, cleaning, painting, roofing and more.",
   alternates: { canonical: "/who-its-for" },
 };
 
 const goodFit = [
-  ["You sell a service to other businesses", "Accounting and fractional CFO, managed IT, recruiting and staffing, security and compliance, HR and other consulting."],
-  ["Most of your clients came from referrals", "That means your work is good. It also means new work depends on who mentions you."],
-  ["You have finished work to show", "Three or four client jobs you can talk about, with or without the client's name."],
-  ["One new client is worth months of the fee", "A single client should more than cover a year of the plan."],
-  ["Someone can take the meeting", "We pass you the conversation. A partner or a salesperson has to pick it up."],
-  ["You will look at one approval a week", "The list and the emails. It takes a few minutes."],
+  ["You sell to other businesses", "Most of your work is commercial, in an area you can name."],
+  ["You are independent", "Roughly 5 to 50 people, with no marketing team of your own."],
+  ["You have room for more work", "There is no use finding work you cannot take on."],
+  ["You have finished jobs to show", "Photos of your own work, which you are happy to publish."],
+  ["Someone can answer a buyer quickly", "We pass the inquiry to your sales rep. Pricing and closing stay with you."],
 ];
 
 const poorFit = [
-  ["A firm with no past clients yet", "The plan is built on finished work. Without it there is nothing to write up."],
-  ["You sell to consumers", "The lists and the signals we use are about businesses."],
-  ["You want someone to phone your prospects", "We do not make calls for clients."],
-  ["You want to hand it over and not look", "Nothing goes out without your approval, so it needs a few minutes of you each week."],
+  ["You sell only to homeowners", "The buyers we look for are businesses."],
+  ["You are fully booked", "Come back when you have room. The website will wait."],
+  ["You only win work through closed bid lists", "We cannot help if the buyer can only choose from a fixed list."],
+  ["You want a guaranteed number of leads", "We do not promise one."],
 ];
 
 function FitList({ title, rows, good }: { title: string; rows: string[][]; good: boolean }) {
@@ -58,13 +58,13 @@ export default function WhoItsForPage() {
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h1 className="display max-w-4xl text-5xl sm:text-6xl">
-            Built for B2B service firms that grew on referrals and want more.
+            For independent companies that do commercial work.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">
-            We only take firms we think this will work for. Read this before you book a call.
+            If you sell a service to other businesses, it is probably for you.
           </p>
           <div className="mt-8">
-            <Byline updated={UPDATED_B2B} />
+            <Byline updated={UPDATED_COMMERCIAL} />
           </div>
         </div>
       </section>
@@ -74,7 +74,22 @@ export default function WhoItsForPage() {
         <FitList title="Probably not a fit" rows={poorFit} good={false} />
       </section>
 
-      <CtaSection headline="Think you&apos;re a fit?" sub="Book a call and we&apos;ll look at your firm together. If it isn&apos;t right, we&apos;ll say so." />
+      <section className="border-t border-line bg-panel">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="display text-4xl sm:text-5xl">What we look for, by trade</h2>
+          <ul className="mt-8 border-b border-ink">
+            {industries.map((x) => (
+              <li key={x.t} className="grid gap-x-8 gap-y-1 border-t border-ink py-5 md:grid-cols-[1.1fr_1.7fr_1fr]">
+                <p className="text-xl font-semibold">{x.t}</p>
+                <p className="text-lg text-muted">{x.signal}</p>
+                <p className="text-lg">{x.next}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaSection />
     </>
   );
 }

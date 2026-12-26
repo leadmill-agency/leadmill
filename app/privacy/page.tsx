@@ -8,12 +8,13 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 text-sm leading-relaxed text-muted sm:px-6">
       <h1 className="display text-4xl text-foreground">Privacy Policy</h1>
-      <p className="mt-2 text-xs">Last updated: July 13, 2026</p>
+      <p className="mt-2 text-xs">Last updated: December 26, 2026</p>
 
       <h2 className="display mt-10 text-2xl text-foreground">What we collect</h2>
       <p className="mt-3">
-        When you book a call or contact us, we collect the information you submit: your name,
-        business details, contact information, and answers about your firm. We also collect
+        When you ask for a website preview, book a call or contact us, we collect the information
+        you submit: your name, business details, contact information and service area. To draft a
+        preview, we also use your company&apos;s public business information and photos. We collect
         standard analytics data (pages visited, device type) and advertising attribution data
         (campaign parameters) through cookies and similar technologies, including the Meta Pixel
         and Google Analytics.
@@ -21,8 +22,8 @@ export default function PrivacyPage() {
 
       <h2 className="display mt-10 text-2xl text-foreground">How we use it</h2>
       <p className="mt-3">
-        We use your information to evaluate your application, contact you about the program by
-        phone, SMS, or email, and improve our advertising. We do not sell your personal
+        We use your information to prepare your preview, contact you about our services by phone,
+        SMS, or email, and improve our advertising. We ask before we publish anything. We do not sell your personal
         information. We share it only with service providers we use to run the business (such as
         our CRM, email, and analytics providers).
       </p>

@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ApplyForm } from "@/components/apply-form";
 import { Faq } from "@/components/faq";
 import { OwnerCards } from "@/components/owner-cards";
-import { GUARANTEE_DAYS, SUBHEAD, parts, pickFaq } from "@/lib/b2b";
+import { SUBHEAD, pickFaq, ways } from "@/lib/commercial";
 
 export const metadata: Metadata = {
   title: "Book a Call",
   alternates: { canonical: "/apply" },
   description:
-    "Book a 30-minute call. A website that names the firms visiting it, search, ads and follow-up for B2B service firms. No setup fee and no contract.",
+    "Book a 30-minute call about bringing more work to your commercial service company.",
 };
 
 const calendarUrl = process.env.NEXT_PUBLIC_CALENDAR_URL;
@@ -22,27 +22,26 @@ const embedUrl =
     ? `${calendarUrl}${calendarUrl.includes("?") ? "&" : "?"}gv=true`
     : null;
 
-// The offer in four lines. Prices live on the pricing page only (Rameel, 2026-12-22).
 const offerFacts = [
-  { t: "Three flat plans", d: "No setup fee. No hourly billing." },
-  { t: "No contract", d: "Month to month. Cancel by email." },
-  { t: `First conversation in ${GUARANTEE_DAYS} days`, d: "On Growth and Scale, or we work free until you get it." },
+  { t: "Four ways to win work", d: "Signals, ads, SEO and AI search." },
+  { t: "No setup fee", d: "Flat monthly plans. Ad spend is separate." },
+  { t: "Month to month", d: "Cancel at your next renewal." },
   { t: "You approve everything", d: "Nothing goes out in your name unseen." },
 ];
 
 const onTheCall = [
-  "We look at your firm and how clients find you today.",
-  "We show you how your first month would work.",
+  "We ask about your area, your smallest job and the buyers you want.",
+  "We show you which of the four would bring it in.",
   "We tell you honestly whether it fits.",
 ];
 
-// The questions people ask on calls, pulled from the homepage list.
+// The questions people ask on calls, pulled from the shared list.
 const faq = pickFaq([
   "How much does it cost?",
-  "Is there a contract?",
-  "How fast does it start?",
-  "What do I have to do?",
-  "How does the guarantee work?",
+  "What is a buying signal?",
+  "Where do the signals come from?",
+  "Do you guarantee results?",
+  "Who owns the website?",
 ]);
 
 export default function ApplyPage() {
@@ -54,7 +53,7 @@ export default function ApplyPage() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <p className="font-medium text-accent-text">Book a call</p>
             <h1 className="display mt-3 text-5xl sm:text-6xl">
-              The website that finds you clients.
+              More commercial jobs. More revenue.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted">
               {SUBHEAD}
@@ -139,8 +138,8 @@ export default function ApplyPage() {
       <section className="border-b border-line bg-panel">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="display text-4xl sm:text-5xl">How it works</h2>
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {parts.map((w, i) => (
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 ">
+            {ways.map((w, i) => (
               <li
                 key={w.verb}
                 className="grid grid-cols-[2.25rem_1fr] gap-x-2 rounded-2xl border border-line bg-background px-5 py-5 sm:px-6"
@@ -148,8 +147,8 @@ export default function ApplyPage() {
                 <p className="display pt-0.5 text-xl text-muted">0{i + 1}</p>
                 <div>
                   <h3 className="display text-2xl">{w.verb}</h3>
-                  <p className="mt-1 font-semibold leading-snug">{w.t}</p>
                   <p className="mt-1 text-[0.95rem] leading-snug text-muted">{w.d}</p>
+                  <p className="mt-3 text-sm font-semibold">{w.plan}</p>
                 </div>
               </li>
             ))}
@@ -161,7 +160,7 @@ export default function ApplyPage() {
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <h2 className="display text-4xl sm:text-5xl">Case studies we have written for clients</h2>
+            <h2 className="display text-4xl sm:text-5xl">What other companies got with us</h2>
             <Link href="/#results" className="font-medium underline underline-offset-4">
               Read them
             </Link>

@@ -34,7 +34,7 @@ export default function ContactPage() {
           <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
             <dt className="font-medium text-muted">Book a call</dt>
             <dd className="mt-3">
-              <p className="text-muted">A 30-minute phone call about your firm and the clients you want more of.</p>
+              <p className="text-muted">A 30-minute phone call about your company and the work you want more of.</p>
               <Link href="/apply" className="btn-secondary mt-4 bg-background">
                 Pick a time
               </Link>
@@ -45,7 +45,7 @@ export default function ContactPage() {
           <Link href="/apply" className="btn-primary text-lg">
             Book a call
           </Link>
-          <p className="text-muted">No setup fee and no contract.</p>
+          <p className="text-muted">No setup fee. Month to month.</p>
         </div>
       </section>
     </>

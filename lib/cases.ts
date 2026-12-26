@@ -206,7 +206,7 @@ export const cases: CaseStudy[] = [
         "How Houston Sign Crafters, the sign company where Leadmill started, turned 90 days of Facebook leads into 11 signed jobs worth $74,799.",
       question: "How did a Houston sign company get $74,799 from Facebook leads?",
       answer:
-        "Houston Sign Crafters is a commercial sign company in Houston, and it is where Leadmill started. It is my brother's sign company, and I run its marketing. In 90 days, 390 Facebook leads turned into 11 signed jobs worth $74,799. In one 30-day stretch, from July 24 to August 22, the ads brought 144 leads at about $23 each, from $3,326 in ad spend.",
+        "Houston Sign Crafters is a commercial sign company in Houston, and it is where Leadmill started. I am a co-owner, and I run its marketing. In 90 days, 390 Facebook leads turned into 11 signed jobs worth $74,799. In one 30-day stretch, from July 24 to August 22, the ads brought 144 leads at about $23 each, from $3,326 in ad spend.",
       facts: [
         { n: "$74,799", l: "in signs sold from 90 days of leads" },
         { n: "11", l: "jobs signed from 390 leads" },
@@ -217,7 +217,7 @@ export const cases: CaseStudy[] = [
         {
           h: "What is Houston Sign Crafters?",
           p: [
-            "Houston Sign Crafters makes commercial signs in Houston. It is my brother's company, not an outside client. I run the marketing there, and it is where we built the system Leadmill now runs for other companies.",
+            "Houston Sign Crafters makes commercial signs in Houston. I am a co-owner, so it is not an outside client. I run the marketing there, and it is where we built the system Leadmill now runs for other companies.",
           ],
         },
         {
@@ -242,7 +242,7 @@ export const cases: CaseStudy[] = [
       faq: [
         {
           q: "Is Houston Sign Crafters a Leadmill client?",
-          a: "No. It is the founder's brother's sign company, and it is where Leadmill built its system. The figures come from the shop's own ad account and CRM.",
+          a: "No. Leadmill's founder, Rameel Sheikh, is a co-owner, and it is where Leadmill built its system. The figures come from the shop's own ad account and CRM.",
         },
         {
           q: "How much did Houston Sign Crafters spend on ads?",

@@ -56,7 +56,7 @@ export default async function ThankYouPage({
           <p className="mt-4 text-muted">
             {route === "disqualified"
               ? "We don't currently operate in the Greater Houston market, so we won't be able to work together right now. If you open a location in another market, we'd be glad to talk."
-              : "Based on your answers, the partner program isn't the right fit today — usually that comes down to ad budget, or not yet having a way to permit and install locally. We'll keep your application on file and reach out if that changes."}
+              : "Based on your answers, this isn't the right fit today. Usually that comes down to budget, or how much new work you can take on. We'll keep your application on file and reach out if that changes."}
           </p>
           <Link href="/" className="mt-8 inline-block text-sm text-accent hover:brightness-110">
             ← Back to the homepage

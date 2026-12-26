@@ -97,7 +97,19 @@ async function sendAlertEmail(payload: Payload) {
   });
 
   const line = (label: string, key: string) => `${label}: ${payload[key] ?? "—"}`;
-  const body = [
+  const isPreview = payload.kind === "website-preview";
+  const body = (isPreview ? [
+    line("Company", "businessName"),
+    line("Name", "fullName"),
+    line("Email", "email"),
+    line("Website", "website"),
+    line("Service area", "market"),
+    line("Trade", "trade"),
+    "",
+    line("Source", "utm_source"),
+    line("Campaign", "utm_campaign"),
+    line("Submitted", "submittedAt"),
+  ] : [
     line("Name", "fullName"),
     line("Business", "businessName"),
     line("Phone", "phone"),
@@ -117,14 +129,14 @@ async function sendAlertEmail(payload: Payload) {
     line("Source", "utm_source"),
     line("Campaign", "utm_campaign"),
     line("Submitted", "submittedAt"),
-  ].join("\n");
+  ]).join("\n");
 
   const who = payload.businessName || payload.fullName || "unknown";
   const grade = payload.route ? `${payload.route} (${payload.score})` : `via ${payload.page || "meta"}`;
   await transporter.sendMail({
     from: `LeadMill Applications <${user}>`,
     to,
-    subject: `New application: ${who} — ${grade}`,
+    subject: isPreview ? `Free website preview request: ${who}` : `New application: ${who} — ${grade}`,
     text: body,
   });
   return "ok";

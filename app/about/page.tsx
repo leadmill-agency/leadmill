@@ -6,11 +6,10 @@ import { CtaSection } from "@/components/cta-section";
 import { JsonLd } from "@/components/json-ld";
 import { OwnerCards } from "@/components/owner-cards";
 import { cases } from "@/lib/cases";
-import { CAPACITY_LINE, GUARANTEE_DAYS } from "@/lib/b2b";
-import { AUTHOR, EMAIL, SITE_URL, UPDATED_B2B } from "@/lib/site";
+import { AUTHOR, EMAIL, SITE_URL, UPDATED_COMMERCIAL } from "@/lib/site";
 
 const description =
-  "Leadmill is run by Rameel Sheikh. It is the marketing and business development department for B2B service firms, for a flat monthly fee.";
+  "Leadmill is run by Rameel Sheikh. It brings commercial service companies more work through buying signals, paid ads, SEO and AI search.";
 
 export const metadata: Metadata = {
   title: "About Leadmill: who runs it and where it started",
@@ -22,29 +21,20 @@ const sections = [
   {
     h: "What does Leadmill do?",
     p: [
-      "Leadmill is the marketing and business development department for B2B service firms. We build your website, get it found on Google and ChatGPT, and on Scale run your ads.",
-      "Your site shows us which companies come to look, and we follow up with them until they book a call. Each month we also write up one finished client job as a case study. You approve everything before it goes out, and we do not phone your prospects.",
+      "We bring commercial service companies more work, four ways: buying signals, paid ads, SEO and AI search. Then we follow up and pass the replies to your sales rep.",
+      "Every plan includes a website we build and manage, so the buyers we bring have somewhere to see your work and ask for a quote.",
     ],
   },
   {
     h: "Who is it for?",
     p: [
-      "Firms that sell a service to other businesses: accounting and fractional CFO firms, managed IT providers, recruiting and staffing firms, security and compliance consultants, and HR and other consultancies.",
-      "It fits best when most of your clients came from referrals and you want a second source beside them.",
-    ],
-  },
-  {
-    h: "How does Leadmill work with a firm?",
-    p: [
-      `It is a flat monthly fee, with no setup fee and no contract. On Growth and Scale you get your first qualified conversation within ${GUARANTEE_DAYS} days of launch, or we work free until you do.`,
-      "You own the website, your domain and every account from the first day. Your part is one approval a week, about an hour a month for the case study, and the meetings.",
+      "Any company that sells a service to other businesses in a set area, such as HVAC, plumbing, electrical, landscaping, cleaning, painting, roofing, equipment repair, printing and concrete.",
     ],
   },
   {
     h: "Where did Leadmill start?",
     p: [
-      "Leadmill started by running the marketing for local service companies: a sign company in Houston, a sign and wrap shop in Pennsylvania and a window tint company. Their case studies are on this site.",
-      CAPACITY_LINE,
+      "I ran a commercial service company and grew it to seven figures in our first year. Leadmill started by doing the same work for other service companies. Some of their case studies are on this site.",
     ],
   },
 ];
@@ -59,7 +49,7 @@ export default function AboutPage() {
           url: `${SITE_URL}/about`,
           name: "About Leadmill",
           description,
-          dateModified: UPDATED_B2B.iso,
+          dateModified: UPDATED_COMMERCIAL.iso,
           about: { "@id": `${SITE_URL}/#organization` },
           mainEntity: { "@id": `${SITE_URL}/about#rameel-sheikh` },
         }}
@@ -71,12 +61,11 @@ export default function AboutPage() {
             <p className="font-medium text-accent-text">About Leadmill</p>
             <h1 className="display mt-3 text-5xl sm:text-6xl lg:text-7xl">Who runs Leadmill?</h1>
             <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">
-              Leadmill is run by Rameel Sheikh. It is the marketing and business development
-              department for B2B service firms. We drive traffic to your website, figure out
-              which firms came to look, and write to them until they book a call.
+              Leadmill is run by Rameel Sheikh. It brings commercial service companies more work
+              through buying signals, paid ads, SEO and AI search.
             </p>
             <div className="mt-7">
-              <Byline updated={UPDATED_B2B} />
+              <Byline updated={UPDATED_COMMERCIAL} />
             </div>
           </div>
           <figure className="flex items-center gap-5 lg:justify-self-end">

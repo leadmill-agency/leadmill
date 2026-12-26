@@ -291,7 +291,7 @@ export function StartButton({
                         className="mt-3 h-40 w-40 rounded-xl object-cover object-top"
                       />
                       <p className="mt-4 text-muted">
-                        I run the marketing for my brother&apos;s sign company,
+                        I co-own a sign company and run its marketing,
                         and we use this exact system there every week.
                         That&apos;s why the first 21 days are free.
                       </p>

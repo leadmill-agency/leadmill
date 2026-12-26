@@ -16,11 +16,11 @@ const geist = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Leadmill — The Website That Finds You Clients, for B2B Service Firms",
+    default: "Leadmill: More Commercial Jobs for Commercial Service Companies",
     template: "%s | Leadmill",
   },
   description:
-    "The website that finds you clients. We drive traffic to your site, figure out which firms came to look, and write to them until they book a call. No setup fee and no contract.",
+    "We bring commercial service companies more work through buying signals, paid ads, SEO and AI search. HVAC, electrical, cleaning, landscaping, roofing and more.",
 };
 
 const display = Barlow_Condensed({

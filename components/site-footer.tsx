@@ -4,6 +4,7 @@ const columns = [
   {
     title: "Service",
     links: [
+      { href: "/free-preview", label: "Free website preview" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/who-its-for", label: "Who it's for" },
       { href: "/pricing", label: "Pricing" },
@@ -40,8 +41,7 @@ export function SiteFooter() {
             Lead<span className="text-accent">Mill</span>
           </p>
           <p className="mt-3 max-w-xs text-sm text-muted">
-            The website that finds you clients. Marketing and business development for B2B service
-            firms.
+            Buying signals, paid ads, SEO and AI search for commercial service companies.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">
